@@ -508,7 +508,8 @@ if ($a === 'verify' || $a === 'link') {
         if ($devAv !== '') $P['acc'][$acctKey]['av'] = $devAv; else unset($P['acc'][$acctKey]['av']);
     }
     // junta o progresso deste aparelho na conta
-    if ($key !== $acctKey) absorb($R, $P, $key, $acctKey);
+    // aparelho que já era de outra conta só troca de conta; não mistura as duas
+    if ($key !== $acctKey && !isset($P['acc'][$key])) absorb($R, $P, $key, $acctKey);
     $P['links'][$id] = $acctKey;
     $src = ($in['src'] ?? '') === 'app' ? 'app' : 'site';
     $name = clean_name($in['name'] ?? '');

@@ -206,7 +206,7 @@ function full($R, $P, $key) {
 $cfg = dirname(__DIR__) . '/ace-mail.php';
 if (is_file($cfg)) include_once $cfg;
 
-function smtp_send($to, $subj, $body, $replyTo = null) {
+function smtp_send($to, $subj, $body, $replyTo = null, $html = null) {
     $user = ACE_SMTP_USER; $pass = str_replace(' ', '', ACE_SMTP_PASS);
     $fp = @stream_socket_client('ssl://smtp.gmail.com:465', $en, $es, 15);
     if (!$fp) return false;
@@ -220,18 +220,76 @@ function smtp_send($to, $subj, $body, $replyTo = null) {
         $h = "From: StarAce <$user>\r\nTo: <$to>\r\nSubject: =?UTF-8?B?" . base64_encode($subj) . "?=\r\n"
            . "Date: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@staraceband.com>\r\n"
            . ($replyTo ? "Reply-To: <$replyTo>\r\n" : '')
-           . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
-        fwrite($fp, $h . "\r\n" . chunk_split(base64_encode($body)) . "\r\n.\r\n");
+           . "MIME-Version: 1.0\r\n";
+        if ($html !== null) {
+            $b = 'ace' . bin2hex(random_bytes(8));
+            $h .= "Content-Type: multipart/alternative; boundary=\"$b\"\r\n";
+            $msg = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body))
+                 . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$b--";
+        } else {
+            $h .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
+            $msg = chunk_split(base64_encode($body));
+        }
+        fwrite($fp, $h . "\r\n" . $msg . "\r\n.\r\n");
         $ok = strpos($read(), '250') === 0;
     }
     @fwrite($fp, "QUIT\r\n"); fclose($fp);
     return $ok;
 }
-function send_mail($to, $subj, $body, $replyTo = null) {
-    if (defined('ACE_SMTP_USER') && defined('ACE_SMTP_PASS')) return smtp_send($to, $subj, $body, $replyTo);
-    $h = "From: StarAce <" . FANS . ">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+function send_mail($to, $subj, $body, $replyTo = null, $html = null) {
+    if (defined('ACE_SMTP_USER') && defined('ACE_SMTP_PASS')) return smtp_send($to, $subj, $body, $replyTo, $html);
+    $h = "From: StarAce <" . FANS . ">\r\nMIME-Version: 1.0";
+    if ($html !== null) {
+        $b = 'ace' . bin2hex(random_bytes(8));
+        $h .= "\r\nContent-Type: multipart/alternative; boundary=\"$b\"";
+        $body = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body))
+              . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html)) . "--$b--";
+    } else $h .= "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
     if ($replyTo) $h .= "\r\nReply-To: " . $replyTo;
     return @mail($to, '=?UTF-8?B?' . base64_encode($subj) . '?=', $body, $h, '-f' . FANS);
+}
+
+// e-mail de boas-vindas que o jogador recebe ao se cadastrar
+function welcome_mail($name, $lang) {
+    $n = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+    $L = [
+      'pt' => ['subj' => "Bem-vindo à mesa, $name! 🃏", 'hi' => "Bem-vindo à mesa, $n!",
+        'intro' => 'Agora você é oficialmente um Ace. Seu progresso está salvo nesta conta: dá pra jogar no celular ou no computador, é só entrar com este e-mail.',
+        'tipsT' => 'Pra começar bem:',
+        'tips' => ['🎸 Vença a banda pra subir de nível e destravar novos adversários', '🏁 Encare os desafios bônus pra ganhar StarPicks', '🤖 Chegue até o chefão REAL-X, o Arquiteto da Realidade', '🌍 Crie uma mesa online e chame seus amigos', '🏆 Dispute o ranking da semana'],
+        'beta' => 'O jogo está em fase de testes e você está entre os primeiros a jogar. Achou um bug ou teve uma ideia? É só responder este e-mail, a gente lê tudo.',
+        'btn' => 'Jogar agora', 'bye' => 'Nos vemos na mesa!'],
+      'en' => ['subj' => "Welcome to the table, $name! 🃏", 'hi' => "Welcome to the table, $n!",
+        'intro' => "You're officially an Ace now. Your progress is saved to this account: play on your phone or computer, just sign in with this email.",
+        'tipsT' => 'To get started:',
+        'tips' => ['🎸 Beat the band to level up and unlock new opponents', '🏁 Take on the bonus challenges to earn StarPicks', '🤖 Make it to the boss REAL-X, the Architect of Reality', '🌍 Open an online table and invite your friends', '🏆 Climb the weekly leaderboard'],
+        'beta' => "The game is in beta and you're one of the first to play. Found a bug or have an idea? Just reply to this email, we read everything.",
+        'btn' => 'Play now', 'bye' => 'See you at the table!'],
+      'es' => ['subj' => "¡Bienvenido a la mesa, $name! 🃏", 'hi' => "¡Bienvenido a la mesa, $n!",
+        'intro' => 'Ahora eres oficialmente un Ace. Tu progreso está guardado en esta cuenta: juega en el celular o en la computadora, solo entra con este correo.',
+        'tipsT' => 'Para empezar:',
+        'tips' => ['🎸 Vence a la banda para subir de nivel y desbloquear nuevos rivales', '🏁 Juega los desafíos extra para ganar StarPicks', '🤖 Llega hasta el jefe REAL-X, el Arquitecto de la Realidad', '🌍 Crea una mesa online e invita a tus amigos', '🏆 Pelea por el ranking de la semana'],
+        'beta' => 'El juego está en fase de pruebas y estás entre los primeros en jugar. ¿Encontraste un error o tienes una idea? Solo responde este correo, leemos todo.',
+        'btn' => 'Jugar ahora', 'bye' => '¡Nos vemos en la mesa!'],
+    ][$lang] ?? null;
+    if (!$L) return null;
+    $url = 'https://staraceband.com/game';
+    $text = $L['hi'] . "\n\n" . $L['intro'] . "\n\n" . $L['tipsT'] . "\n" . implode("\n", $L['tips']) . "\n\n" . $L['beta'] . "\n\n" . $L['btn'] . ": $url\n\n" . $L['bye'] . "\nStarAce\n";
+    $li = ''; foreach ($L['tips'] as $t) $li .= '<tr><td style="padding:6px 0;font-size:15px;line-height:1.5;color:#fff3dc">' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . '</td></tr>';
+    $esc = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
+    $html = '<!doctype html><html><body style="margin:0;padding:0;background:#120306">'
+      . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#120306"><tr><td align="center" style="padding:24px 12px">'
+      . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#2b0b12;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">'
+      . '<tr><td><a href="' . $url . '"><img src="' . $url . '/email/banner.jpg" width="600" alt="Ace of Stars Game" style="display:block;width:100%;height:auto;border:0"></a></td></tr>'
+      . '<tr><td style="padding:28px 32px 8px"><h1 style="margin:0 0 14px;font-size:26px;line-height:1.2;color:#f5c94f">' . $L['hi'] . '</h1>'
+      . '<p style="margin:0 0 20px;font-size:16px;line-height:1.55;color:#fff3dc">' . $esc($L['intro']) . '</p>'
+      . '<p style="margin:0 0 6px;font-size:15px;font-weight:bold;color:#f5c94f">' . $esc($L['tipsT']) . '</p>'
+      . '<table role="presentation" cellpadding="0" cellspacing="0">' . $li . '</table></td></tr>'
+      . '<tr><td align="center" style="padding:24px 32px"><a href="' . $url . '" style="display:inline-block;background:#f5c94f;color:#2b0b12;font-weight:bold;font-size:18px;text-decoration:none;padding:15px 38px;border-radius:999px">' . $esc($L['btn']) . ' 🃏</a></td></tr>'
+      . '<tr><td style="padding:0 32px 26px"><p style="margin:0;padding:16px 18px;background:rgba(0,0,0,.28);border-radius:12px;font-size:14px;line-height:1.55;color:#e8d8bf">' . $esc($L['beta']) . '</p></td></tr>'
+      . '<tr><td style="padding:0 32px 30px;font-size:15px;color:#fff3dc">' . $esc($L['bye']) . '<br><b style="color:#f5c94f">StarAce</b></td></tr>'
+      . '</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#8a6b70;margin:16px 0 0"><a href="https://staraceband.com" style="color:#8a6b70">staraceband.com</a></p></td></tr></table></body></html>';
+    return [$L['subj'], $text, $html];
 }
 
 $lock = fopen($dir . '/.lock', 'c');
@@ -455,6 +513,13 @@ if ($a === 'verify' || $a === 'link') {
     jsave($rankFile, $R); jsave($playFile, $P);
     flock($lock, LOCK_UN);
     if ($isNew) {
+        // responde o jogo primeiro, depois manda os e-mails sem deixar o jogador esperando
+        $resp = json_encode(full($R, $P, $acctKey) + ['ok' => true, 'new' => true], JSON_UNESCAPED_UNICODE);
+        http_response_code(200); header('Content-Length: ' . strlen($resp)); header('Connection: close'); echo $resp;
+        if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else { @ob_end_flush(); flush(); }
+        ignore_user_abort(true);
+        $W = welcome_mail($name, $lang);
+        if ($W) send_mail($email, $W[0], $W[1], FANS, $W[2]);
         $via = $src === 'app' ? 'app StarAce' : 'site staraceband.com';
         $when = gmdate('d/m/Y H:i', time() - 3 * 3600);
         send_mail(FANS, "[ACE OF STARS GAME] Novo cadastro via " . ($src === 'app' ? 'APP' : 'SITE') . ": $name",
@@ -466,6 +531,7 @@ if ($a === 'verify' || $a === 'link') {
             "Aceita receber novidades: " . ($optin ? 'SIM' : 'não') . "\n" .
             "Idioma: $lang\n" .
             "Data: $when (Brasília)\n", $email);
+        exit;
     }
     out(full($R, $P, $acctKey) + ['ok' => true, 'new' => $isNew]);
 }

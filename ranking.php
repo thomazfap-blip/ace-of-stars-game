@@ -258,24 +258,28 @@ function welcome_mail($name, $lang) {
         'tipsT' => 'Pra começar bem:',
         'tips' => ['🎸 Vença a banda pra subir de nível e destravar novos adversários', '🏁 Encare os desafios bônus pra ganhar StarPicks', '🤖 Chegue até o chefão REAL-X, o Arquiteto da Realidade', '🌍 Crie uma mesa online e chame seus amigos', '🏆 Dispute o ranking da semana'],
         'beta' => 'O jogo está em fase de testes e você está entre os primeiros a jogar. Achou um bug ou teve uma ideia? É só responder este e-mail, a gente lê tudo.',
-        'btn' => 'Jogar agora', 'bye' => 'Nos vemos na mesa!'],
+        'btn' => 'Jogar agora', 'follow' => 'Siga a StarAce', 'app' => 'Baixe o app StarAce', 'bye' => 'Nos vemos na mesa!'],
       'en' => ['subj' => "Welcome to the table, $name! 🃏", 'hi' => "Welcome to the table, $n!",
         'intro' => "You're officially an Ace now. Your progress is saved to this account: play on your phone or computer, just sign in with this email.",
         'tipsT' => 'To get started:',
         'tips' => ['🎸 Beat the band to level up and unlock new opponents', '🏁 Take on the bonus challenges to earn StarPicks', '🤖 Make it to the boss REAL-X, the Architect of Reality', '🌍 Open an online table and invite your friends', '🏆 Climb the weekly leaderboard'],
         'beta' => "The game is in beta and you're one of the first to play. Found a bug or have an idea? Just reply to this email, we read everything.",
-        'btn' => 'Play now', 'bye' => 'See you at the table!'],
+        'btn' => 'Play now', 'follow' => 'Follow StarAce', 'app' => 'Get the StarAce app', 'bye' => 'See you at the table!'],
       'es' => ['subj' => "¡Bienvenido a la mesa, $name! 🃏", 'hi' => "¡Bienvenido a la mesa, $n!",
         'intro' => 'Ahora eres oficialmente un Ace. Tu progreso está guardado en esta cuenta: juega en el celular o en la computadora, solo entra con este correo.',
         'tipsT' => 'Para empezar:',
         'tips' => ['🎸 Vence a la banda para subir de nivel y desbloquear nuevos rivales', '🏁 Juega los desafíos extra para ganar StarPicks', '🤖 Llega hasta el jefe REAL-X, el Arquitecto de la Realidad', '🌍 Crea una mesa online e invita a tus amigos', '🏆 Pelea por el ranking de la semana'],
         'beta' => 'El juego está en fase de pruebas y estás entre los primeros en jugar. ¿Encontraste un error o tienes una idea? Solo responde este correo, leemos todo.',
-        'btn' => 'Jugar ahora', 'bye' => '¡Nos vemos en la mesa!'],
+        'btn' => 'Jugar ahora', 'follow' => 'Sigue a StarAce', 'app' => 'Descarga la app StarAce', 'bye' => '¡Nos vemos en la mesa!'],
     ][$lang] ?? null;
     if (!$L) return null;
     $url = 'https://staraceband.com/game';
-    $text = $L['hi'] . "\n\n" . $L['intro'] . "\n\n" . $L['tipsT'] . "\n" . implode("\n", $L['tips']) . "\n\n" . $L['beta'] . "\n\n" . $L['btn'] . ": $url\n\n" . $L['bye'] . "\nStarAce\n";
+    $soc = ['Instagram' => 'https://www.instagram.com/staraceband', 'Spotify' => 'https://open.spotify.com/artist/2uhVrtDbQHZLrcrokN9Lon',
+            'Apple Music' => 'https://music.apple.com/artist/starace/456832009', 'YouTube' => 'https://www.youtube.com/@staraceband'];
+    $appUrl = 'https://api.myseat.com/app/starace';
+    $text = $L['hi'] . "\n\n" . $L['intro'] . "\n\n" . $L['tipsT'] . "\n" . implode("\n", $L['tips']) . "\n\n" . $L['beta'] . "\n\n" . $L['btn'] . ": $url\n\n" . $L['bye'] . "\nStarAce\n\n— " . $L['follow'] . " —\n" . implode("\n", array_map(function ($k, $v) { return "$k: $v"; }, array_keys($soc), $soc)) . "\n" . $L['app'] . ": $appUrl\nhttps://staraceband.com\n";
     $li = ''; foreach ($L['tips'] as $t) $li .= '<tr><td style="padding:6px 0;font-size:15px;line-height:1.5;color:#fff3dc">' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . '</td></tr>';
+    $pl = ''; foreach ($soc as $k => $v) $pl .= '<a href="' . $v . '" style="display:inline-block;margin:4px;padding:9px 16px;border:1px solid #f5c94f;border-radius:999px;color:#f5c94f;text-decoration:none;font-size:14px;font-weight:bold">' . $k . '</a>';
     $esc = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
     $html = '<!doctype html><html><body style="margin:0;padding:0;background:#120306">'
       . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#120306"><tr><td align="center" style="padding:24px 12px">'
@@ -288,7 +292,10 @@ function welcome_mail($name, $lang) {
       . '<tr><td align="center" style="padding:24px 32px"><a href="' . $url . '" style="display:inline-block;background:#f5c94f;color:#2b0b12;font-weight:bold;font-size:18px;text-decoration:none;padding:15px 38px;border-radius:999px">' . $esc($L['btn']) . ' 🃏</a></td></tr>'
       . '<tr><td style="padding:0 32px 26px"><p style="margin:0;padding:16px 18px;background:rgba(0,0,0,.28);border-radius:12px;font-size:14px;line-height:1.55;color:#e8d8bf">' . $esc($L['beta']) . '</p></td></tr>'
       . '<tr><td style="padding:0 32px 30px;font-size:15px;color:#fff3dc">' . $esc($L['bye']) . '<br><b style="color:#f5c94f">StarAce</b></td></tr>'
-      . '</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#8a6b70;margin:16px 0 0"><a href="https://staraceband.com" style="color:#8a6b70">staraceband.com</a></p></td></tr></table></body></html>';
+      . '<tr><td align="center" style="padding:22px 24px 28px;border-top:1px solid rgba(245,201,79,.25);background:rgba(0,0,0,.18)">'
+      . '<p style="margin:0 0 10px;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#f5c94f">' . $esc($L['follow']) . '</p>' . $pl
+      . '<p style="margin:14px 0 0;font-size:14px;color:#e8d8bf">📱 <a href="' . $appUrl . '" style="color:#fff3dc;font-weight:bold">' . $esc($L['app']) . '</a> &nbsp;·&nbsp; 🌐 <a href="https://staraceband.com" style="color:#fff3dc;font-weight:bold">staraceband.com</a></p></td></tr>'
+      . '</table></td></tr></table></body></html>';
     return [$L['subj'], $text, $html];
 }
 

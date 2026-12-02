@@ -251,21 +251,23 @@ function send_mail($to, $subj, $body, $replyTo = null, $html = null) {
 
 // e-mail de boas-vindas que o jogador recebe ao se cadastrar
 function welcome_mail($name, $lang) {
+    // sem nome de Ace de verdade (o jogo manda "Você"/"You"/"Tú"/"Ace" de padrão), cumprimenta sem nome
+    $noName = in_array(mb_strtolower(trim($name)), ['', 'você', 'voce', 'you', 'tú', 'tu', 'ace'], true);
     $n = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
     $L = [
-      'pt' => ['subj' => "Bem-vindo à mesa, $name! 🃏", 'hi' => "Bem-vindo à mesa, $n!",
+      'pt' => ['subj' => $noName ? 'Bem-vindo à mesa! 🃏' : "Bem-vindo à mesa, $name! 🃏", 'hi' => $noName ? 'Bem-vindo à mesa!' : "Bem-vindo à mesa, $n!",
         'intro' => 'Agora você é oficialmente um Ace. Seu progresso está salvo nesta conta: dá pra jogar no celular ou no computador, é só entrar com este e-mail.',
         'tipsT' => 'Pra começar bem:',
         'tips' => ['🎸 Vença a banda pra subir de nível e destravar novos adversários', '🏁 Encare os desafios bônus pra ganhar StarPicks', '🤖 Chegue até o chefão REAL-X, o Arquiteto da Realidade', '🌍 Crie uma mesa online e chame seus amigos', '🏆 Dispute o ranking da semana'],
         'beta' => 'O jogo está em fase de testes e você está entre os primeiros a jogar. Achou um bug ou teve uma ideia? É só responder este e-mail, a gente lê tudo.',
         'btn' => 'Jogar agora', 'follow' => 'Siga a StarAce', 'app' => 'Baixe o app StarAce', 'bye' => 'Nos vemos na mesa!'],
-      'en' => ['subj' => "Welcome to the table, $name! 🃏", 'hi' => "Welcome to the table, $n!",
+      'en' => ['subj' => $noName ? 'Welcome to the table! 🃏' : "Welcome to the table, $name! 🃏", 'hi' => $noName ? 'Welcome to the table!' : "Welcome to the table, $n!",
         'intro' => "You're officially an Ace now. Your progress is saved to this account: play on your phone or computer, just sign in with this email.",
         'tipsT' => 'To get started:',
         'tips' => ['🎸 Beat the band to level up and unlock new opponents', '🏁 Take on the bonus challenges to earn StarPicks', '🤖 Make it to the boss REAL-X, the Architect of Reality', '🌍 Open an online table and invite your friends', '🏆 Climb the weekly leaderboard'],
         'beta' => "The game is in beta and you're one of the first to play. Found a bug or have an idea? Just reply to this email, we read everything.",
         'btn' => 'Play now', 'follow' => 'Follow StarAce', 'app' => 'Get the StarAce app', 'bye' => 'See you at the table!'],
-      'es' => ['subj' => "¡Bienvenido a la mesa, $name! 🃏", 'hi' => "¡Bienvenido a la mesa, $n!",
+      'es' => ['subj' => $noName ? '¡Bienvenido a la mesa! 🃏' : "¡Bienvenido a la mesa, $name! 🃏", 'hi' => $noName ? '¡Bienvenido a la mesa!' : "¡Bienvenido a la mesa, $n!",
         'intro' => 'Ahora eres oficialmente un Ace. Tu progreso está guardado en esta cuenta: juega en el celular o en la computadora, solo entra con este correo.',
         'tipsT' => 'Para empezar:',
         'tips' => ['🎸 Vence a la banda para subir de nivel y desbloquear nuevos rivales', '🏁 Juega los desafíos extra para ganar StarPicks', '🤖 Llega hasta el jefe REAL-X, el Arquitecto de la Realidad', '🌍 Crea una mesa online e invita a tus amigos', '🏆 Pelea por el ranking de la semana'],

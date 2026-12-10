@@ -783,6 +783,7 @@ details.rulesbox .rules{margin-top:8px}
 .navbtn em{position:absolute;top:0;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:#3bbf6a;color:#06210f;font:800 11px/18px Montserrat,sans-serif;font-style:normal;padding:0 4px}
 #app:not(.game){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .mequick{justify-content:center}
+#kartov[class*="mg-gh_"]{background:#0c0306}
 #kartov{position:fixed;inset:0;z-index:80;background:#0e3b1f;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #kartcv{display:block;touch-action:none}
 #kartcard{position:absolute;inset:0;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));background:rgba(10,2,4,.55)}
@@ -958,7 +959,7 @@ const TXT={
     trump:'Manilha', flip:'Vira', you:'Você', madeOf:(m,b)=>`fez ${m}/${b}`,
     styles:{bold:'Ousado',sly:'Sagaz',careful:'Cauteloso',calc:'Calculista',wild:'Imprevisível',hooked:'Preciso',hooked2:'Agressivo',hooked3:'Frio',road:'Organizado',master:'Estrategista',pro:'Lendário'},
     roles:{roadmgr:'Road manager',architect:'Arquiteto da Realidade',surfer:'Surfista',yogi:'Mestre da ioga',tennis:'Tenista',fisher:'Pescador',f1:'Piloto de F1',producer:'Produtor',guitarVox:'Guitarra',drums:'Bateria',bassVox:'Baixo',voxKeys:'Teclado e violão',guitar:'Guitarra',sound:'Técnico de som',roadie:'Roadie',video:'Videomaker'},
-    spNames:{boss_realx:'REAL-X',sp_julio:'Julio Surfista',sp_bia:'Bia da Ioga',sp_chris:'Chris Tenista',sp_thomaz:'Thomaz Pescador',sp_luiz:'Luiz Piloto'}, introSkip:'Pular',bossT:'Chefões', tabBoss:'👑 Chefões', bossSub:'Os Chefões: os adversários mais difíceis do jogo. Contra um Chefão é sempre 1 contra 1, com a música dele. REAL-X, o Arquiteto da Realidade, enxerga tudo, escaneia sua mão, toma cerveja e uísque pra voltar e ainda pode invocar o Dark Side. Vencer um Chefão vale muitos pontos.', bossLv:'chefão com poderes, o mais difícil do jogo', scanMsg:n=>`🔍 ${n} escaneou sua mão!`, bossDrink:(n,j)=>j?`${n} tomou um uísque e voltou com 2 vidas!`:`${n} tomou uma cerveja e voltou com 1 vida!`, bossDark:n=>`${n} invocou o Dark Side!`, rulesShort:'Força das cartas, manilhas, rodadas especiais e tudo o que vale na mesa.', turnT:'Sua turnê',turnSub:'Cada partida te leva mais longe na estrada. Ganhe pontos, suba de nível e destrave poderes e personagens.',turnYou:p=>`Você · ${p} pts`,turnLeft:p=>`faltam ${p} pts`,turnMake:'Monte seu Ace',turnMakeSub:'O primeiro passo da turnê: crie seu personagem.',turnMakeBtn:'Criar personagem',turnStart:'Você começa aqui',turnCrew:'Libera a equipe',turnNext:'Próxima parada!',turnSpecial:'5 versões turbinadas da banda',turnBoss:'REAL-X, o Arquiteto da Realidade',turnSpecialT:'Banda Especial',turnBossT:'Chefão',turnBand:'Banda completa',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 moldura dourada',turnOpen:'🚌 Ver sua turnê',turnNextStop:n=>`Próxima parada: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} de ${c} pts`,navPlay:'Jogar', navOnline:'Online', navMe:'Perfil', lvSpT:'Banda Especial', lvSpSub:'libera na mesa, joga muito e vale mais pontos', tabSpecial:'★ Especial', specialSub:'A Banda Especial: versões lendárias da StarAce. Jogam quase sem errar e são muito difíceis de vencer, mas cada um na mesa vale muito mais pontos. Liberam a partir de 1000 pts.',
+    spNames:{boss_realx:'REAL-X',sp_julio:'Julio Surfista',sp_bia:'Bia da Ioga',sp_chris:'Chris Tenista',sp_thomaz:'Thomaz Pescador',sp_luiz:'Luiz Piloto',julio:'Julio Guitar Hero',chris:'Chris Guitar Hero',luiz:'Luiz Bass Hero',bia:'Bia Acoustic Hero',thomaz:'Thomaz Drum Hero'}, introSkip:'Pular',bossT:'Chefões', tabBoss:'👑 Chefões', bossSub:'Os Chefões: os adversários mais difíceis do jogo. Contra um Chefão é sempre 1 contra 1, com a música dele. REAL-X, o Arquiteto da Realidade, enxerga tudo, escaneia sua mão, toma cerveja e uísque pra voltar e ainda pode invocar o Dark Side. Vencer um Chefão vale muitos pontos.', bossLv:'chefão com poderes, o mais difícil do jogo', scanMsg:n=>`🔍 ${n} escaneou sua mão!`, bossDrink:(n,j)=>j?`${n} tomou um uísque e voltou com 2 vidas!`:`${n} tomou uma cerveja e voltou com 1 vida!`, bossDark:n=>`${n} invocou o Dark Side!`, rulesShort:'Força das cartas, manilhas, rodadas especiais e tudo o que vale na mesa.', turnT:'Sua turnê',turnSub:'Cada partida te leva mais longe na estrada. Ganhe pontos, suba de nível e destrave poderes e personagens.',turnYou:p=>`Você · ${p} pts`,turnLeft:p=>`faltam ${p} pts`,turnMake:'Monte seu Ace',turnMakeSub:'O primeiro passo da turnê: crie seu personagem.',turnMakeBtn:'Criar personagem',turnStart:'Você começa aqui',turnCrew:'Libera a equipe',turnNext:'Próxima parada!',turnSpecial:'5 versões turbinadas da banda',turnBoss:'REAL-X, o Arquiteto da Realidade',turnSpecialT:'Banda Especial',turnBossT:'Chefão',turnBand:'Banda completa',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 moldura dourada',turnOpen:'🚌 Ver sua turnê',turnNextStop:n=>`Próxima parada: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} de ${c} pts`,navPlay:'Jogar', navOnline:'Online', navMe:'Perfil', lvSpT:'Banda Especial', lvSpSub:'libera na mesa, joga muito e vale mais pontos', tabSpecial:'★ Especial', specialSub:'A Banda Especial: versões lendárias da StarAce. Jogam quase sem errar e são muito difíceis de vencer, mas cada um na mesa vale muito mais pontos. Liberam a partir de 1000 pts.',
     tabBand:'Banda', tabCrew:'Equipe', allTab:g=>g==='band'?'Chamar a banda toda':g==='crew'?'Chamar a equipe toda':g==='boss'?'Chamar os Chefões':'Chamar a Banda Especial', crewSub:'A equipe que roda com a StarAce. Nível mais alto que o da banda: aqui o jogo é sério.',
     edT:'Crie seu Ace', edSex:'Corpo', edSexes:['Masculino','Feminino'], edSkin:'Tom de pele', edHair:'Cabelo', edHairColor:'Cor do cabelo', edBeard:'Barba', edAcc:'Adereços (escolha vários)', edOut:'Roupa', edBg:'Fundo', edRand:'🎲 Sortear', edSave:'Salvar', edCancel:'Cancelar', edNew:'Monte seu personagem', edEdit:'Editar seu personagem',
     tWeak:'mais fraca', tStrong:'mais forte', tKills:'mata', tLoses:'perde pra', tWith:'com o Zap na rodada', tWithout:'sem o Zap: qualquer carta', tVira:'vira', tMani:'manilha',
@@ -1055,7 +1056,7 @@ const TXT={
     trump:'Trump', flip:'Flip', you:'You', madeOf:(m,b)=>`took ${m}/${b}`,
     styles:{bold:'Bold',sly:'Sharp',careful:'Careful',calc:'Calculating',wild:'Wild card',hooked:'Precise',hooked2:'Aggressive',hooked3:'Ice-cold',road:'Organized',master:'Strategist',pro:'Legendary'},
     roles:{roadmgr:'Road manager',architect:'The Architect of Reality',surfer:'Surfer',yogi:'Yoga master',tennis:'Tennis player',fisher:'Fisherman',f1:'F1 driver',producer:'Producer',guitarVox:'Guitar',drums:'Drums',bassVox:'Bass',voxKeys:'Keys & acoustic guitar',guitar:'Guitar',sound:'Sound engineer',roadie:'Roadie',video:'Video maker'},
-    spNames:{boss_realx:'REAL-X',sp_julio:'Surfer Julio',sp_bia:'Yogi Bia',sp_chris:'Tennis Pro Chris',sp_thomaz:'Fisherman Thomaz',sp_luiz:'Racer Luiz'}, introSkip:'Skip',bossT:'Bosses', tabBoss:'👑 Bosses', bossSub:'The Bosses: the hardest opponents in the game. A Boss is always one-on-one, with their own song. REAL-X, the Architect of Reality, sees everything, scans your hand, drinks beer and whisky to come back and can even summon the Dark Side. Beating a Boss is worth a lot of points.', bossLv:'boss with powers, the hardest in the game', scanMsg:n=>`🔍 ${n} scanned your hand!`, bossDrink:(n,j)=>j?`${n} had a whisky and came back with 2 lives!`:`${n} had a beer and came back with 1 life!`, bossDark:n=>`${n} summoned the Dark Side!`, rulesShort:'Card strength, trumps, special rounds and everything that goes at the table.', turnT:'Your tour',turnSub:'Every game takes you further down the road. Earn points, level up and unlock powers and characters.',turnYou:p=>`You · ${p} pts`,turnLeft:p=>`${p} pts to go`,turnMake:'Build your Ace',turnMakeSub:'First stop on the tour: create your character.',turnMakeBtn:'Create character',turnStart:'You start here',turnCrew:'Unlocks the crew',turnNext:'Next stop!',turnSpecial:'5 souped-up versions of the band',turnBoss:'REAL-X, the Architect of Reality',turnSpecialT:'Special Band',turnBossT:'Boss',turnBand:'Full band',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 gold frame',turnOpen:'🚌 See your tour',turnNextStop:n=>`Next stop: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} of ${c} pts`,navPlay:'Play', navOnline:'Online', navMe:'Profile', lvSpT:'Special Band', lvSpSub:'unlocks at the table, plays great and is worth more points', tabSpecial:'★ Special', specialSub:'The Special Band: legendary versions of StarAce. They almost never miss and are very hard to beat, but each one at the table is worth a lot more points. Unlocks from 1000 pts.',
+    spNames:{boss_realx:'REAL-X',sp_julio:'Surfer Julio',sp_bia:'Yogi Bia',sp_chris:'Tennis Pro Chris',sp_thomaz:'Fisherman Thomaz',sp_luiz:'Racer Luiz',julio:'Julio Guitar Hero',chris:'Chris Guitar Hero',luiz:'Luiz Bass Hero',bia:'Bia Acoustic Hero',thomaz:'Thomaz Drum Hero'}, introSkip:'Skip',bossT:'Bosses', tabBoss:'👑 Bosses', bossSub:'The Bosses: the hardest opponents in the game. A Boss is always one-on-one, with their own song. REAL-X, the Architect of Reality, sees everything, scans your hand, drinks beer and whisky to come back and can even summon the Dark Side. Beating a Boss is worth a lot of points.', bossLv:'boss with powers, the hardest in the game', scanMsg:n=>`🔍 ${n} scanned your hand!`, bossDrink:(n,j)=>j?`${n} had a whisky and came back with 2 lives!`:`${n} had a beer and came back with 1 life!`, bossDark:n=>`${n} summoned the Dark Side!`, rulesShort:'Card strength, trumps, special rounds and everything that goes at the table.', turnT:'Your tour',turnSub:'Every game takes you further down the road. Earn points, level up and unlock powers and characters.',turnYou:p=>`You · ${p} pts`,turnLeft:p=>`${p} pts to go`,turnMake:'Build your Ace',turnMakeSub:'First stop on the tour: create your character.',turnMakeBtn:'Create character',turnStart:'You start here',turnCrew:'Unlocks the crew',turnNext:'Next stop!',turnSpecial:'5 souped-up versions of the band',turnBoss:'REAL-X, the Architect of Reality',turnSpecialT:'Special Band',turnBossT:'Boss',turnBand:'Full band',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 gold frame',turnOpen:'🚌 See your tour',turnNextStop:n=>`Next stop: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} of ${c} pts`,navPlay:'Play', navOnline:'Online', navMe:'Profile', lvSpT:'Special Band', lvSpSub:'unlocks at the table, plays great and is worth more points', tabSpecial:'★ Special', specialSub:'The Special Band: legendary versions of StarAce. They almost never miss and are very hard to beat, but each one at the table is worth a lot more points. Unlocks from 1000 pts.',
     tabBand:'Band', tabCrew:'Crew', allTab:g=>g==='band'?'Call the whole band':g==='crew'?'Call the whole crew':g==='boss'?'Call the Bosses':'Call the Special Band', crewSub:'The crew that tours with StarAce. A higher level than the band: this is the serious table.',
     edT:'Create your Ace', edSex:'Body', edSexes:['Male','Female'], edSkin:'Skin tone', edHair:'Hair', edHairColor:'Hair color', edBeard:'Beard', edAcc:'Accessories (pick several)', edOut:'Outfit', edBg:'Background', edRand:'🎲 Shuffle', edSave:'Save', edCancel:'Cancel', edNew:'Create your character', edEdit:'Edit your character',
     tWeak:'weakest', tStrong:'strongest', tKills:'kills', tLoses:'loses to', tWith:'with the Zap in the trick', tWithout:'no Zap: any card', tVira:'flip', tMani:'trump',
@@ -1152,7 +1153,7 @@ const TXT={
     trump:'Manilla', flip:'Muestra', you:'Tú', madeOf:(m,b)=>`hizo ${m}/${b}`,
     styles:{bold:'Atrevido',sly:'Sagaz',careful:'Cauteloso',calc:'Calculadora',wild:'Impredecible',hooked:'Preciso',hooked2:'Agresivo',hooked3:'Frío',road:'Organizado',master:'Estratega',pro:'Legendario'},
     roles:{roadmgr:'Road manager',architect:'Arquitecto de la Realidad',surfer:'Surfista',yogi:'Maestra de yoga',tennis:'Tenista',fisher:'Pescador',f1:'Piloto de F1',producer:'Productor',guitarVox:'Guitarra',drums:'Batería',bassVox:'Bajo',voxKeys:'Teclado y guitarra acústica',guitar:'Guitarra',sound:'Técnico de sonido',roadie:'Roadie',video:'Videomaker'},
-    spNames:{boss_realx:'REAL-X',sp_julio:'Julio Surfista',sp_bia:'Bia del Yoga',sp_chris:'Chris Tenista',sp_thomaz:'Thomaz Pescador',sp_luiz:'Luiz Piloto'}, introSkip:'Saltar',bossT:'Jefes', tabBoss:'👑 Jefes', bossSub:'Los Jefes: los rivales más difíciles del juego. Contra un Jefe siempre es mano a mano, con su propia canción. REAL-X, el Arquitecto de la Realidad, lo ve todo, escanea tu mano, toma cerveza y whisky para volver y hasta puede invocar el Dark Side. Vencer a un Jefe vale muchos puntos.', bossLv:'jefe con poderes, el más difícil del juego', scanMsg:n=>`🔍 ¡${n} escaneó tu mano!`, bossDrink:(n,j)=>j?`¡${n} se tomó un whisky y volvió con 2 vidas!`:`¡${n} se tomó una cerveza y volvió con 1 vida!`, bossDark:n=>`¡${n} invocó el Dark Side!`, rulesShort:'Fuerza de las cartas, manillas, rondas especiales y todo lo que vale en la mesa.', turnT:'Tu gira',turnSub:'Cada partida te lleva más lejos en la ruta. Gana puntos, sube de nivel y desbloquea poderes y personajes.',turnYou:p=>`Tú · ${p} pts`,turnLeft:p=>`faltan ${p} pts`,turnMake:'Arma tu Ace',turnMakeSub:'La primera parada de la gira: crea tu personaje.',turnMakeBtn:'Crear personaje',turnStart:'Empiezas aquí',turnCrew:'Desbloquea el equipo',turnNext:'¡Próxima parada!',turnSpecial:'5 versiones potenciadas de la banda',turnBoss:'REAL-X, el Arquitecto de la Realidad',turnSpecialT:'Banda Especial',turnBossT:'Jefe',turnBand:'Banda completa',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 marco dorado',turnOpen:'🚌 Ver tu gira',turnNextStop:n=>`Próxima parada: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} de ${c} pts`,navPlay:'Jugar', navOnline:'Online', navMe:'Perfil', lvSpT:'Banda Especial', lvSpSub:'se desbloquea en la mesa, juega muy bien y vale más puntos', tabSpecial:'★ Especial', specialSub:'La Banda Especial: versiones legendarias de StarAce. Casi no fallan y son muy difíciles de vencer, pero cada uno en la mesa vale muchos más puntos. Se desbloquean desde 1000 pts.',
+    spNames:{boss_realx:'REAL-X',sp_julio:'Julio Surfista',sp_bia:'Bia del Yoga',sp_chris:'Chris Tenista',sp_thomaz:'Thomaz Pescador',sp_luiz:'Luiz Piloto',julio:'Julio Guitar Hero',chris:'Chris Guitar Hero',luiz:'Luiz Bass Hero',bia:'Bia Acoustic Hero',thomaz:'Thomaz Drum Hero'}, introSkip:'Saltar',bossT:'Jefes', tabBoss:'👑 Jefes', bossSub:'Los Jefes: los rivales más difíciles del juego. Contra un Jefe siempre es mano a mano, con su propia canción. REAL-X, el Arquitecto de la Realidad, lo ve todo, escanea tu mano, toma cerveza y whisky para volver y hasta puede invocar el Dark Side. Vencer a un Jefe vale muchos puntos.', bossLv:'jefe con poderes, el más difícil del juego', scanMsg:n=>`🔍 ¡${n} escaneó tu mano!`, bossDrink:(n,j)=>j?`¡${n} se tomó un whisky y volvió con 2 vidas!`:`¡${n} se tomó una cerveza y volvió con 1 vida!`, bossDark:n=>`¡${n} invocó el Dark Side!`, rulesShort:'Fuerza de las cartas, manillas, rondas especiales y todo lo que vale en la mesa.', turnT:'Tu gira',turnSub:'Cada partida te lleva más lejos en la ruta. Gana puntos, sube de nivel y desbloquea poderes y personajes.',turnYou:p=>`Tú · ${p} pts`,turnLeft:p=>`faltan ${p} pts`,turnMake:'Arma tu Ace',turnMakeSub:'La primera parada de la gira: crea tu personaje.',turnMakeBtn:'Crear personaje',turnStart:'Empiezas aquí',turnCrew:'Desbloquea el equipo',turnNext:'¡Próxima parada!',turnSpecial:'5 versiones potenciadas de la banda',turnBoss:'REAL-X, el Arquitecto de la Realidad',turnSpecialT:'Banda Especial',turnBossT:'Jefe',turnBand:'Banda completa',turnBeer:n=>`🍺 +${n}`,turnJack:n=>`🥃 +${n}`,turnFrame:'👑 marco dorado',turnOpen:'🚌 Ver tu gira',turnNextStop:n=>`Próxima parada: ${n}`,turnOf:(a,b,c)=>`${a} → ${b} de ${c} pts`,navPlay:'Jugar', navOnline:'Online', navMe:'Perfil', lvSpT:'Banda Especial', lvSpSub:'se desbloquea en la mesa, juega muy bien y vale más puntos', tabSpecial:'★ Especial', specialSub:'La Banda Especial: versiones legendarias de StarAce. Casi no fallan y son muy difíciles de vencer, pero cada uno en la mesa vale muchos más puntos. Se desbloquean desde 1000 pts.',
     tabBand:'Banda', tabCrew:'Equipo', allTab:g=>g==='band'?'Llamar a toda la banda':g==='crew'?'Llamar a todo el equipo':g==='boss'?'Llamar a los Jefes':'Llamar a la Banda Especial', crewSub:'El equipo que sale de gira con StarAce. Nivel más alto que la banda: acá se juega en serio.',
     edT:'Crea tu Ace', edSex:'Cuerpo', edSexes:['Masculino','Femenino'], edSkin:'Tono de piel', edHair:'Pelo', edHairColor:'Color de pelo', edBeard:'Barba', edAcc:'Accesorios (elige varios)', edOut:'Ropa', edBg:'Fondo', edRand:'🎲 Sortear', edSave:'Guardar', edCancel:'Cancelar', edNew:'Arma tu personaje', edEdit:'Edita tu personaje',
     tWeak:'más baja', tStrong:'más alta', tKills:'mata', tLoses:'pierde con', tWith:'con el Zap en la ronda', tWithout:'sin el Zap: cualquier carta', tVira:'muestra', tMani:'manilla',
@@ -3331,39 +3332,54 @@ function turnHTML(){
 }
 // ---------- Desafios da banda: mini-jogos contra os especiais ----------
 const MINI_T={
-  pt:{short:{kart:'Kart',fish:'Pescaria',surf:'Surfe',yoga:'Yoga',tennis:'Tênis'},vs:'contra',freeNow:'🎁 Você tem 1 jogo grátis hoje, em qualquer desafio.',freeGone:c=>`Jogo grátis de hoje já usado. Volta amanhã ou jogue de novo por ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Seu jogo grátis de hoje.',costOne:c=>`Você já usou o jogo grátis de hoje. Jogar de novo custa ${c} StarPicks.`,noPts:c=>`Você já usou o jogo grátis de hoje. Pra jogar de novo precisa de ${c} StarPicks. Ganhe mais jogando Ace of Stars!`,payStart:c=>`Jogar (−${c} ${PICK_SVG})`,boxT:'🏁 Desafios da banda',bonusT:'⚡ Desafios bônus',found:(n,t)=>`${n} de ${t} descobertos`,today:k=>k?'1 jogo grátis hoje':'grátis de novo amanhã',secret:'Desafio secreto',secretSub:'Continue jogando Ace of Stars pra descobrir.',invT:'⚡ Novo desafio bônus!',invP:(n,g)=>`${n} te desafiou: ${g}!`,invSub:'Ganhe e leve um poder pro seu estoque.',accept:'Aceitar!',later:'Agora não',saved:'Fica guardado em ⚡ Desafios bônus, no seu Perfil. Você tem 1 jogo grátis por dia.',ok:'Beleza',boxSub:'Ganhe dos especiais nos mini-jogos e leve poderes pro seu estoque.',go:'Jogar',done:'Amanhã tem mais ✓',
+  pt:{short:{kart:'Kart',fish:'Pescaria',surf:'Surfe',yoga:'Yoga',tennis:'Tênis',gh_rim:'Right In The Middle',gh_nash:'One More Night In Nashville',gh_real:'Real',gh_mars:'Break Out To Mars',gh_blue:'Blue Water'},vs:'contra',freeNow:'🎁 Você tem 1 jogo grátis hoje, em qualquer desafio.',freeGone:c=>`Jogo grátis de hoje já usado. Volta amanhã ou jogue de novo por ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Seu jogo grátis de hoje.',costOne:c=>`Você já usou o jogo grátis de hoje. Jogar de novo custa ${c} StarPicks.`,noPts:c=>`Você já usou o jogo grátis de hoje. Pra jogar de novo precisa de ${c} StarPicks. Ganhe mais jogando Ace of Stars!`,payStart:c=>`Jogar (−${c} ${PICK_SVG})`,boxT:'🏁 Desafios da banda',bonusT:'⚡ Desafios bônus',found:(n,t)=>`${n} de ${t} descobertos`,today:k=>k?'1 jogo grátis hoje':'grátis de novo amanhã',secret:'Desafio secreto',secretSub:'Continue jogando Ace of Stars pra descobrir.',invT:'⚡ Novo desafio bônus!',invP:(n,g)=>`${n} te desafiou: ${g}!`,invSub:'Ganhe e leve um poder pro seu estoque.',accept:'Aceitar!',later:'Agora não',saved:'Fica guardado em ⚡ Desafios bônus, no seu Perfil. Você tem 1 jogo grátis por dia.',ok:'Beleza',boxSub:'Ganhe dos especiais nos mini-jogos e leve poderes pro seu estoque.',go:'Jogar',done:'Amanhã tem mais ✓',
     g:{kart:{t:'Kart com o Luiz Piloto',s:'Chegue na frente dele.',p:'<b>Arraste o dedo</b> pra esquerda e pra direita pra pilotar. Pegue as ⭐ pra turbinar e desvie dos cones, pneus e óleo.'},
        fish:{t:'Pescaria com o Thomaz Pescador',s:'Pesque mais quilos em 30 segundos.',p:'Quando a boia <b>afundar</b> e aparecer o <b>!</b>, toque rápido pra fisgar. Quanto mais rápido, maior o peixe. Se tocar antes da hora ou numa beliscada, o peixe foge.'},
        surf:{t:'Surfe com o Julio Surfista',s:'Faça mais pontos nas ondas.',p:'Toque pra <b>pular</b> as pedras. No ar, toque de novo pra dar uma <b>manobra</b> (vale muito ponto), mas se não der tempo de completar antes de cair, você toma vaca.'},
        yoga:{t:'Yoga com a Bia da Ioga',s:'Fique mais tempo em equilíbrio.',p:'<b>Segure</b> o lado esquerdo ou direito da tela pra corrigir o corpo e manter o ponteiro no <b>verde</b>. Quanto mais no centro, mais ponto. Se pender demais, você cai.'},
-       tennis:{t:'Tênis com o Chris Tenista',s:'Feche 5 pontos antes dele.',p:'<b>Arraste o dedo</b> pra mexer a raquete. Rebater com a ponta da raquete manda a bola em diagonal. A bola acelera a cada troca.'}},
-    prizes:'Se ganhar, leva um destes:',once:'1 tentativa por dia.',start:'Começar!',back:'Voltar',offline:'Sem conexão: vale só pela diversão, sem prêmio.',tried:'Você já usou o jogo grátis de hoje. Volta amanhã!',go3:'JÁ!',
+       tennis:{t:'Tênis com o Chris Tenista',s:'Feche 5 pontos antes dele.',p:'<b>Arraste o dedo</b> pra mexer a raquete. Rebater com a ponta da raquete manda a bola em diagonal. A bola acelera a cada troca.'},
+       gh_rim:{t:'Julio Guitar Hero toca Right In The Middle',s:'Acerte 70% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>70%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'},
+       gh_nash:{t:'Chris Guitar Hero toca One More Night In Nashville',s:'Acerte 70% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>70%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'},
+       gh_real:{t:'Luiz Bass Hero toca Real',s:'Acerte 70% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>70%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'},
+       gh_mars:{t:'Bia Acoustic Hero toca Break Out To Mars',s:'Acerte 70% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>70%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'},
+       gh_blue:{t:'Thomaz Drum Hero toca Blue Water',s:'Acerte 68% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>68%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'}},
+    hero:{noSong:'A música não carregou: toque no ritmo das notas mesmo.',loading:'Afinando os instrumentos…',perfect:'Perfeito!',combo:n=>n+' em sequência',goal:n=>'meta '+n+'%',keys:'No teclado: D F J K',sayOops:'Opa, perdeu o tempo! 😅',sayGood:['Mandou bem! 🤘','Rock and roll! 🎸','Que show! ⭐']},prizes:'Se ganhar, leva um destes:',once:'1 tentativa por dia.',start:'Começar!',back:'Voltar',offline:'Sem conexão: vale só pela diversão, sem prêmio.',tried:'Você já usou o jogo grátis de hoje. Volta amanhã!',go3:'JÁ!',
     win:n=>`Você ganhou do ${n}!`,lose:n=>`${n} ganhou!`,loseSub:'Tenta de novo amanhã.',prizeT:'Seu prêmio',full:'Seu estoque já está cheio de tudo! Use uns poderes e volte amanhã.',names:{beer:'Cerveja',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'Foi pro seu estoque.',practice:'Partida de treino: sem prêmio.',err:'Não deu pra registrar o resultado. Tenta de novo amanhã.',
     say:{start:'Bora, Ace!',spin:'Rodei! 😵',lead:'Tchau! 🏎️',fish:'Esse é dos bons! 🎣',wave:'Que onda! 🤙',calm:'Respira… 🧘',ace:'Ace! 🎾'},pos:n=>n+'º',finish:'Chegada',kg:'kg',pts:'pts',
     fx:{early:'Assustou! 🐟💨',miss:'Escapou!',perfect:'Fisgada perfeita!',wipe:'Vaca! 🌊',trick:'Manobra!',fall:'Caiu!',zone:'Perfeito!',you:'Ponto seu!',op:'Ponto dele!'}},
-  en:{short:{kart:'Kart',fish:'Fishing',surf:'Surfing',yoga:'Yoga',tennis:'Tennis'},vs:'vs.',freeNow:'🎁 You have 1 free game today, in any challenge.',freeGone:c=>`Today's free game is used. Come back tomorrow or play again for ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Your free game for today.',costOne:c=>`You already used today's free game. Playing again costs ${c} StarPicks.`,noPts:c=>`You already used today's free game. To play again you need ${c} StarPicks. Earn more playing Ace of Stars!`,payStart:c=>`Play (−${c} ${PICK_SVG})`,boxT:'🏁 Band challenges',bonusT:'⚡ Bonus challenges',found:(n,t)=>`${n} of ${t} found`,today:k=>k?'1 free game today':'free again tomorrow',secret:'Secret challenge',secretSub:'Keep playing Ace of Stars to find it.',invT:'⚡ New bonus challenge!',invP:(n,g)=>`${n} challenged you: ${g}!`,invSub:'Win and take a power to your stock.',accept:'Accept!',later:'Not now',saved:'It stays in ⚡ Bonus challenges, on your Profile. You get 1 free game per day.',ok:'OK',boxSub:'Beat the special characters at mini-games and take powers to your stock.',go:'Play',done:'More tomorrow ✓',
+  en:{short:{kart:'Kart',fish:'Fishing',surf:'Surfing',yoga:'Yoga',tennis:'Tennis',gh_rim:'Right In The Middle',gh_nash:'One More Night In Nashville',gh_real:'Real',gh_mars:'Break Out To Mars',gh_blue:'Blue Water'},vs:'vs.',freeNow:'🎁 You have 1 free game today, in any challenge.',freeGone:c=>`Today's free game is used. Come back tomorrow or play again for ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Your free game for today.',costOne:c=>`You already used today's free game. Playing again costs ${c} StarPicks.`,noPts:c=>`You already used today's free game. To play again you need ${c} StarPicks. Earn more playing Ace of Stars!`,payStart:c=>`Play (−${c} ${PICK_SVG})`,boxT:'🏁 Band challenges',bonusT:'⚡ Bonus challenges',found:(n,t)=>`${n} of ${t} found`,today:k=>k?'1 free game today':'free again tomorrow',secret:'Secret challenge',secretSub:'Keep playing Ace of Stars to find it.',invT:'⚡ New bonus challenge!',invP:(n,g)=>`${n} challenged you: ${g}!`,invSub:'Win and take a power to your stock.',accept:'Accept!',later:'Not now',saved:'It stays in ⚡ Bonus challenges, on your Profile. You get 1 free game per day.',ok:'OK',boxSub:'Beat the special characters at mini-games and take powers to your stock.',go:'Play',done:'More tomorrow ✓',
     g:{kart:{t:'Kart vs. Racer Luiz',s:'Get there first.',p:'<b>Drag your finger</b> left and right to steer. Grab the ⭐ for a boost and dodge the cones, tires and oil.'},
        fish:{t:'Fishing vs. Fisherman Thomaz',s:'Catch more kilos in 30 seconds.',p:'When the float <b>sinks</b> and the <b>!</b> shows up, tap fast to hook. The faster, the bigger the fish. Tap too early or on a nibble and the fish gets away.'},
        surf:{t:'Surfing vs. Surfer Julio',s:'Score more on the waves.',p:'Tap to <b>jump</b> the rocks. In the air, tap again for a <b>trick</b> (big points), but if it isn\'t done before you land, you wipe out.'},
        yoga:{t:'Yoga vs. Yogi Bia',s:'Stay balanced longer.',p:'<b>Hold</b> the left or right side of the screen to correct your body and keep the needle in the <b>green</b>. The closer to the center, the more points. Lean too far and you fall.'},
-       tennis:{t:'Tennis vs. Tennis Pro Chris',s:'Win 5 points before him.',p:'<b>Drag your finger</b> to move the racket. Hitting with the tip sends the ball diagonally. The ball speeds up with every rally.'}},
-    prizes:'Win and you get one of these:',once:'1 try per day.',start:'Start!',back:'Back',offline:'No connection: just for fun, no prize.',tried:"You already used today's free game. Come back tomorrow!",go3:'GO!',
+       tennis:{t:'Tennis vs. Tennis Pro Chris',s:'Win 5 points before him.',p:'<b>Drag your finger</b> to move the racket. Hitting with the tip sends the ball diagonally. The ball speeds up with every rally.'},
+       gh_rim:{t:'Julio Guitar Hero plays Right In The Middle',s:'Hit 70% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>70%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'},
+       gh_nash:{t:'Chris Guitar Hero plays One More Night In Nashville',s:'Hit 70% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>70%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'},
+       gh_real:{t:'Luiz Bass Hero plays Real',s:'Hit 70% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>70%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'},
+       gh_mars:{t:'Bia Acoustic Hero plays Break Out To Mars',s:'Hit 70% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>70%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'},
+       gh_blue:{t:'Thomaz Drum Hero plays Blue Water',s:'Hit 68% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>68%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'}},
+    hero:{noSong:"The song didn't load: just tap in time with the notes.",loading:'Tuning up…',perfect:'Perfect!',combo:n=>n+' in a row',goal:n=>'goal '+n+'%',keys:'Keyboard: D F J K',sayOops:'Oops, lost the beat! 😅',sayGood:['Nice one! 🤘','Rock and roll! 🎸','What a show! ⭐']},prizes:'Win and you get one of these:',once:'1 try per day.',start:'Start!',back:'Back',offline:'No connection: just for fun, no prize.',tried:"You already used today's free game. Come back tomorrow!",go3:'GO!',
     win:n=>`You beat ${n}!`,lose:n=>`${n} won!`,loseSub:'Try again tomorrow.',prizeT:'Your prize',full:'Your stock is already full of everything! Use some powers and come back tomorrow.',names:{beer:'Beer',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'It went to your stock.',practice:'Practice game: no prize.',err:"Couldn't save the result. Try again tomorrow.",
     say:{start:"Let's go, Ace!",spin:'I spun! 😵',lead:'Bye! 🏎️',fish:'What a catch! 🎣',wave:'Sick wave! 🤙',calm:'Breathe… 🧘',ace:'Ace! 🎾'},pos:n=>['','1st','2nd'][n],finish:'Finish',kg:'kg',pts:'pts',
     fx:{early:'Scared it! 🐟💨',miss:'Got away!',perfect:'Perfect hook!',wipe:'Wipeout! 🌊',trick:'Trick!',fall:'Fell!',zone:'Perfect!',you:'Your point!',op:'His point!'}},
-  es:{short:{kart:'Kart',fish:'Pesca',surf:'Surf',yoga:'Yoga',tennis:'Tenis'},vs:'contra',freeNow:'🎁 Tienes 1 juego gratis hoy, en cualquier desafío.',freeGone:c=>`Ya usaste el juego gratis de hoy. Vuelve mañana o juega otra vez por ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Tu juego gratis de hoy.',costOne:c=>`Ya usaste el juego gratis de hoy. Jugar otra vez cuesta ${c} StarPicks.`,noPts:c=>`Ya usaste el juego gratis de hoy. Para jugar otra vez necesitas ${c} StarPicks. ¡Gana más jugando Ace of Stars!`,payStart:c=>`Jugar (−${c} ${PICK_SVG})`,boxT:'🏁 Desafíos de la banda',bonusT:'⚡ Desafíos bonus',found:(n,t)=>`${n} de ${t} descubiertos`,today:k=>k?'1 juego gratis hoy':'gratis otra vez mañana',secret:'Desafío secreto',secretSub:'Sigue jugando Ace of Stars para descubrirlo.',invT:'⚡ ¡Nuevo desafío bonus!',invP:(n,g)=>`¡${n} te desafió: ${g}!`,invSub:'Gana y llévate un poder a tu inventario.',accept:'¡Aceptar!',later:'Ahora no',saved:'Queda guardado en ⚡ Desafíos bonus, en tu Perfil. Tienes 1 juego gratis por día.',ok:'Listo',boxSub:'Gánales a los especiales en los minijuegos y lleva poderes a tu inventario.',go:'Jugar',done:'Mañana hay más ✓',
+  es:{short:{kart:'Kart',fish:'Pesca',surf:'Surf',yoga:'Yoga',tennis:'Tenis',gh_rim:'Right In The Middle',gh_nash:'One More Night In Nashville',gh_real:'Real',gh_mars:'Break Out To Mars',gh_blue:'Blue Water'},vs:'contra',freeNow:'🎁 Tienes 1 juego gratis hoy, en cualquier desafío.',freeGone:c=>`Ya usaste el juego gratis de hoy. Vuelve mañana o juega otra vez por ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Tu juego gratis de hoy.',costOne:c=>`Ya usaste el juego gratis de hoy. Jugar otra vez cuesta ${c} StarPicks.`,noPts:c=>`Ya usaste el juego gratis de hoy. Para jugar otra vez necesitas ${c} StarPicks. ¡Gana más jugando Ace of Stars!`,payStart:c=>`Jugar (−${c} ${PICK_SVG})`,boxT:'🏁 Desafíos de la banda',bonusT:'⚡ Desafíos bonus',found:(n,t)=>`${n} de ${t} descubiertos`,today:k=>k?'1 juego gratis hoy':'gratis otra vez mañana',secret:'Desafío secreto',secretSub:'Sigue jugando Ace of Stars para descubrirlo.',invT:'⚡ ¡Nuevo desafío bonus!',invP:(n,g)=>`¡${n} te desafió: ${g}!`,invSub:'Gana y llévate un poder a tu inventario.',accept:'¡Aceptar!',later:'Ahora no',saved:'Queda guardado en ⚡ Desafíos bonus, en tu Perfil. Tienes 1 juego gratis por día.',ok:'Listo',boxSub:'Gánales a los especiales en los minijuegos y lleva poderes a tu inventario.',go:'Jugar',done:'Mañana hay más ✓',
     g:{kart:{t:'Kart con Luiz Piloto',s:'Llega primero.',p:'<b>Arrastra el dedo</b> a la izquierda y a la derecha para manejar. Agarra las ⭐ para turbo y esquiva los conos, neumáticos y aceite.'},
        fish:{t:'Pesca con Thomaz Pescador',s:'Pesca más kilos en 30 segundos.',p:'Cuando la boya se <b>hunda</b> y aparezca el <b>!</b>, toca rápido para enganchar. Cuanto más rápido, más grande el pez. Si tocas antes o en un mordisqueo, el pez se escapa.'},
        surf:{t:'Surf con Julio Surfista',s:'Haz más puntos en las olas.',p:'Toca para <b>saltar</b> las rocas. En el aire, toca otra vez para una <b>maniobra</b> (vale mucho), pero si no la terminas antes de caer, te revuelca la ola.'},
        yoga:{t:'Yoga con Bia del Yoga',s:'Mantén el equilibrio más tiempo.',p:'<b>Mantén</b> el lado izquierdo o derecho de la pantalla para corregir el cuerpo y dejar la aguja en el <b>verde</b>. Cuanto más al centro, más puntos. Si te inclinas demasiado, te caes.'},
-       tennis:{t:'Tenis con Chris Tenista',s:'Gana 5 puntos antes que él.',p:'<b>Arrastra el dedo</b> para mover la raqueta. Pegarle con la punta manda la pelota en diagonal. La pelota acelera en cada intercambio.'}},
-    prizes:'Si ganas, te llevas uno de estos:',once:'1 intento por día.',start:'¡Empezar!',back:'Volver',offline:'Sin conexión: solo por diversión, sin premio.',tried:'Ya usaste el juego gratis de hoy. ¡Vuelve mañana!',go3:'¡YA!',
+       tennis:{t:'Tenis con Chris Tenista',s:'Gana 5 puntos antes que él.',p:'<b>Arrastra el dedo</b> para mover la raqueta. Pegarle con la punta manda la pelota en diagonal. La pelota acelera en cada intercambio.'},
+       gh_rim:{t:'Julio Guitar Hero toca Right In The Middle',s:'Acierta el 70% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>70%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'},
+       gh_nash:{t:'Chris Guitar Hero toca One More Night In Nashville',s:'Acierta el 70% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>70%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'},
+       gh_real:{t:'Luiz Bass Hero toca Real',s:'Acierta el 70% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>70%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'},
+       gh_mars:{t:'Bia Acoustic Hero toca Break Out To Mars',s:'Acierta el 70% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>70%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'},
+       gh_blue:{t:'Thomaz Drum Hero toca Blue Water',s:'Acierta el 68% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>68%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'}},
+    hero:{noSong:'La canción no cargó: toca al ritmo de las notas igual.',loading:'Afinando los instrumentos…',perfect:'¡Perfecto!',combo:n=>n+' seguidas',goal:n=>'meta '+n+'%',keys:'Teclado: D F J K',sayOops:'¡Uy, perdiste el ritmo! 😅',sayGood:['¡Bien ahí! 🤘','¡Rock and roll! 🎸','¡Qué show! ⭐']},prizes:'Si ganas, te llevas uno de estos:',once:'1 intento por día.',start:'¡Empezar!',back:'Volver',offline:'Sin conexión: solo por diversión, sin premio.',tried:'Ya usaste el juego gratis de hoy. ¡Vuelve mañana!',go3:'¡YA!',
     win:n=>`¡Le ganaste a ${n}!`,lose:n=>`¡${n} ganó!`,loseSub:'Inténtalo de nuevo mañana.',prizeT:'Tu premio',full:'¡Tu inventario ya está lleno de todo! Usa unos poderes y vuelve mañana.',names:{beer:'Cerveza',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'Fue a tu inventario.',practice:'Partida de práctica: sin premio.',err:'No se pudo guardar el resultado. Inténtalo mañana.',
     say:{start:'¡Vamos, Ace!',spin:'¡Giré! 😵',lead:'¡Chau! 🏎️',fish:'¡Qué pescado! 🎣',wave:'¡Qué ola! 🤙',calm:'Respira… 🧘',ace:'¡Ace! 🎾'},pos:n=>n+'º',finish:'Meta',kg:'kg',pts:'pts',
     fx:{early:'¡Lo asustaste! 🐟💨',miss:'¡Se escapó!',perfect:'¡Enganche perfecto!',wipe:'¡Revolcón! 🌊',trick:'¡Maniobra!',fall:'¡Te caíste!',zone:'¡Perfecto!',you:'¡Punto tuyo!',op:'¡Punto de él!'}},
 };
 const MT=()=>MINI_T[LANG]||MINI_T.pt;
-const MINI_LIST=[['kart','sp_luiz','🏁'],['fish','sp_thomaz','🎣'],['surf','sp_julio','🏄'],['yoga','sp_bia','🧘'],['tennis','sp_chris','🎾']];
+const MINI_LIST=[['kart','sp_luiz','🏁'],['fish','sp_thomaz','🎣'],['surf','sp_julio','🏄'],['yoga','sp_bia','🧘'],['tennis','sp_chris','🎾'],['gh_rim','julio','🎸'],['gh_nash','chris','🎸'],['gh_real','luiz','🎸'],['gh_mars','bia','🪕'],['gh_blue','thomaz','🥁']];
 const miniOpp=g=>BAND.find(b=>b.id===MINI_LIST.find(x=>x[0]===g)[1]);
 function miniFree(){ return !Rank.me||Rank.me.miniFree!==false; }
 function miniCanPay(){ return !!(Rank.me&&myPicks()>=miniCost()); }
@@ -3634,6 +3650,191 @@ const MINI_GAMES={
   },
 };
 
+const HERO_CH={"rim":{"b":109.0,"t":[2741,3008,3286,3832,4389,4935,5446,5748,6026,6839,7141,7663,7942,8244,8801,9335,9858,11541,12087,12644,13062,13445,14153,14548,14850,15256,15953,16499,16777,17044,17880,18147,18704,18971,19250,19807,20353,20910,21456,22246,22547,23360,23650,24753,25856,26669,26936,27783,28062,28608,29153,29711,30256,30535,30941,31359,31638,32184,32462,32729,33565,34390,34668,35760,36317,36862,37675,37965,38499,39068,39335,40160,40961,41263,41820,42377,42923,43190,43469,43736,44571,45106,45674,46220,46487,46777,47311,47880,48681,48972,49390,49668,50063,50597,51178,52002,52281,53372,54475,54742,55276,55589,56123,56681,56948,57784,58608,58887,59165,59978],"l":"03302033030321300111032230122021321202131311032202120002110113003120312121302203121230313222332300233132310101"},"nash":{"b":113.3,"t":[2281,2630,3013,3349,3883,5114,5648,6171,6519,6867,7181,7935,8620,9886,10768,11256,11639,12173,12498,12870,13230,13589,14100,14646,14994,15308,15633,16422,16933,17479,17827,18152,18524,19232,19928,20196,20474,20997,21357,21856,22367,22750,23110,23609,24096,24886,25594,26117,26825,27707,28775,29124,30528,31945,32293,32978,33350,33710,34766,35126,36182,36519,37239,37587,37936,38667,39004,39364,39712,40060,40408,40792,41128,41477,41825,42649,43230,43590,44124,44646,44994,45424,45737,46063,46422,47467,48176,48710,49232,49592,50300,50590,50857,51357,51705,52065,53121,53632,54178,54526,54909,55223,56268,56639,57359,57696,58056,58764,59472,60006],"l":"11213021133100021022201103102202202121103210211230210122121313101303330233030330322030001203330213202333031102"},"real":{"b":181.8,"t":[2234,2559,3209,3743,4184,4741,5078,6390,6831,7388,7830,9025,9467,9792,10349,11011,11336,11684,11998,12462,12775,13101,13402,13716,14320,14749,15376,15736,17385,18360,19590,20020,21019,21657,22226,22539,22981,23317,23654,24861,25303,25964,26278,27926,28263,30144,30574,30899,31212,31560,31897,32547,32884,33209,33534,34068,34521,34858,35403,35844,36518,36843,37168,38050,38492,39142,39455,40129,40674,41127,41452,41777,42114,42439,42764,43321,43774,44088,44413,44726,45411,45968,46398,46723,47048,47385,48012,48604,49022,49672,50009,50682,51228,51669,52006,52551,53213,53643,54200,54653,54966,55303,55953,56499,56940,57613,57938,58600,59146,59587],"l":"20332123000313101203312301221200031333100221301333131132231021200223113210300322201320201223013011022130120301"},"mars":{"b":168.0,"t":[2502,3060,3443,3780,4128,4627,5347,5707,6055,6787,8203,8563,8923,9283,9631,9979,10328,11071,11639,12359,12684,13427,14879,15575,16075,16411,16783,17143,17491,17851,18211,18582,18931,19279,19639,19999,20359,21078,21787,22135,22495,22855,23203,23551,23923,24631,24991,25351,26071,26640,27104,27499,28207,28567,29635,30343,30703,31063,31783,32491,33199,33919,34639,35347,36055,36427,36775,37367,37727,38075,38447,38935,39283,39631,40351,41071,41431,41791,42499,43207,43927,44287,44635,45343,46063,46783,47491,48211,48803,49163,49511,49871,50347,51067,51775,52495,53203,53923,54643,55351,55676,56059,56779,57499,58207,58567,58927,59647,59983,60355],"l":"03000103202303022012233103132313130310022313123201321302312020103321103021103012133102011120122202103230232132"},"blue":{"b":136.0,"t":[2197,2638,3091,3962,4252,4566,4995,5425,6307,6609,6888,7491,7758,8664,8966,9848,10150,11021,11311,11613,12193,12495,13366,13668,13970,14411,14840,15723,16025,16315,16907,17197,17929,18370,18660,18962,19403,19844,20135,20436,20727,21017,21609,21899,22782,23815,24256,25139,25440,25731,26311,26613,28087,28668,28981,29841,30282,30874,32197,32789,33370,33672,34067,34554,34844,35727,36899,37492,37782,38385,38664,39256,39558,39848,40440,40742,41601,42194,42786,43076,43958,44550,45142,45433,46303,46907,47488,47790,48080,48672,50123,50576,51029,51609,52492,53386,53978,54848,55290,55731,56160,56613,57194,57484,57925,58389,58668,59249,59550,60433],"l":"30032000100301030102102000110010001113011010100100100101101010120110130113303010333012323331132300113311132103"}};
+// ---- Hero: toque as notas no ritmo da música, com a banda tocando junto ----
+const HERO_COL=['#3bbf6a','#e8473f','#f5c94f','#3d8bff'];
+const HERO_BAND=['thomaz','julio','luiz','bia','chris'];
+// o que cada um toca no palco (cor do instrumento, tipo)
+const HERO_GEAR={julio:{k:'gtr',c:'#c8202b',shirt:'#3a2a1c'},chris:{k:'gtr',c:'#2d6fd8',shirt:'#33507a'},luiz:{k:'bass',c:'#1c1c22',shirt:'#5a1a2a'},bia:{k:'aco',c:'#c98a4b',shirt:'#7a2a55'},thomaz:{k:'drums',c:'#d6262b',shirt:'#1e1e1e'}};
+const HERO_AT=1.7, HERO_WIN=.15, HERO_PERF=.065;
+function heroGame(song,host,meta){
+  return {
+    song, host, meta, s:null,
+    reset(M){
+      const ch=HERO_CH[song];
+      this.s={notes:ch.t.map((t,i)=>({t:t/1000,l:+ch.l[i],st:0})),bpm:ch.b,i0:0,hit:0,miss:0,perf:0,combo:0,best:0,score:0,rock:.7,
+        press:[-9,-9,-9,-9],fx:[],songT:-HERO_AT,ready:false,failed:false,playing:false,t0:0,dip:0,strum:0,oops:0,lastSay:0,end:ch.t[ch.t.length-1]/1000+2.2};
+      this.imgs={}; HERO_BAND.forEach(id=>{ const b=BAND.find(x=>x.id===id); if(b) this.imgs[id]=M.img(avatarSVG(LOOKS[b.look])); });
+      this.load();
+    },
+    load(){
+      const s=this.s; if(this.buf){ s.ready=true; return; }
+      try{ Snd.init(); }catch(e){}
+      if(!Snd.ctx){ s.failed=true; return; }
+      fetch('music/hero/'+song+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(a=>new Promise((ok,no)=>Snd.ctx.decodeAudioData(a,ok,no)))
+        .then(b=>{ this.buf=b; if(this.s===s) s.ready=true; })
+        .catch(()=>{ if(this.s===s) s.failed=true; });
+    },
+    started(M){
+      const s=this.s; s.go=true;
+      if(s.failed) M.toast(MT().hero.noSong);
+    },
+    startAudio(){
+      const s=this.s, c=Snd.ctx; if(!c) return;
+      try{ if(c.state==='suspended') c.resume(); }catch(e){}
+      const src=c.createBufferSource(), g=c.createGain(); src.buffer=this.buf; g.gain.value=.95; src.connect(g); g.connect(Snd.out||c.destination);
+      s.t0=c.currentTime+.08; src.start(s.t0); this.src=src; this.gain=g; s.playing=true;
+    },
+    stop(){ try{ if(this.src) this.src.stop(); }catch(e){} this.src=null; },
+    clock(){
+      const s=this.s, c=Snd.ctx;
+      if(s.playing&&c) return c.currentTime-s.t0-(c.outputLatency||c.baseLatency||0);
+      return s.songT;
+    },
+    layout(M){
+      const W=M.W,H=M.H, top=Math.max(170,Math.min(H*.36,300)), hitY=H-Math.max(70,H*.1), wB=Math.min(W-20,440), wT=wB*.36;
+      return {W,H,top,hitY,wB,wT,xB:(W-wB)/2};
+    },
+    // posição de uma nota: p=0 no topo da pista, p=1 na linha de toque
+    at(L,l,p){ const k=Math.pow(Math.max(0,p),1.35), w=L.wT+(L.wB-L.wT)*k, y=L.top+(L.hitY-L.top)*k; return {x:L.W/2-w/2+w*(l+.5)/4, y, s:w/L.wB}; },
+    step(M,dt){
+      const s=this.s, m=MT();
+      if(M.phase!=='play') return;
+      if(!s.playing){
+        if(s.ready&&this.buf){ this.startAudio(); }
+        else if(s.failed){ s.songT+=dt; }   // sem música: segue no relógio
+        else return;                          // ainda carregando
+      }
+      const t=this.clock(); s.songT=t;
+      // notas que passaram da linha
+      for(let i=s.i0;i<s.notes.length;i++){ const n=s.notes[i]; if(n.t>t-HERO_WIN) break; if(n.st===0){ n.st=-1; this.onMiss(M); } if(i===s.i0) s.i0++; }
+      while(s.i0<s.notes.length&&s.notes[s.i0].st!==0) s.i0++;
+      s.dip=Math.max(0,s.dip-dt); s.strum=Math.max(0,s.strum-dt*4); s.oops=Math.max(0,s.oops-dt*2.5);
+      if(this.gain&&Snd.ctx){ const g=s.dip>0?.3:.95; this.gain.gain.setTargetAtTime(g,Snd.ctx.currentTime,.04); }
+      s.fx=s.fx.filter(f=>(f.a+=dt)<.7);
+      if(s.rock<=0){ s.booed=true; this.stop(); M.end(false); return; }
+      if(t>=s.end){ this.stop(); M.end(this.pct()>=meta); }
+    },
+    pct(){ const s=this.s, n=s.notes.length; return Math.round(100*s.hit/n); },
+    judged(){ const s=this.s; return s.hit+s.miss; },
+    onMiss(M){ const s=this.s; s.miss++; s.combo=0; s.rock=Math.max(0,s.rock-.05); s.dip=.28; s.oops=1;
+      if(Snd.ok()){ M.tone(98,.18,'sawtooth',.05); M.tone(104,.18,'sawtooth',.04); }
+      if(s.miss%6===0&&performance.now()-s.lastSay>2500){ s.lastSay=performance.now(); M.say(MT().hero.sayOops); } },
+    lane(M,x){ const L=this.layout(M); return Math.max(0,Math.min(3,Math.floor((x-L.xB)/(L.wB/4)))); },
+    tap(M,l){
+      const s=this.s; if(M.phase!=='play') return; s.press[l]=performance.now();
+      const t=this.clock(); let best=null;
+      for(let i=s.i0;i<s.notes.length;i++){ const n=s.notes[i]; if(n.t>t+HERO_WIN) break; if(n.st||n.l!==l) continue; if(Math.abs(n.t-t)<=HERO_WIN){ best=n; break; } }
+      if(!best) return;
+      best.st=1; s.hit++; s.combo++; s.best=Math.max(s.best,s.combo); const perf=Math.abs(best.t-t)<=HERO_PERF; if(perf) s.perf++;
+      const mult=Math.min(4,1+Math.floor(s.combo/10)); s.score+=(perf?70:50)*mult; s.rock=Math.min(1,s.rock+.04); s.strum=1;
+      const L=this.layout(M), p=this.at(L,l,1); s.fx.push({x:p.x,y:L.hitY,c:HERO_COL[l],a:0,txt:perf?MT().hero.perfect:''});
+      if(s.combo>0&&s.combo%25===0&&performance.now()-s.lastSay>2500){ s.lastSay=performance.now(); M.say(MT().hero.sayGood[(s.combo/25)%3|0]); M.tone(1046,.12,'square',.05); }
+    },
+    down(M,x,y){ this.tap(M,this.lane(M,x)); },
+    key(M,k,dn){ if(!dn) return; const i={d:0,f:1,j:2,k:3,'1':0,'2':1,'3':2,'4':3,ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3}[k.length===1?k.toLowerCase():k]; if(i!=null) this.tap(M,i); },
+    hud(M){ const s=this.s, j=s.hit+s.miss; return {me:(j?Math.round(100*s.hit/j):100)+'%',op:'🎯'+meta+'%',time:s.playing||s.failed?Math.max(0,1-s.songT/s.end):1}; },
+    // ---- desenho ----
+    draw(M,c,now){
+      const s=this.s, L=this.layout(M), W=L.W, H=L.H, t=s.songT, beat=t*s.bpm/60, m=MT();
+      // fundo
+      const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#1a0610'); bg.addColorStop(.4,'#2b0b18'); bg.addColorStop(1,'#0c0306'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+      this.stage(M,c,L,beat,now);
+      // pista
+      const tl=this.at(L,-.5,0), tr=this.at(L,3.5,0), bl=this.at(L,-.5,1.12), br=this.at(L,3.5,1.12);
+      c.fillStyle='rgba(10,3,6,.88)'; c.beginPath(); c.moveTo(L.W/2-L.wT/2,L.top); c.lineTo(L.W/2+L.wT/2,L.top); c.lineTo(L.xB+L.wB+8,H); c.lineTo(L.xB-8,H); c.closePath(); c.fill();
+      c.strokeStyle='rgba(245,201,79,.55)'; c.lineWidth=2; c.stroke();
+      for(let l=1;l<4;l++){ const a=this.at(L,l-.5,0), b=this.at(L,l-.5,1.12); c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); }
+      // linhas de compasso descendo
+      for(let k=Math.ceil(beat);k<beat+HERO_AT*s.bpm/60;k++){ const p=1-((k*60/s.bpm)-t)/HERO_AT; if(p<0||p>1) continue; const a=this.at(L,-.5,p), b=this.at(L,3.5,p); c.strokeStyle=k%4===0?'rgba(255,255,255,.22)':'rgba(255,255,255,.08)'; c.lineWidth=k%4===0?2:1; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); }
+      // botões da linha de toque
+      for(let l=0;l<4;l++){ const p=this.at(L,l,1), r=L.wB/4*.34, on=now-s.press[l]<120;
+        c.fillStyle=on?HERO_COL[l]:'rgba(0,0,0,.55)'; c.beginPath(); c.arc(p.x,p.y,r,0,7); c.fill(); c.strokeStyle=HERO_COL[l]; c.lineWidth=4; c.stroke();
+        c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.arc(p.x,p.y,r*.45,0,7); c.fill(); }
+      // notas
+      for(let i=s.i0>4?s.i0-4:0;i<s.notes.length;i++){ const n=s.notes[i]; const p=1-(n.t-t)/HERO_AT; if(p<-.02) break; if(n.st===1||p>1.15) continue;
+        const q=this.at(L,n.l,p), r=L.wB/4*.3*q.s/1, col=n.st===-1?'#555':HERO_COL[n.l];
+        c.save(); c.translate(q.x,q.y); c.scale(1,.62);
+        c.fillStyle='rgba(0,0,0,.45)'; c.beginPath(); c.arc(0,r*.25,r*1.05,0,7); c.fill();
+        c.fillStyle=col; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=Math.max(1.5,r*.14); c.stroke();
+        c.fillStyle='rgba(255,255,255,.55)'; c.beginPath(); c.arc(-r*.25,-r*.3,r*.35,0,7); c.fill(); c.restore(); }
+      // brilhos de acerto
+      for(const f of s.fx){ const k=f.a/.7; c.globalAlpha=1-k; c.strokeStyle=f.c; c.lineWidth=5; c.beginPath(); c.arc(f.x,f.y,L.wB/4*.34+k*30,0,7); c.stroke();
+        if(f.txt){ c.font='bold 15px Montserrat,sans-serif'; c.textAlign='center'; c.fillStyle='#fff'; c.fillText(f.txt,f.x,f.y-40-k*20); } c.globalAlpha=1; }
+      // combo e multiplicador
+      const mult=Math.min(4,1+Math.floor(s.combo/10));
+      c.textAlign='center'; c.font='26px "Bebas Neue",Impact,sans-serif';
+      if(s.combo>=5){ c.fillStyle='#f5c94f'; c.fillText(m.hero.combo(s.combo),W/2,L.top+30); }
+      c.font='bold 13px Montserrat,sans-serif'; c.fillStyle='#fff'; c.textAlign='left'; c.fillText(String(s.score),12,L.top+22);
+      if(mult>1){ c.textAlign='right'; c.fillStyle=HERO_COL[mult-1]; c.font='24px "Bebas Neue",Impact,sans-serif'; c.fillText('x'+mult,W-12,L.top+26); }
+      // medidor do público
+      const mx=10,my=L.top+40,mh=Math.min(150,(L.hitY-L.top)*.5),mw=10;
+      c.fillStyle='rgba(255,255,255,.12)'; c.fillRect(mx,my,mw,mh); const rc=s.rock>.5?'#3bbf6a':s.rock>.25?'#f5c94f':'#e8473f';
+      c.fillStyle=rc; c.fillRect(mx,my+mh*(1-s.rock),mw,mh*s.rock); c.font='14px sans-serif'; c.textAlign='left'; c.fillText(s.rock>.5?'🤘':s.rock>.25?'😐':'😬',mx-2,my+mh+18);
+      if(M.phase==='play'&&!s.playing&&!s.failed){ c.font='bold 16px Montserrat,sans-serif'; c.textAlign='center'; c.fillStyle='#fff'; c.fillText(m.hero.loading,W/2,(L.top+L.hitY)/2); }
+      if(M.phase==='intro'||M.phase==='count'){ c.font='bold 13px Montserrat,sans-serif'; c.textAlign='center'; c.fillStyle='rgba(255,255,255,.75)'; c.fillText(m.hero.keys,W/2,H-12); }
+    },
+    stage(M,c,L,beat,now){
+      const s=this.s, W=L.W, y0=60, y1=L.top, hh=y1-y0;
+      // luzes
+      const on=((Math.floor(beat)%4)+4)%4;
+      for(let i=0;i<4;i++){ const x=W*(.15+i*.233), a=c.createLinearGradient(x,y0,x,y1); const col=HERO_COL[(i+on)%4]; a.addColorStop(0,col+'88'); a.addColorStop(1,col+'00');
+        c.fillStyle=a; c.beginPath(); c.moveTo(x-6,y0); c.lineTo(x+6,y0); c.lineTo(x+46,y1); c.lineTo(x-46,y1); c.closePath(); c.fill(); }
+      // chão do palco
+      c.fillStyle='#24120c'; c.fillRect(0,y1-hh*.2,W,hh*.2); c.fillStyle='rgba(245,201,79,.35)'; c.fillRect(0,y1-hh*.2,W,2);
+      // banda: o anfitrião na frente, no meio
+      const others=HERO_BAND.filter(id=>id!==host), pos=[[.13,.8],[.32,.74],[.68,.74],[.87,.8]];
+      const order=host==='thomaz'?others:others.filter(id=>id!=='thomaz');
+      // bateria fica atrás no meio (se não for o anfitrião)
+      if(host!=='thomaz') this.member(M,c,'thomaz',W*.5,y0+hh*.66,hh/150*.82,beat,false);
+      order.slice(0,4).forEach((id,i)=>{ if(i>=pos.length) return; const [fx,fy]=pos[host==='thomaz'?i:[0,1,2,3][i]]; this.member(M,c,id,W*fx,y0+hh*fy,hh/150*.8,beat+i*.13,false); });
+      // anfitrião com holofote
+      const hx=W*.5, hy=y0+hh*.97, sc=hh/150*1.12;
+      const sp=c.createRadialGradient(hx,hy-30*sc,5,hx,hy-30*sc,90*sc); sp.addColorStop(0,'rgba(255,240,200,.35)'); sp.addColorStop(1,'rgba(255,240,200,0)'); c.fillStyle=sp; c.fillRect(hx-100*sc,hy-130*sc,200*sc,140*sc);
+      this.member(M,c,host,hx,hy,sc,beat,true);
+      M.bubbleAt(c,hx+40,y0+28,now);
+    },
+    member(M,c,id,x,y,sc,beat,isHost){
+      const s=this.s, g=HERO_GEAR[id], img=this.imgs[id]; if(!g) return;
+      const bob=-Math.abs(Math.sin(beat*Math.PI))*4*sc, sh=isHost&&s.oops>0?Math.sin(performance.now()/30)*4*s.oops:0;
+      c.save(); c.translate(x+sh,y+bob); c.scale(sc,sc);
+      if(g.k==='drums'){
+        // bateria: bumbo com a estrela, tons e pratos
+        const hit=isHost?s.strum:Math.max(0,1-((beat%1)*4));
+        c.fillStyle=g.shirt; c.beginPath(); c.roundRect(-16,-62,32,34,8); c.fill();
+        if(img) M.head(c,img,0,-76,17);
+        c.strokeStyle='#bbb'; c.lineWidth=2; c.beginPath(); c.moveTo(-40,-52-hit*3); c.lineTo(-22,-50); c.moveTo(40,-56); c.lineTo(22,-50); c.stroke();
+        c.fillStyle='#e9c46a'; c.beginPath(); c.ellipse(-40,-54-hit*3,16,4,-.2,0,7); c.fill(); c.beginPath(); c.ellipse(42,-58,16,4,.2,0,7); c.fill();
+        c.fillStyle='#ddd'; c.beginPath(); c.ellipse(-17,-36,11,8,0,0,7); c.fill(); c.beginPath(); c.ellipse(17,-36,11,8,0,0,7); c.fill();
+        c.fillStyle='#fff'; c.strokeStyle=g.c; c.lineWidth=4; c.beginPath(); c.arc(0,-14,20,0,7); c.fill(); c.stroke();
+        M.star(c,0,-14,10,0);
+        // baquetas
+        c.strokeStyle='#e0b070'; c.lineWidth=3; const a=.5+hit*.5; c.beginPath(); c.moveTo(-10,-50); c.lineTo(-10-Math.cos(a)*18,-50+Math.sin(a)*14); c.moveTo(10,-50); c.lineTo(10+Math.cos(a)*18,-50+Math.sin(a)*14); c.stroke();
+      } else {
+        // corpo
+        c.fillStyle=g.shirt; c.beginPath(); c.roundRect(-14,-58,28,40,8); c.fill();
+        c.fillStyle='#222'; c.fillRect(-11,-20,8,20); c.fillRect(3,-20,8,20);
+        if(img) M.head(c,img,0,-72,16);
+        // instrumento na diagonal
+        const ang=-.42+(isHost?Math.sin(s.strum*9)*.08*s.strum:0);
+        c.save(); c.translate(0,-34); c.rotate(ang);
+        const neck=g.k==='bass'?48:38;
+        c.fillStyle='#3b2412'; c.fillRect(6,-2.5,neck,5); c.fillStyle='#222'; c.fillRect(6+neck,-4,8,8);
+        c.fillStyle=g.c; c.strokeStyle='rgba(255,255,255,.7)'; c.lineWidth=1.5;
+        if(g.k==='aco'){ c.beginPath(); c.ellipse(-6,0,13,10,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-20,0,10,8,0,0,7); c.fill(); c.stroke(); c.fillStyle='#1a0a05'; c.beginPath(); c.arc(-7,0,3.6,0,7); c.fill(); }
+        else { c.beginPath(); c.ellipse(-8,0,12,9,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-20,2,9,8,0,0,7); c.fill(); c.stroke(); c.fillStyle='#eee'; c.fillRect(-14,-3,3,6); }
+        c.restore();
+        // braço tocando
+        c.strokeStyle=g.shirt; c.lineWidth=6; c.lineCap='round'; const st=isHost?s.strum:Math.max(0,1-((beat%1)*3)); c.beginPath(); c.moveTo(-10,-50); c.lineTo(-14,-30+st*4); c.stroke(); c.lineCap='butt';
+      }
+      c.restore();
+      if(isHost&&s.oops>.6){ c.font='22px sans-serif'; c.textAlign='center'; c.fillText('😵',x+28*sc,y-80*sc); }
+    },
+  };
+}
+const HERO_LIST=[['gh_rim','julio','🎸','rim',70],['gh_nash','chris','🎸','nash',70],['gh_real','luiz','🎸','real',70],['gh_mars','bia','🪕','mars',70],['gh_blue','thomaz','🥁','blue',68]];
+HERO_LIST.forEach(([g,host,ic,song,meta])=>{ MINI_GAMES[g]=heroGame(song,host,meta); });
 const Mini={
   el:null, raf:0, g:null, mod:null,
   img(svg){ const i=new Image(); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')); return i; },
@@ -3656,7 +3857,7 @@ const Mini={
     this.last=performance.now(); this.loop=this.loop.bind(this); this.raf=requestAnimationFrame(this.loop);
   },
   close(){
-    if(!this.el) return; cancelAnimationFrame(this.raf); this.engine(false); document.removeEventListener('keydown',this.keyd); document.removeEventListener('keyup',this.keyu);
+    if(!this.el) return; cancelAnimationFrame(this.raf); this.engine(false); if(this.mod&&this.mod.stop) this.mod.stop(this); document.removeEventListener('keydown',this.keyd); document.removeEventListener('keyup',this.keyu);
     this.el.remove(); this.el=null; document.body.classList.remove('ingame'); Music.hold=false; Music.sync(); render();
   },
   oppName(){ return (T().spNames||{})[this.opp.id]||this.opp.name; },
@@ -3665,6 +3866,7 @@ const Mini={
     if(id==='k-back') return this.close();
     if(id==='k-start'){
       if(this.starting) return; this.starting=true; const b=document.getElementById('k-start'); if(b) b.disabled=true;
+      try{ Snd.init(); if(Snd.ctx&&Snd.ctx.state==='suspended') Snd.ctx.resume(); }catch(e){}
       this.practice=false;
       Rank.post({a:'ministart',game:this.g,pay:!miniFree()}).then(()=>this.go(),err=>{
         if(err==='tried'||err==='picks'){ this.starting=false; this.cardHTML(`<h2>${err==='picks'?m.noPts(miniCost()):m.tried}</h2><div class="row"><button class="cta" id="k-back">${m.back}</button></div>`); return; }

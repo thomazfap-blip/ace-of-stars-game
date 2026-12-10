@@ -25,7 +25,7 @@ const LV_JACK = [0, 0, 0, 1, 1];
 const CAT_LV = 3; const CAT_WINS = 1; const CAT_MAX = 3;
 // Dark Side: libera na Lenda (ganha 1 de presente) e dá +1 a cada 3 vitórias, até 3 no estoque
 // Desafios da banda: 1 tentativa por dia em cada um; quem ganha leva um prêmio sorteado
-const MINI_GAMES = ['kart' => 25, 'fish' => 25, 'surf' => 25, 'yoga' => 25, 'tennis' => 10];               // jogo => segundos mínimos de partida
+const MINI_GAMES = ['kart' => 25, 'fish' => 25, 'surf' => 25, 'yoga' => 25, 'tennis' => 10, 'gh_rim' => 30, 'gh_nash' => 30, 'gh_real' => 30, 'gh_mars' => 30, 'gh_blue' => 30];               // jogo => segundos mínimos de partida
 // StarPicks: a moeda do jogo. Ganha jogando, gasta em desafio extra e na loja
 const MINI_COST = 20;                             // StarPicks pra jogar de novo um desafio no mesmo dia
 const PICK_GAME = 2; const PICK_WIN = 5; const PICK_NAIL_MAX = 0; const PICK_DAY = 5; const PICK_LEVEL = 25; const PICK_MINI = 5;

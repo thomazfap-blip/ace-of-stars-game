@@ -1982,38 +1982,47 @@ function darkVeilHTML(){
 }
 // tema da introdução de Right In The Middle (MIDI do Thomaz), em timbre de guitarra, com cama em Lá
 const MID_MEL=[[0,.79,69],[.852,.216,64],[1.12,.136,66],[1.387,.375,69],[1.915,.369,66],[2.472,1.95,64]];
-const MID_LEN=5.2;
+const MID_LEN=8.4, MID_SHOUT=4.35;   // o grito final da música entra depois do tema
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
   const bus=c.createGain(); bus.gain.value=.85; bus.connect(dest);
-  // distorção + "caixa" de guitarra
-  const drive=c.createWaveShaper(), K=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/511.5-1; K[i]=Math.tanh(x*5)/Math.tanh(5); } drive.curve=K; drive.oversample='4x';
-  const pre=c.createGain(); pre.gain.value=1.6; const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=90;
-  const cab=c.createBiquadFilter(); cab.type='lowpass'; cab.frequency.value=3400; cab.Q.value=.8;
-  const mid=c.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=900; mid.gain.value=4; mid.Q.value=1;
-  const post=c.createGain(); post.gain.value=.32;
-  pre.connect(hp).connect(drive).connect(mid).connect(cab).connect(post).connect(bus);
+  // guitarra bem distorcida: realce antes, dois estágios de saturação, caixa 4x12
+  const shp=(k)=>{ const w=c.createWaveShaper(), K=new Float32Array(2048); for(let i=0;i<2048;i++){ const x=i/1023.5-1; K[i]=Math.tanh(x*k)/Math.tanh(k); } w.curve=K; w.oversample='4x'; return w; };
+  const pre=c.createGain(); pre.gain.value=2.2; const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=160;
+  const tight=c.createBiquadFilter(); tight.type='peaking'; tight.frequency.value=1200; tight.gain.value=8; tight.Q.value=.9;
+  const d1=shp(14), mid1=c.createGain(); mid1.gain.value=1.8; const d2=shp(6);
+  const cab=c.createBiquadFilter(); cab.type='lowpass'; cab.frequency.value=4200; cab.Q.value=1.1;
+  const cab2=c.createBiquadFilter(); cab2.type='lowpass'; cab2.frequency.value=6500;
+  const scoop=c.createBiquadFilter(); scoop.type='peaking'; scoop.frequency.value=600; scoop.gain.value=-3; scoop.Q.value=1;
+  const body=c.createBiquadFilter(); body.type='peaking'; body.frequency.value=120; body.gain.value=4; body.Q.value=1;
+  const post=c.createGain(); post.gain.value=.26;
+  pre.connect(hp).connect(tight).connect(d1).connect(mid1).connect(d2).connect(scoop).connect(body).connect(cab).connect(cab2).connect(post).connect(bus);
   // eco e um pouco de sala
   const dl=c.createDelay(1); dl.delayTime.value=.341; const fb=c.createGain(); fb.gain.value=.25; const wet=c.createGain(); wet.gain.value=.22; post.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
   // cama em Lá maior: serras desafinadas, filtro fechado, entrada suave
   { const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=700; f.Q.value=.7; f.connect(g).connect(bus);
-    const a=t0, e=t0+MID_LEN-.6; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.085,a+.35); g.gain.setValueAtTime(.085,e-1.2); g.gain.linearRampToValueAtTime(0,e);
+    const a=t0, e=t0+MID_SHOUT+.5; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.085,a+.35); g.gain.setValueAtTime(.085,e-1.2); g.gain.linearRampToValueAtTime(0,e);
     f.frequency.setValueAtTime(500,a); f.frequency.linearRampToValueAtTime(1100,a+2.5);
     [45,57,61,64].forEach(n=>[-8,0,8].forEach(dt=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; o.connect(f); o.start(a); o.stop(e+.1); })); }
   MID_MEL.forEach(([s,d,n],i)=>{ const a=t0+s, long=d>.5, rel=i===MID_MEL.length-1?1.2:.08, e=a+Math.max(d,.12);
     const g=c.createGain(); g.connect(pre); g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.55,a+.006); g.gain.setTargetAtTime(.38,a+.02,.25); g.gain.setTargetAtTime(0,e,rel);
     // vibrato nas notas longas
     const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=5.6; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(long?14:0,a+.45); lfo.connect(lg);
-    [[0,.6],[6,.5],[-1200,.35]].forEach(([det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.setValueAtTime(det-(long?60:0),a); if(long) o.detune.linearRampToValueAtTime(det,a+.07);
+    [[0,.6],[11,.45],[-9,.45],[-1200,.3]].forEach(([det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.setValueAtTime(det-(long?60:0),a); if(long) o.detune.linearRampToValueAtTime(det,a+.07);
       lg.connect(o.detune); og.gain.value=v; o.connect(og).connect(g); o.start(a); o.stop(e+rel*5+.1); });
     lfo.start(a); lfo.stop(e+rel*5+.1);
     // ataque da palheta
     const nb=c.createBuffer(1,Math.floor(c.sampleRate*.03),c.sampleRate), nd=nb.getChannelData(0); for(let k=0;k<nd.length;k++) nd[k]=(Math.random()*2-1)*(1-k/nd.length);
     const ns=c.createBufferSource(), nf=c.createBiquadFilter(), ngn=c.createGain(); ns.buffer=nb; nf.type='bandpass'; nf.frequency.value=2500; ngn.gain.value=.25; ns.connect(nf).connect(ngn).connect(pre); ns.start(a); });
 }
-const MidSong={
+const MidSong={ shout:null, busy:false,
+  // o grito "Right in the middle, yeah!" do fim da música
+  loadShout(c,cb){ if(this.shout) return cb&&cb(this.shout); if(this.busy) return; this.busy=true;
+    fetch('music/hero/rim_end.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{ this.shout=b; cb&&cb(b); }).catch(()=>{}).finally(()=>{ this.busy=false; }); },
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
-    try{ if(c.state==='suspended') c.resume(); midSynth(c,Snd.out||c.destination,c.currentTime+.05);
+    try{ if(c.state==='suspended') c.resume(); const t0=c.currentTime+.05, out=Snd.out||c.destination; midSynth(c,out,t0);
+      const at=t0+MID_SHOUT+.05, go=b=>{ const late=c.currentTime-at; if(late>.6) return; const s=c.createBufferSource(), g=c.createGain(); g.gain.value=.95; s.buffer=b; s.connect(g).connect(out); s.start(Math.max(at,c.currentTime+.01),Math.max(0,late)); };
+      this.loadShout(c,go);
       if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.12); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },MID_LEN*1000); } }catch(e){} }
 };
 function midInvoke(by){

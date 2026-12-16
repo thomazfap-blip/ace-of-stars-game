@@ -5,7 +5,7 @@
 // GET  ranking.php?id=XYZ                      -> placar geral/semanal + perfil do jogador
 // POST {a:'game', id, name, av, pts, ...}      -> soma uma partida
 // POST {a:'gift', id}                         -> resgata o presente de lançamento dos StarPicks (uma vez)
-// POST {a:'buy', id, item:'beer'|'jack'|'cat'|'dark'} -> compra com StarPicks
+// POST {a:'buy', id, item:'beer'|'jack'|'cat'|'mid'|'dark'} -> compra com StarPicks
 // POST {a:'use', id, item:'beer'|'jack'|'cat'|'dark'} -> gasta um drinque ou uma bola de cristal do estoque
 // POST {a:'discover', id, game}              -> o jogador descobriu um desafio bônus (convite no fim da partida)
 // POST {a:'ministart', id, game, pay}        -> começa um desafio: 1 grátis por dia (em qualquer jogo); depois, pay=true desconta MINI_COST pontos
@@ -29,12 +29,13 @@ const MINI_GAMES = ['kart' => 25, 'fish' => 25, 'surf' => 25, 'yoga' => 25, 'ten
 // StarPicks: a moeda do jogo. Ganha jogando, gasta em desafio extra e na loja
 const MINI_COST = 20;                             // StarPicks pra jogar de novo um desafio no mesmo dia
 const PICK_GAME = 2; const PICK_WIN = 5; const PICK_NAIL_MAX = 0; const PICK_DAY = 5; const PICK_LEVEL = 25; const PICK_MINI = 5;
-const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'dark' => 400];
+const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'mid' => 250, 'dark' => 400];
 // presente de lançamento dos StarPicks: quem já tinha esses pontos quando a moeda chegou
 const GIFT_TIERS = [600 => 300, 300 => 150, 100 => 60]; const GIFT_TESTER = 1000;
-const MINI_PRIZES = ['beer' => 60, 'jack' => 25, 'cat' => 12, 'dark' => 3];
+const MINI_PRIZES = ['beer' => 60, 'jack' => 25, 'cat' => 12, 'mid' => 8, 'dark' => 3];
 const DRINK_MAX = 3;                              // prêmio de drinque só entra se tiver menos que isso
 const DARK_LV = 4; const DARK_WINS = 3; const DARK_MAX = 3;
+const MID_LV = 2; const MID_WINS = 2; const MID_MAX = 3;   // Right In The Middle
 
 $dir = dirname(__DIR__, 2) . '/ace-of-stars-ranking';
 if (!is_dir($dir) && !@mkdir($dir, 0750, true)) {
@@ -62,7 +63,7 @@ function mask_email($e) { [$u, $d] = explode('@', $e, 2); return mb_substr($u, 0
 
 function norm(&$R, &$P) {
     foreach (['all', 'weeks'] as $k) if (!isset($R[$k]) || !is_array($R[$k])) $R[$k] = [];
-    foreach (['links', 'acc', 'inv', 'codes', 'cat', 'dark', 'mini', 'disc', 'picks', 'pday'] as $k) if (!isset($P[$k]) || !is_array($P[$k])) $P[$k] = [];
+    foreach (['links', 'acc', 'inv', 'codes', 'cat', 'dark', 'mid', 'mini', 'disc', 'picks', 'pday'] as $k) if (!isset($P[$k]) || !is_array($P[$k])) $P[$k] = [];
 }
 function day_key() { return gmdate('Y-m-d', time() - 3 * 3600); }
 function mini_free($P, $key) { return ($P['mini'][$key]['_free'] ?? '') !== day_key(); }
@@ -138,7 +139,7 @@ function repair_once(&$R, &$P, $rankFile, $playFile, $tag, $email, $names) {
           . "Aparelhos ligados à conta: " . count(array_filter($P['links'], function ($k) use ($acct) { return $k === $acct; })) . "\n";
     send_mail(FANS, "[ACE OF STARS GAME] Conserto de pontos: " . $names[0], $body);
 }
-function merge_cat(&$P, $from, $to) { merge_pow($P, 'cat', CAT_MAX, $from, $to); merge_pow($P, 'dark', DARK_MAX, $from, $to); }
+function merge_cat(&$P, $from, $to) { merge_pow($P, 'cat', CAT_MAX, $from, $to); merge_pow($P, 'dark', DARK_MAX, $from, $to); merge_pow($P, 'mid', MID_MAX, $from, $to); }
 // depois de cada partida: presente ao chegar no nível e +1 a cada N vitórias. Devolve [ganhou, primeira vez]
 function pow_after_game(&$P, $pw, $key, $lvl, $needLv, $wins, $max, $win) {
     if ($lvl < $needLv) return [false, false];
@@ -186,13 +187,14 @@ function profile($R, $P, $key) {
     $acc = $P['acc'][$key] ?? null;
     // contas de teste: tudo liberado e estoque cheio (o ranking continua com os pontos reais)
     if ($acc && in_array($acc['email'], TESTERS, true)) {
-        return ['pts' => max($pts, 5000), 'level' => 4, 'next' => null, 'beer' => 9, 'jack' => 9, 'cat' => 9, 'catW' => 0, 'dark' => 9, 'darkW' => 0, 'tester' => true, 'miniFree' => mini_free($P, $key), 'miniCost' => MINI_COST, 'picks' => 999999, 'gift' => gift_due($P, $key, true), 'shop' => SHOP, 'disc' => array_keys(MINI_GAMES),
+        return ['pts' => max($pts, 5000), 'level' => 4, 'next' => null, 'beer' => 9, 'jack' => 9, 'cat' => 9, 'catW' => 0, 'dark' => 9, 'darkW' => 0, 'mid' => 9, 'midW' => 0, 'tester' => true, 'miniFree' => mini_free($P, $key), 'miniCost' => MINI_COST, 'picks' => 999999, 'gift' => gift_due($P, $key, true), 'shop' => SHOP, 'disc' => array_keys(MINI_GAMES),
                 'linked' => true, 'email' => mask_email($acc['email']), 'name' => $acc['name'] ?? null, 'av' => $acc['av'] ?? null];
     }
     return ['pts' => $pts, 'level' => $lv, 'next' => LV_PTS[$lv + 1] ?? null,
             'beer' => max(0, earned($lv, LV_BEER) - ($used['b'] ?? 0)), 'jack' => max(0, earned($lv, LV_JACK) - ($used['j'] ?? 0)),
             'cat' => cat_of($P, $key)['n'], 'catW' => cat_of($P, $key)['w'],
             'dark' => pow_of($P, 'dark', $key)['n'], 'darkW' => pow_of($P, 'dark', $key)['w'],
+            'mid' => pow_of($P, 'mid', $key)['n'], 'midW' => pow_of($P, 'mid', $key)['w'],
             'miniFree' => mini_free($P, $key), 'miniCost' => MINI_COST, 'picks' => picks_of($P, $key), 'gift' => gift_due($P, $key, false), 'shop' => SHOP, 'disc' => array_values($P['disc'][$key] ?? []),
             'linked' => (bool)$acc, 'email' => $acc ? mask_email($acc['email']) : null,
             'name' => $acc['name'] ?? null, 'av' => $acc['av'] ?? null];
@@ -339,6 +341,7 @@ if ($a === 'game') {
     $lvNow = level_of($R['all'][$key]['pts']);
     [$catGot, $catFirst] = pow_after_game($P, 'cat', $key, $lvNow, CAT_LV, CAT_WINS, CAT_MAX, $g['win']);
     [$darkGot, $darkFirst] = pow_after_game($P, 'dark', $key, $lvNow, DARK_LV, DARK_WINS, DARK_MAX, $g['win']);
+    [$midGot, $midFirst] = pow_after_game($P, 'mid', $key, $lvNow, MID_LV, MID_WINS, MID_MAX, $g['win']);
     // StarPicks da partida
     $picksGot = PICK_GAME + ($g['win'] ? PICK_WIN : 0) + min(PICK_NAIL_MAX, $g['nailed']) + ($lvNow > $prevLevel ? PICK_LEVEL * ($lvNow - $prevLevel) : 0);
     if (($P['pday'][$key] ?? '') !== day_key()) { $P['pday'][$key] = day_key(); $picksGot += PICK_DAY; }
@@ -349,7 +352,7 @@ if ($a === 'game') {
     $R['weeks'] = array_slice($R['weeks'], -8, null, true);
     jsave($rankFile, $R);
     flock($lock, LOCK_UN);
-    out(full($R, $P, $key) + ['picksGot' => $picksGot, 'prevLevel' => $prevLevel, 'catGot' => $catGot, 'catFirst' => $catFirst, 'darkGot' => $darkGot, 'darkFirst' => $darkFirst]);
+    out(full($R, $P, $key) + ['picksGot' => $picksGot, 'prevLevel' => $prevLevel, 'catGot' => $catGot, 'catFirst' => $catFirst, 'darkGot' => $darkGot, 'darkFirst' => $darkFirst, 'midGot' => $midGot, 'midFirst' => $midFirst]);
 }
 
 if ($a === 'profile') {
@@ -377,7 +380,7 @@ if ($a === 'gift') {
 if ($a === 'buy') {
     $item = $in['item'] ?? ''; $pr = profile($R, $P, $key);
     if (!isset(SHOP[$item])) { flock($lock, LOCK_UN); out(['error' => 'item'], 400); }
-    $tester = !empty($pr['tester']); $cap = ['beer' => DRINK_MAX, 'jack' => DRINK_MAX, 'cat' => CAT_MAX, 'dark' => DARK_MAX][$item];
+    $tester = !empty($pr['tester']); $cap = ['beer' => DRINK_MAX, 'jack' => DRINK_MAX, 'cat' => CAT_MAX, 'mid' => MID_MAX, 'dark' => DARK_MAX][$item];
     if (!$tester && $pr[$item] >= $cap) { flock($lock, LOCK_UN); out(['error' => 'full', 'profile' => $pr], 409); }
     // conta de teste tem StarPicks e estoque infinitos
     if (!$tester && picks_of($P, $key) < SHOP[$item]) { flock($lock, LOCK_UN); out(['error' => 'picks', 'profile' => $pr], 409); }
@@ -393,7 +396,7 @@ if ($a === 'buy') {
 
 if ($a === 'use') {
     $pr = profile($R, $P, $key);
-    if (in_array($in['item'] ?? '', ['cat', 'dark'], true)) {
+    if (in_array($in['item'] ?? '', ['cat', 'dark', 'mid'], true)) {
         $pw = $in['item'];
         if ($pr[$pw] < 1) { flock($lock, LOCK_UN); out(['error' => 'empty', 'profile' => $pr], 409); }
         if (empty($pr['tester'])) { $c = pow_of($P, $pw, $key); $c['n']--; $P[$pw][$key] = $c; jsave($playFile, $P); }
@@ -438,7 +441,7 @@ if ($a === 'ministart' || $a === 'minidone') {
     $prize = null; $picksGot = 0;
     if (!empty($in['win'])) {
         $picksGot = PICK_MINI; picks_add($P, $key, PICK_MINI);
-        $room = $tester ? ['beer' => 1, 'jack' => 1, 'cat' => 1, 'dark' => 1] : ['beer' => $pr['beer'] < DRINK_MAX, 'jack' => $pr['jack'] < DRINK_MAX, 'cat' => $pr['cat'] < CAT_MAX, 'dark' => $pr['dark'] < DARK_MAX];
+        $room = $tester ? ['beer' => 1, 'jack' => 1, 'cat' => 1, 'mid' => 1, 'dark' => 1] : ['beer' => $pr['beer'] < DRINK_MAX, 'jack' => $pr['jack'] < DRINK_MAX, 'cat' => $pr['cat'] < CAT_MAX, 'mid' => $pr['mid'] < MID_MAX, 'dark' => $pr['dark'] < DARK_MAX];
         $pool = array_filter(MINI_PRIZES, function ($w, $k) use ($room) { return $room[$k]; }, ARRAY_FILTER_USE_BOTH);
         if ($pool) {
             $r = random_int(1, array_sum($pool));

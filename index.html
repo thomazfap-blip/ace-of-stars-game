@@ -878,6 +878,21 @@ details.rulesbox .rules{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.catbtn,.seat.catok .frame,.smoke,.ctail,.catbox .catart,.catcards .card{animation:none}}
 
 /* ---------- Dark Side ---------- */
+.midbtn{flex:none;position:relative;width:40px;height:40px;border-radius:50%;padding:0;border:2px solid var(--gold,#f5c94f);background:radial-gradient(circle,#3a2a08,#120a02 70%);display:grid;place-items:center;box-shadow:0 0 10px rgba(245,201,79,.45)}
+.midbtn svg{width:26px;height:26px}.midbtn:disabled{opacity:.4;box-shadow:none}.midbtn .cnt{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;border-radius:9px;background:#f5c94f;color:#2b0b12;font:800 11px/17px Montserrat,sans-serif;text-align:center}
+.midveil{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(60,40,5,.85),rgba(8,4,2,.92));animation:midfade .35s ease;transition:opacity .45s}
+@keyframes midfade{from{opacity:0}to{opacity:1}}
+.midveil.gone{opacity:0}
+.midbox{text-align:center;max-width:min(90vw,420px);padding:20px}
+.midbox h4{font-family:var(--f-display);font-size:clamp(34px,10vw,54px);color:var(--gold,#f5c94f);margin:8px 0 6px;letter-spacing:.03em;text-shadow:0 4px 0 #4d0912}
+.midbox p{color:#fff3dc;font-size:15px;line-height:1.45;margin:0 0 12px}
+.midscale{width:min(38vw,150px);margin:0 auto;animation:midtilt 2.4s ease-out both}
+.midscale svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(245,201,79,.7))}
+@keyframes midtilt{0%{transform:rotate(-24deg)}20%{transform:rotate(18deg)}40%{transform:rotate(-11deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.midrows{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.midrow{background:rgba(255,255,255,.08);border:1px solid rgba(245,201,79,.35);border-radius:999px;padding:4px 10px;color:#fff3dc;font-size:13px}
+.midrow i{font-style:normal;font-weight:800}.midrow.up i{color:#59d68a}.midrow.dn i{color:#ff6b6b}
+.midgotart{box-shadow:0 0 30px 6px rgba(245,201,79,.6)!important;background:#1a0e03;padding:18px;box-sizing:border-box}.midgotart svg{width:100%;height:auto;display:block}
 .darkbtn{flex:none;position:relative;width:40px;height:40px;border-radius:50%;padding:0;border:2px solid #d6262b;background:radial-gradient(circle,#2a0507,#0b0203 70%);display:grid;place-items:center;animation:darkglow 1.8s ease-in-out infinite}
 .darkbtn .yy{width:28px;height:28px}
 .darkbtn .cnt{position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:#d6262b;color:#fff;font:800 12px/18px Montserrat,sans-serif;text-align:center;padding:0 4px}
@@ -966,7 +981,7 @@ const TXT={
     party:['TEEEEEM QUE','COMEMORAR!'],
     cheatT:'Força das cartas', cheatRanks:'Ordem de força', cheatMani:r=>`Manilhas desta mão: ${r}`, cheatRankSub:'Aqui só conta o número. Se duas cartas têm o mesmo número, o naipe desempata: ouros ♦, espadas ♠, copas ♥ e paus ♣, do mais fraco pro mais forte.', cheatManiSub:'As manilhas ganham de todas as outras cartas. Entre elas, manda o naipe, e o Zap é a mais forte.', cheatNoVira:'A vira ainda não apareceu. Depois que aparecer, a manilha é a carta seguinte na força.', cheatMz:'O Ás de Estrelas só mata o Zap. Sem o Zap na rodada, perde pra qualquer carta.',
     lvNames:['Fã','Roadie','Backstage','Palco','Lenda'], lvT:'Níveis', lvLevel:n=>`Nível ${n}`, lvNext:(p,n)=>`faltam ${p} pts pro ${n}`, lvMax:'Nível máximo!', lvUpT:'Novo nível!', lvUpGo:'Show!', lvSeeAll:'Ver níveis e prêmios',
-    lvRewards:['A banda inteira e os itens básicos do personagem','A Equipe (Tutuba, Rato e Fox), boné e camisetas StarAce, 🍺 +1','Jaqueta jeans, colar de estrela e fone, 🍺 +1','David Frangioni, fundos especiais, 🥃 Jack and Coke +1 e o 🔮 Mystical Cat (+1 bola a cada vitória)','Moldura dourada no ranking, chapéu da turnê, 🍺 +2, 🥃 +1 e o ☯ Dark Side (+1 a cada 3 vitórias)'],
+    lvRewards:['A banda inteira e os itens básicos do personagem','A Equipe (Tutuba, Rato e Fox), boné e camisetas StarAce, 🍺 +1','Jaqueta jeans, colar de estrela e fone, 🍺 +1 e o ⚖️ Right In The Middle (+1 a cada 2 vitórias)','David Frangioni, fundos especiais, 🥃 Jack and Coke +1 e o 🔮 Mystical Cat (+1 bola a cada vitória)','Moldura dourada no ranking, chapéu da turnê, 🍺 +2, 🥃 +1 e o ☯ Dark Side (+1 a cada 3 vitórias)'],
     lvHow:'Seus pontos no ranking geral sobem seu nível. Cada nível libera adversários, itens e drinques que ficam guardados no seu estoque.',
     lockPts:p=>`🔒 ${p} pts`, stockT:'Seu estoque',
     stockBeer:n=>`🍺 Cerveja do estoque (tem ${n}) · sem penalidade`, stockJack:n=>`🥃 Jack and Coke (tem ${n}) · volta com 2 vidas`, stockSub:'Use um drinque do seu estoque pra voltar pra mesa, sem perder pontos.', jackBack:'Jack and Coke! Você voltou com 2 vidas!',
@@ -1063,7 +1078,7 @@ const TXT={
     party:['WE GOTTA','CELEBRATE!'],
     cheatT:'Card strength', cheatRanks:'Strength order', cheatMani:r=>`Trumps this hand: ${r}`, cheatRankSub:'Only the number counts here. If two cards have the same number, the suit breaks the tie: diamonds ♦, spades ♠, hearts ♥ and clubs ♣, from weakest to strongest.', cheatManiSub:'Trumps beat every other card. Among them, the suit decides, and the Zap is the strongest.', cheatNoVira:'The flip card hasn’t shown yet. Once it does, the trump is the next rank up.', cheatMz:'The Ace of Stars only kills the Zap. Without the Zap in the trick, it loses to any card.',
     lvNames:['Fan','Roadie','Backstage','Stage','Legend'], lvT:'Levels', lvLevel:n=>`Level: ${n}`, lvNext:(p,n)=>`${p} pts to ${n}`, lvMax:'Top level!', lvUpT:'New level!', lvUpGo:'Rock on!', lvSeeAll:'See levels and rewards',
-    lvRewards:['The whole band and basic character items','The Crew (Tutuba, Rato and Fox), StarAce cap and tees, 🍺 +1','Denim jacket, star necklace and headphones, 🍺 +1','David Frangioni, special backgrounds, 🥃 Jack and Coke +1 and the 🔮 Mystical Cat (+1 ball per win)','Gold frame on the leaderboard, tour hat, 🍺 +2, 🥃 +1 and the ☯ Dark Side (+1 every 3 wins)'],
+    lvRewards:['The whole band and basic character items','The Crew (Tutuba, Rato and Fox), StarAce cap and tees, 🍺 +1','Denim jacket, star necklace and headphones, 🍺 +1 and ⚖️ Right In The Middle (+1 every 2 wins)','David Frangioni, special backgrounds, 🥃 Jack and Coke +1 and the 🔮 Mystical Cat (+1 ball per win)','Gold frame on the leaderboard, tour hat, 🍺 +2, 🥃 +1 and the ☯ Dark Side (+1 every 3 wins)'],
     lvHow:'Your all-time leaderboard points raise your level. Each level unlocks opponents, items and drinks that stay in your stock.',
     lockPts:p=>`🔒 ${p} pts`, stockT:'Your stock',
     stockBeer:n=>`🍺 Beer from stock (${n} left) · no penalty`, stockJack:n=>`🥃 Jack and Coke (${n} left) · back with 2 lives`, stockSub:'Use a drink from your stock to get back to the table without losing points.', jackBack:'Jack and Coke! You’re back with 2 lives!',
@@ -1160,7 +1175,7 @@ const TXT={
     party:['¡HAAAAAY QUE','CELEBRAR!'],
     cheatT:'Fuerza de las cartas', cheatRanks:'Orden de fuerza', cheatMani:r=>`Manillas de esta mano: ${r}`, cheatRankSub:'Aquí solo cuenta el número. Si dos cartas tienen el mismo número, el palo desempata: diamantes ♦, picas ♠, corazones ♥ y tréboles ♣, de la más baja a la más alta.', cheatManiSub:'Las manillas le ganan a todas las demás. Entre ellas, manda el palo, y el Zap es la más alta.', cheatNoVira:'La muestra todavía no apareció. Cuando aparezca, la manilla es la carta siguiente en fuerza.', cheatMz:'El As de Estrellas solo mata al Zap. Sin el Zap en la ronda, pierde con cualquier carta.',
     lvNames:['Fan','Roadie','Backstage','Escenario','Leyenda'], lvT:'Niveles', lvLevel:n=>`Nivel ${n}`, lvNext:(p,n)=>`faltan ${p} pts para ${n}`, lvMax:'¡Nivel máximo!', lvUpT:'¡Nuevo nivel!', lvUpGo:'¡Vamos!', lvSeeAll:'Ver niveles y premios',
-    lvRewards:['Toda la banda y los ítems básicos del personaje','El Equipo (Tutuba, Rato y Fox), gorra y camisetas StarAce, 🍺 +1','Chaqueta de jean, collar de estrella y auriculares, 🍺 +1','David Frangioni, fondos especiales, 🥃 Jack and Coke +1 y el 🔮 Mystical Cat (+1 bola por victoria)','Marco dorado en el ranking, sombrero de gira, 🍺 +2, 🥃 +1 y el ☯ Dark Side (+1 cada 3 victorias)'],
+    lvRewards:['Toda la banda y los ítems básicos del personaje','El Equipo (Tutuba, Rato y Fox), gorra y camisetas StarAce, 🍺 +1','Chaqueta de jean, collar de estrella y auriculares, 🍺 +1 y el ⚖️ Right In The Middle (+1 cada 2 victorias)','David Frangioni, fondos especiales, 🥃 Jack and Coke +1 y el 🔮 Mystical Cat (+1 bola por victoria)','Marco dorado en el ranking, sombrero de gira, 🍺 +2, 🥃 +1 y el ☯ Dark Side (+1 cada 3 victorias)'],
     lvHow:'Tus puntos en el ranking general suben tu nivel. Cada nivel desbloquea rivales, ítems y tragos que quedan en tu inventario.',
     lockPts:p=>`🔒 ${p} pts`, stockT:'Tu inventario',
     stockBeer:n=>`🍺 Cerveza del inventario (te quedan ${n}) · sin penalidad`, stockJack:n=>`🥃 Jack and Coke (te quedan ${n}) · vuelves con 2 vidas`, stockSub:'Usa un trago de tu inventario para volver a la mesa sin perder puntos.', jackBack:'¡Jack and Coke! ¡Volviste con 2 vidas!',
@@ -2109,7 +2124,56 @@ function darkInvoke(by){
   render();
   setTimeout(()=>{ S.darkFx.gone=true; S.dealAnim=true; if(DK) darkThunder(Snd.ctx.currentTime+.02); Snd.shuffle&&Snd.shuffle(); setMsg(()=>DT().redealt); render(); setTimeout(()=>{ S.darkFx=null; render(); },500); },5000);
 }
-function wait(ms,tok){ return new Promise((res,rej)=>{ const go=()=> tok!==S.token ? rej(new Abort()) : (S.catShow||S.catPick||S.darkFx||(S.invPause&&Hall.invites[0])) ? setTimeout(go,150) : res(); setTimeout(go, S.fast? ms*.3 : ms); }); }
+// ---- Right In The Middle: todo mundo fica com metade das vidas do início ----
+const MID_SVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f5c94f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v33M15 41h18M9 13h30"/><path d="M9 13 3.5 26h11Z" fill="rgba(245,201,79,.25)"/><path d="M39 13l-5.5 13h11Z" fill="rgba(245,201,79,.25)"/></g><circle cx="24" cy="7" r="3.2" fill="#d6262b" stroke="#f5c94f" stroke-width="1.6"/></svg>`;
+const MID_T={
+  pt:{btn:'Right In The Middle',sub:n=>`Equilíbrio! Todo mundo vivo na mesa fica com ${n} ${n>1?'vidas':'vida'}, metade das vidas do começo. Quem tinha menos ganha, quem tinha mais perde.`,by:n=>`${n} tocou Right In The Middle!`,used:n=>`⚖️ Right In The Middle! Todo mundo com ${n} ${n>1?'vidas':'vida'}.`,
+    next:n=>`⚖️ mais ${n} ${n>1?'vitórias':'vitória'} pro próximo Right In The Middle`,full:'⚖️ estoque cheio (máx. 3)',won:'+1 Right In The Middle',got:'Você ganhou o Right In The Middle!',
+    gotSub:'Antes de pedir, toque na ⚖️ na mesa: todo mundo vivo fica com metade das vidas do começo. Quem tinha menos ganha, quem tinha mais perde. Vale 1 vez por partida.',gotOk:'Bora!',
+    desc:'Antes de você pedir, toque na ⚖️ na mesa: todo mundo vivo fica com metade das vidas do começo (mesa de 5 vidas: todos com 3). Quem tinha menos ganha, quem tinha mais perde. Bom pra quem está atrás. 1 vez por partida.',
+    how:'Como ganhar: 1 de presente ao chegar no Backstage e +1 a cada 2 vitórias (guarda até 3). Também na loja e nos desafios bônus.',lv:'⚖️ Right In The Middle (+1 a cada 2 vitórias)',once:'Você já usou nesta partida.'},
+  en:{btn:'Right In The Middle',sub:n=>`Balance! Everyone still in the game goes to ${n} ${n>1?'lives':'life'}, half the starting lives. Whoever had less gains, whoever had more loses.`,by:n=>`${n} played Right In The Middle!`,used:n=>`⚖️ Right In The Middle! Everyone at ${n} ${n>1?'lives':'life'}.`,
+    next:n=>`⚖️ ${n} more ${n>1?'wins':'win'} to the next Right In The Middle`,full:'⚖️ stock full (max 3)',won:'+1 Right In The Middle',got:'You got Right In The Middle!',
+    gotSub:'Before you bid, tap the ⚖️ at the table: everyone still in the game goes to half the starting lives. Whoever had less gains, whoever had more loses. Once per game.',gotOk:'Let’s go!',
+    desc:'Before you bid, tap the ⚖️ at the table: everyone still in the game goes to half the starting lives (5-life table: everyone at 3). Whoever had less gains, whoever had more loses. Great when you are behind. Once per game.',
+    how:'How to get it: 1 as a gift when you reach Backstage and +1 every 2 wins (holds up to 3). Also in the shop and the bonus challenges.',lv:'⚖️ Right In The Middle (+1 every 2 wins)',once:'You already used it this game.'},
+  es:{btn:'Right In The Middle',sub:n=>`¡Equilibrio! Todos los que siguen en la mesa quedan con ${n} ${n>1?'vidas':'vida'}, la mitad de las vidas del comienzo. Quien tenía menos gana, quien tenía más pierde.`,by:n=>`¡${n} tocó Right In The Middle!`,used:n=>`⚖️ ¡Right In The Middle! Todos con ${n} ${n>1?'vidas':'vida'}.`,
+    next:n=>`⚖️ ${n} ${n>1?'victorias':'victoria'} más para el próximo Right In The Middle`,full:'⚖️ reserva llena (máx. 3)',won:'+1 Right In The Middle',got:'¡Ganaste el Right In The Middle!',
+    gotSub:'Antes de pedir, toca la ⚖️ en la mesa: todos los que siguen quedan con la mitad de las vidas del comienzo. Quien tenía menos gana, quien tenía más pierde. 1 vez por partida.',gotOk:'¡Vamos!',
+    desc:'Antes de pedir, toca la ⚖️ en la mesa: todos los que siguen quedan con la mitad de las vidas del comienzo (mesa de 5 vidas: todos con 3). Quien tenía menos gana, quien tenía más pierde. Ideal cuando vas atrás. 1 vez por partida.',
+    how:'Cómo ganarlo: 1 de regalo al llegar a Backstage y +1 cada 2 victorias (guarda hasta 3). También en la tienda y en los desafíos extra.',lv:'⚖️ Right In The Middle (+1 cada 2 victorias)',once:'Ya lo usaste en esta partida.'},
+};
+function MDT(){ return MID_T[LANG]||MID_T.pt; }
+function midTarget(){ return Math.max(1,Math.ceil((S.startLives||1)/2)); }
+function midChanges(){ const t=midTarget(); return alive().some(p=>p.lives!==t); }
+function midUnlocked(){ return myLevel()>=2||!!(Rank.me&&Rank.me.mid>0)||(S.inv&&S.inv.mid>0); }
+function midUsable(){ const y=byId('you'); return midUnlocked() && (S.inv.mid|0)>0 && !S.tut && !S.noPow && S.bidding && y&&y.alive&&y.bet==null&&!y.midUsed && !S.catShow && !S.catPick && !S.darkFx && !S.midFx && midChanges(); }
+function midBtnHTML(){ if(!midUnlocked()||S.tut||S.noPow) return ''; return `<button class="midbtn" id="midbtn" ${midUsable()?'':'disabled'} aria-label="${MDT().btn}" title="${MDT().btn}">${MID_SVG}${S.inv.mid>0?`<span class="cnt">${S.inv.mid}</span>`:''}</button>`; }
+function midVeilHTML(){
+  const f=S.midFx; if(!f) return '';
+  const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
+  return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
+}
+// toca o refrão de Right In The Middle por uns segundos
+const MidSong={buf:null,busy:false,
+  play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
+    const go=()=>{ try{ if(c.state==='suspended') c.resume(); const s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+.05; s.buffer=this.buf; s.connect(g); g.connect(Snd.out||c.destination);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.9,t+.3); g.gain.setValueAtTime(.9,t+5); g.gain.linearRampToValueAtTime(0,t+6.5); s.start(t,0,7);
+      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.12); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },6800); } }catch(e){} };
+    if(this.buf) return go(); if(this.busy) return; this.busy=true;
+    fetch('music/hero/rim.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{ this.buf=b; go(); }).catch(()=>{ Snd.fanfare&&Snd.fanfare(); }).finally(()=>{ this.busy=false; }); }
+};
+function midInvoke(by){
+  const p=by||byId('you'); if(!p||p.midUsed) return;
+  if(!by){ S.inv.mid--; Rank.use('mid'); }
+  p.midUsed=true; const n=midTarget(), list=[];
+  alive().forEach(q=>{ list.push({id:q.id,a:q.lives,b:n}); q.lives=n; });
+  S.midFx={by:p.id,n,list,k:Date.now()}; MidSong.play(); setMsg(()=>MDT().used(n));
+  if(S.online&&S.online.host) hostDirty&&hostDirty();
+  render();
+  setTimeout(()=>{ if(!S.midFx) return; S.midFx.gone=true; render(); setTimeout(()=>{ S.midFx=null; render(); if(S.online&&S.online.host) hostDirty&&hostDirty(); },500); },4500);
+}
+function wait(ms,tok){ return new Promise((res,rej)=>{ const go=()=> tok!==S.token ? rej(new Abort()) : (S.catShow||S.catPick||S.darkFx||S.midFx||(S.invPause&&Hall.invites[0])) ? setTimeout(go,150) : res(); setTimeout(go, S.fast? ms*.3 : ms); }); }
 const alive=()=>S.players.filter(p=>p.alive);
 const byId=id=>S.players.find(p=>p.id===id);
 function nextAliveIdx(i){ const N=S.players.length; for(let k=1;k<=N;k++){ const j=(i+k)%N; if(S.players[j].alive) return j; } return i; }
@@ -2183,11 +2247,11 @@ function startGame(opts){
   let bots=opts?[...opts.remotes,...opts.bots.map(b=>({...b}))]:BAND.filter(b=>S.picked.has(b.id)&&!charLocked(b)).map(b=>({...b}));
   const boss=opts?null:bots.find(b=>b.boss);
   if(boss){ bots=[boss]; Music.hold=true; Music.setSolo(boss.song,boss.songTitle); } else Music.clearSolo();
-  S.players=[human,...bots].map(p=>({...p,lives:S.startLives,alive:true,hand:[],bet:null,made:0,place:null,beerUsed:false,...(p.boss?{scans:1+Math.floor(Math.random()*3),rev:0,darkLeft:1}:{})}));
+  S.players=[human,...bots].map(p=>({...p,lives:S.startLives,alive:true,hand:[],bet:null,made:0,place:null,beerUsed:false,midUsed:false,midLeft:(!p.isHuman&&!p.remote&&(p.boss||Math.random()<.3))?1:0,...(p.boss?{scans:1+Math.floor(Math.random()*3),rev:0,darkLeft:1}:{})}));
   const N=S.players.length;
   S.players.forEach((p,k)=>{ const a=(90+k*360/N)*Math.PI/180; p.cx=+Math.cos(a).toFixed(4); p.cy=+Math.sin(a).toFixed(4); });
   S.players.forEach(p=>{ p.lastAct=Date.now(); if(p.isHuman){ p.bias=0; p.noise=.3; } }); S.turnDL=null;
-  Object.assign(S,{modalK:Date.now(),reqK:Date.now(),spied:{},scanFx:null,remoteReq:null,peeks:{},dark:false,darkFx:null,darkWon:false,catWon:false,catUsed:false,catPick:false,catShow:null,drinks:0,lastDrink:'beer',inv:{beer:Rank.me?Rank.me.beer:0,jack:Rank.me?Rank.me.jack:0,cat:Rank.me?(Rank.me.cat|0):0,dark:Rank.me?(Rank.me.dark|0):0},beerTaken:false,st:{hands:0,nailed:0,mz:0},place:null,reported:false,lastPts:null,ptsBefore:null,picksGot:null,duelDone:false,tut:false,coach:null,tutAllow:null,beerUsed:false,n:1,dir:1,handNo:0,fast:false,modal:null,menu:false,leaving:false,betReq:null,playReq:null,bubbles:{},trick:[],msg:null});
+  Object.assign(S,{modalK:Date.now(),reqK:Date.now(),spied:{},scanFx:null,remoteReq:null,peeks:{},dark:false,darkFx:null,midFx:null,darkWon:false,midWon:false,catWon:false,catUsed:false,catPick:false,catShow:null,drinks:0,lastDrink:'beer',inv:{beer:Rank.me?Rank.me.beer:0,jack:Rank.me?Rank.me.jack:0,cat:Rank.me?(Rank.me.cat|0):0,dark:Rank.me?(Rank.me.dark|0):0,mid:Rank.me?(Rank.me.mid|0):0},beerTaken:false,st:{hands:0,nailed:0,mz:0},place:null,reported:false,lastPts:null,ptsBefore:null,picksGot:null,duelDone:false,tut:false,coach:null,tutAllow:null,beerUsed:false,n:1,dir:1,handNo:0,fast:false,modal:null,menu:false,leaving:false,betReq:null,playReq:null,bubbles:{},trick:[],msg:null});
   S.dealer=Math.floor(Math.random()*N);
   S.phase='table';
   (boss?bossIntro(boss,tok):Promise.resolve()).then(()=>runGame(tok)).catch(e=>{ if(!(e instanceof Abort)) console.error(e); });
@@ -2257,7 +2321,8 @@ async function runGame(tok){
     // poderes do chefão antes dos pedidos
     for(const b of alive().filter(p=>p.boss)){
       if(!byId('you').alive||S.n<2) break;
-      if(b.darkLeft>0 && b.lives<=1 && !S.dark && Math.random()<.6){ b.darkLeft--; darkInvoke(b); await wait(300,tok); rxTalk(b,true); }
+      if(b.midLeft>0 && !b.midUsed && b.lives<midTarget() && alive().some(q=>q.lives>midTarget()) && Math.random()<.5){ b.midLeft--; midInvoke(b); await wait(300,tok); rxTalk(b,true); }
+      else if(b.darkLeft>0 && b.lives<=1 && !S.dark && Math.random()<.6){ b.darkLeft--; darkInvoke(b); await wait(300,tok); rxTalk(b,true); }
       else if(b.scans>0 && Math.random()<Math.min(.9,.2+.18*b.scans)){ b.scans--; await bossScan(b,tok); }
     }
 
@@ -2708,7 +2773,8 @@ function hostAct(rid,a){
   if(a.type==='bet'&&mine&&q.type==='bet'){ const v=a.v|0; if(v>=0&&v<=S.n&&v!==q.forbidden) remoteResolve(v); }
   else if(a.type==='play'&&mine&&q.type==='play'){ const i=a.i|0; if(i>=0&&i<p.hand.length) remoteResolve(i); }
   else if(a.type==='out'&&mine&&q.type==='out'){ remoteResolve(['beer','sbeer','jack'].includes(a.v)?a.v:'no'); }
-  else if(S.noPow&&(a.type==='dark'||a.type==='cat')){}
+  else if(S.noPow&&(a.type==='dark'||a.type==='cat'||a.type==='mid')){}
+  else if(a.type==='mid'){ if(S.bidding&&!S.midFx&&p.alive&&p.bet==null&&!p.midUsed) midInvoke(p); }
   else if(a.type==='dark'){ if(S.bidding&&!S.dark&&!S.darkFx&&p.alive&&p.bet==null&&S.n>=1) darkInvoke(p); }
   else if(a.type==='cat'){ const tid=a.target==='host'?'you':a.target, t=byId(tid); if(t&&t!==p&&t.alive&&S.n!==1){ S.peeks=S.peeks||{}; S.peeks[p.id]={pid:tid,cards:t.hand.map(h=>h.card),k:Date.now()};
     if(t.isHuman) spiedFx(p.id,p.short); else if(t.remote){ S.spied=S.spied||{}; S.spied[t.id]={by:p.id,name:p.short,k:Date.now()}; } hostDirty(); } }
@@ -2732,6 +2798,7 @@ function buildView(p){
     trick:(S.trick||[]).map(x=>({pid:idm(x.pid),card:x.card,rot:x.rot,k:x.k})),trickWinner:S.trickWinner,collect:S.collect,
     splash:S.splash?{type:S.splash.type,k:S.splash.k}:null,turn:idm(S.turn),msg:(()=>{ try{ return S.msg?S.msg():null; }catch(e){ return null; } })(),bubbles:bub,
     dark:!!S.dark,darkFx:S.darkFx?{by:idm(S.darkFx.by),gone:!!S.darkFx.gone}:null,
+    midFx:S.midFx?{by:idm(S.midFx.by),n:S.midFx.n,k:S.midFx.k,gone:!!S.midFx.gone,list:S.midFx.list.map(r=>({id:idm(r.id),a:r.a,b:r.b}))}:null,midUsed:!!p.midUsed,
     req:q?{type:q.type,k:q.k,forbidden:q.forbidden,beerFree:q.beerFree}:null,kicked:!!p.kicked,turnLeft:S.turnDL?Math.max(0,S.turnDL-Date.now()):null,
     modal,place:p.place||null,final:!!S.online.final,spied:S.spied&&S.spied[p.id]?{by:idm(S.spied[p.id].by),name:S.spied[p.id].name,k:S.spied[p.id].k}:null,peek:S.peeks&&S.peeks[p.id]?{pid:idm(S.peeks[p.id].pid),cards:S.peeks[p.id].cards,k:S.peeks[p.id].k}:null};
 }
@@ -2765,7 +2832,7 @@ function hostResume(snap){
   const N=S.players.length, v=S.players.findIndex(p=>p.isHuman);
   S.players.forEach((p,k)=>{ const a=(90+((k-v+N)%N)*360/N)*Math.PI/180; p.cx=+Math.cos(a).toFixed(4); p.cy=+Math.sin(a).toFixed(4); });
   S.players.forEach(p=>{ p.lastAct=Date.now(); if(p.isHuman){ p.bias=0; p.noise=.3; } }); S.turnDL=null;
-  Object.assign(S,{remoteReq:null,peeks:{},spied:{},dark:false,darkFx:null,catPick:false,catShow:null,scanFx:null,modal:null,menu:false,leaving:false,betReq:null,playReq:null,bubbles:{},trick:[],playedAll:[],msg:null,
+  Object.assign(S,{remoteReq:null,peeks:{},spied:{},dark:false,darkFx:null,midFx:null,catPick:false,catShow:null,scanFx:null,modal:null,menu:false,leaving:false,betReq:null,playReq:null,bubbles:{},trick:[],playedAll:[],msg:null,
     noPow:!!snap.noPow,n:snap.n,dir:snap.dir,dealer:snap.dealer,handNo:snap.handNo,startLives:snap.startLives,duelDone:snap.duelDone,fast:false,tut:false,
     place:mine?mine.place:S.place,modalK:Date.now(),reqK:Date.now(),phase:'table'});
   clearInterval(S.onIv); S.onIv=setInterval(hostTick,700);
@@ -2785,9 +2852,9 @@ function clientStart(){
   const R=S.room; if(!R) return;
   Snd.init(); darkStop(true); S.token++;
   S.online={host:false,code:R.code,token:R.token,pid:R.pid,ver:-1};
-  Object.assign(S,{phase:'table',players:[],trick:[],playedAll:[],bubbles:{},msg:null,modal:null,betReq:null,playReq:null,dark:false,darkFx:null,catPick:false,catShow:null,
-    inv:{beer:Rank.me?Rank.me.beer:0,jack:Rank.me?Rank.me.jack:0,cat:Rank.me?(Rank.me.cat|0):0,dark:Rank.me?(Rank.me.dark|0):0},beerUsed:false,beerTaken:false,
-    st:{hands:0,nailed:0,mz:0},place:null,reported:false,ptsBefore:null,picksGot:null,outShown:false,kickedShown:false,turnDL:null,lastPts:null,catWon:false,darkWon:false,tut:false,fast:false,menu:false,leaving:false,handNo:0,n:1,betSum:0,closedK:{},drinks:0,watching:!!R.late,noPow:false});
+  Object.assign(S,{phase:'table',players:[],trick:[],playedAll:[],bubbles:{},msg:null,modal:null,betReq:null,playReq:null,dark:false,darkFx:null,midFx:null,catPick:false,catShow:null,
+    inv:{beer:Rank.me?Rank.me.beer:0,jack:Rank.me?Rank.me.jack:0,cat:Rank.me?(Rank.me.cat|0):0,dark:Rank.me?(Rank.me.dark|0):0,mid:Rank.me?(Rank.me.mid|0):0},beerUsed:false,beerTaken:false,
+    st:{hands:0,nailed:0,mz:0},place:null,reported:false,ptsBefore:null,picksGot:null,outShown:false,kickedShown:false,turnDL:null,lastPts:null,catWon:false,darkWon:false,midWon:false,tut:false,fast:false,menu:false,leaving:false,handNo:0,n:1,betSum:0,closedK:{},drinks:0,watching:!!R.late,noPow:false});
   render(); clientLoop();
 }
 async function clientLoop(){
@@ -2820,6 +2887,9 @@ function applyView(v){
   // Dark Side
   if(v.dark&&!DK&&v.darkFx) darkStart(); if(!v.dark&&DK) darkStop();
   S.dark=v.dark; S.darkFx=v.darkFx?{...v.darkFx}:null;
+  // Right In The Middle
+  if(v.midFx&&(!S.midFx||S.midFx.k!==v.midFx.k)) MidSong.play();
+  S.midFx=v.midFx?{...v.midFx}:null; { const y=byId('you'); if(y&&v.midUsed) y.midUsed=true; }
   // vez de jogar
   const q=v.req;
   if(q&&q.type==='bet'){ if(!S.betReq||S.betReq.k!==q.k){ S.betReq={k:q.k,forbidden:q.forbidden,res:b=>{ sendAct({type:'bet',v:b,k:q.k}); S.betReq=null; S.turn=null; render(); }}; Snd.turn(); } } else S.betReq=null;
@@ -2900,12 +2970,13 @@ function finishFor(place){
     if(d.prevLevel!=null&&lv>d.prevLevel) S.levelUp=lv;
     if(d.catGot){ S.catWon=true; if(d.catFirst) S.catGot=true; }
     if(d.darkGot){ S.darkWon=true; if(d.darkFirst) S.darkGotFx=true; }
+    if(d.midGot){ S.midWon=true; if(d.midFirst&&!d.darkFirst) S.midGotFx=true; }
     miniMaybeInvite();
     // enquanto não salvar o progresso com e-mail, o convite aparece no fim de toda partida
     if(d.profile&&!d.profile.linked) S.mail={step:'email',email:'',code:'',optin:false,err:'',busy:false,pts,ctx:'end'};
     else if(!ME) S.makeAce=true;
     render();
-    if(S.levelUp||S.catGot||S.darkGotFx){ Snd.fanfare(); }
+    if(S.levelUp||S.catGot||S.darkGotFx||S.midGotFx){ Snd.fanfare(); }
   });
 }
 
@@ -2918,6 +2989,7 @@ function levelStripHTML(){
     <div class="lvbar"><i style="width:${Math.max(3,Math.min(100,pct))}%"></i></div>
     <small>${next!=null?t.lvNext(next-m.pts,t.lvNames[lv+1]):t.lvMax}</small>
     ${lv>=3&&!m.tester?`<small>${(m.cat|0)>=3?CT().full:CT().next}</small>`:''}
+    ${lv>=2&&!m.tester?`<small>${(m.mid|0)>=3?MDT().full:MDT().next(2-(m.midW|0))}</small>`:''}
     ${lv>=4&&!m.tester?`<small>${(m.dark|0)>=3?DT().full:DT().next(3-(m.darkW|0))}</small>`:''}
     ${m.linked?`<p class="linked">${t.mailLinked(esc(m.email))} · <button class="linkbtn inl" id="mailopen">${t.mailSwitch}</button></p>`:`<button class="linkbtn" id="mailopen">${t.mailLink}</button>`}
   </div>`;
@@ -2986,7 +3058,7 @@ function shopHTML(){
   const it=(id,ico,name,n)=>{ const price=sh[id]; if(price==null) return ''; const full=!m.tester&&(n|0)>=3, poor=myPicks()<price, ok=S.bought===id;
     return `<div class="shoprow${ok?' ok':''}"><span class="powico sm">${ico}</span><b>${name}</b><button class="cta shopbuy" data-buy="${id}" ${full||poor||ok?'disabled':''}>${ok?k.done:full?k.full:`${price} ${PICK_SVG}`}</button></div>`; };
   return `<div class="shop"><h3>${k.shop}</h3><p class="pickbal">${PICK_SVG} <b>${k.have(Rank.me&&Rank.me.tester?'∞':myPicks())}</b></p>
-    ${it('beer',beerSVG(false),PT().beer,m.beer)}${it('jack',jackSVG(false),PT().jack,m.jack)}${it('cat',crystalSVG(),'Mystical Cat',m.cat)}${it('dark',YY_SVG,'Dark Side',m.dark)}<p class="pownote">${k.how}</p></div>`;
+    ${it('beer',beerSVG(false),PT().beer,m.beer)}${it('jack',jackSVG(false),PT().jack,m.jack)}${it('cat',crystalSVG(),'Mystical Cat',m.cat)}${it('mid',MID_SVG,'Right In The Middle',m.mid)}${it('dark',YY_SVG,'Dark Side',m.dark)}<p class="pownote">${k.how}</p></div>`;
 }
 function powersHTML(){
   if(!S.powOpen) return '';
@@ -3000,6 +3072,7 @@ function powersHTML(){
       ${row('pw-beer',beerSVG(false),p.beer,m.beer,p.beerD,p.beerH,1)}
       ${row('pw-jack',jackSVG(false),p.jack,m.jack,p.jackD,p.jackH,3)}
       ${row('pw-cat',crystalSVG(),p.cat,m.cat,p.catD,p.catH,3)}
+      ${row('pw-mid',MID_SVG,'Right In The Middle',m.mid,MDT().desc,MDT().how,2)}
       ${row('pw-dark',YY_SVG,'Dark Side',m.dark,DT().desc,DT().how,4)}
     </div>
     <p class="pownote">${p.note}</p>
@@ -3030,6 +3103,16 @@ function darkGotHTML(){
     <div class="row"><button class="cta" id="darkgotok">${d.gotOk}</button></div>
   </div></div>`;
 }
+function midGotHTML(){
+  if(!S.midGotFx||S.darkGotFx||S.levelUp||S.catGot) return '';
+  const d=MDT();
+  return `<div class="overlay party lvupov"><div class="sheet lvup catgot darkgot midgot" role="dialog" aria-label="${d.got}">
+    <div class="darkgotart midgotart">${MID_SVG}</div>
+    <h2 class="lvname">${d.got}</h2>
+    <p class="lvgift">${d.gotSub}</p>
+    <div class="row"><button class="cta" id="midgotok">${d.gotOk}</button></div>
+  </div></div>`;
+}
 function catGotHTML(){
   if(!S.catGot||S.levelUp) return '';
   const c=CT();
@@ -3051,7 +3134,7 @@ function levelUpHTML(){
   </div></div>`;
 }
 function mailHTML(){
-  const M=S.mail; if(!M||S.levelUp||S.catGot||S.darkGotFx) return '';
+  const M=S.mail; if(!M||S.levelUp||S.catGot||S.darkGotFx||S.midGotFx) return '';
   const t=T(); let body;
   if(M.step==='email'){
     const title=M.ctx==='end'?(M.pts>0?t.mailT1(M.pts):t.mailT0):t.mailTGen;
@@ -3148,7 +3231,7 @@ function startTutorial(){
   ACE=ACE.trim();
   const human={id:'you',short:'Você',isHuman:true};
   const bots=['julio','bia'].map(id=>({...BAND.find(b=>b.id===id)}));
-  S.players=[human,...bots].map(p=>({...p,lives:S.startLives,alive:true,hand:[],bet:null,made:0,place:null,beerUsed:false,...(p.boss?{scans:1+Math.floor(Math.random()*3),rev:0,darkLeft:1}:{})}));
+  S.players=[human,...bots].map(p=>({...p,lives:S.startLives,alive:true,hand:[],bet:null,made:0,place:null,beerUsed:false,midUsed:false,midLeft:(!p.isHuman&&!p.remote&&(p.boss||Math.random()<.3))?1:0,...(p.boss?{scans:1+Math.floor(Math.random()*3),rev:0,darkLeft:1}:{})}));
   const N=S.players.length;
   S.players.forEach((p,k)=>{ const a=(90+k*360/N)*Math.PI/180; p.cx=+Math.cos(a).toFixed(4); p.cy=+Math.sin(a).toFixed(4); });
   Object.assign(S,{tut:true,duelDone:true,beerUsed:true,beerTaken:false,coach:null,tutAllow:null,n:1,dir:1,handNo:0,fast:false,modal:null,menu:false,leaving:false,betReq:null,playReq:null,bubbles:{},trick:[],msg:null,tutOffer:false});
@@ -3344,7 +3427,7 @@ const MINI_T={
        gh_mars:{t:'Bia Acoustic Hero toca Break Out To Mars',s:'Acerte 70% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>70%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'},
        gh_blue:{t:'Thomaz Drum Hero toca Blue Water',s:'Acerte 68% das notas.',p:'Toque nas <b>4 trilhas</b> quando as notas chegarem na linha, no ritmo da música. Acerte pelo menos <b>68%</b> das notas pra vencer. Se errar demais, o público vaia e o show acaba.'}},
     hero:{noSong:'A música não carregou: toque no ritmo das notas mesmo.',loading:'Afinando os instrumentos…',perfect:'Perfeito!',combo:n=>n+' em sequência',goal:n=>'meta '+n+'%',keys:'No teclado: D F J K',sayOops:'Opa, perdeu o tempo! 😅',sayGood:['Mandou bem! 🤘','Rock and roll! 🎸','Que show! ⭐']},prizes:'Se ganhar, leva um destes:',once:'1 tentativa por dia.',start:'Começar!',back:'Voltar',offline:'Sem conexão: vale só pela diversão, sem prêmio.',tried:'Você já usou o jogo grátis de hoje. Volta amanhã!',go3:'JÁ!',
-    win:n=>`Você ganhou do ${n}!`,lose:n=>`${n} ganhou!`,loseSub:'Tenta de novo amanhã.',prizeT:'Seu prêmio',full:'Seu estoque já está cheio de tudo! Use uns poderes e volte amanhã.',names:{beer:'Cerveja',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'Foi pro seu estoque.',practice:'Partida de treino: sem prêmio.',err:'Não deu pra registrar o resultado. Tenta de novo amanhã.',
+    win:n=>`Você ganhou do ${n}!`,lose:n=>`${n} ganhou!`,loseSub:'Tenta de novo amanhã.',prizeT:'Seu prêmio',full:'Seu estoque já está cheio de tudo! Use uns poderes e volte amanhã.',names:{beer:'Cerveja',jack:'Jack and Coke',cat:'Mystical Cat',mid:'Right In The Middle',dark:'Dark Side'},toStock:'Foi pro seu estoque.',practice:'Partida de treino: sem prêmio.',err:'Não deu pra registrar o resultado. Tenta de novo amanhã.',
     say:{start:'Bora, Ace!',spin:'Rodei! 😵',lead:'Tchau! 🏎️',fish:'Esse é dos bons! 🎣',wave:'Que onda! 🤙',calm:'Respira… 🧘',ace:'Ace! 🎾'},pos:n=>n+'º',finish:'Chegada',kg:'kg',pts:'pts',
     fx:{early:'Assustou! 🐟💨',miss:'Escapou!',perfect:'Fisgada perfeita!',wipe:'Vaca! 🌊',trick:'Manobra!',fall:'Caiu!',zone:'Perfeito!',you:'Ponto seu!',op:'Ponto dele!'}},
   en:{short:{kart:'Kart',fish:'Fishing',surf:'Surfing',yoga:'Yoga',tennis:'Tennis',gh_rim:'Right In The Middle',gh_nash:'One More Night In Nashville',gh_real:'Real',gh_mars:'Break Out To Mars',gh_blue:'Blue Water'},vs:'vs.',freeNow:'🎁 You have 1 free game today, in any challenge.',freeGone:c=>`Today's free game is used. Come back tomorrow or play again for ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Your free game for today.',costOne:c=>`You already used today's free game. Playing again costs ${c} StarPicks.`,noPts:c=>`You already used today's free game. To play again you need ${c} StarPicks. Earn more playing Ace of Stars!`,payStart:c=>`Play (−${c} ${PICK_SVG})`,boxT:'🏁 Band challenges',bonusT:'⚡ Bonus challenges',found:(n,t)=>`${n} of ${t} found`,today:k=>k?'1 free game today':'free again tomorrow',secret:'Secret challenge',secretSub:'Keep playing Ace of Stars to find it.',invT:'⚡ New bonus challenge!',invP:(n,g)=>`${n} challenged you: ${g}!`,invSub:'Win and take a power to your stock.',accept:'Accept!',later:'Not now',saved:'It stays in ⚡ Bonus challenges, on your Profile. You get 1 free game per day.',ok:'OK',boxSub:'Beat the special characters at mini-games and take powers to your stock.',go:'Play',done:'More tomorrow ✓',
@@ -3359,7 +3442,7 @@ const MINI_T={
        gh_mars:{t:'Bia Acoustic Hero plays Break Out To Mars',s:'Hit 70% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>70%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'},
        gh_blue:{t:'Thomaz Drum Hero plays Blue Water',s:'Hit 68% of the notes.',p:'Tap the <b>4 lanes</b> when the notes reach the line, in time with the music. Hit at least <b>68%</b> of the notes to win. Miss too many and the crowd boos you off the stage.'}},
     hero:{noSong:"The song didn't load: just tap in time with the notes.",loading:'Tuning up…',perfect:'Perfect!',combo:n=>n+' in a row',goal:n=>'goal '+n+'%',keys:'Keyboard: D F J K',sayOops:'Oops, lost the beat! 😅',sayGood:['Nice one! 🤘','Rock and roll! 🎸','What a show! ⭐']},prizes:'Win and you get one of these:',once:'1 try per day.',start:'Start!',back:'Back',offline:'No connection: just for fun, no prize.',tried:"You already used today's free game. Come back tomorrow!",go3:'GO!',
-    win:n=>`You beat ${n}!`,lose:n=>`${n} won!`,loseSub:'Try again tomorrow.',prizeT:'Your prize',full:'Your stock is already full of everything! Use some powers and come back tomorrow.',names:{beer:'Beer',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'It went to your stock.',practice:'Practice game: no prize.',err:"Couldn't save the result. Try again tomorrow.",
+    win:n=>`You beat ${n}!`,lose:n=>`${n} won!`,loseSub:'Try again tomorrow.',prizeT:'Your prize',full:'Your stock is already full of everything! Use some powers and come back tomorrow.',names:{beer:'Beer',jack:'Jack and Coke',cat:'Mystical Cat',mid:'Right In The Middle',dark:'Dark Side'},toStock:'It went to your stock.',practice:'Practice game: no prize.',err:"Couldn't save the result. Try again tomorrow.",
     say:{start:"Let's go, Ace!",spin:'I spun! 😵',lead:'Bye! 🏎️',fish:'What a catch! 🎣',wave:'Sick wave! 🤙',calm:'Breathe… 🧘',ace:'Ace! 🎾'},pos:n=>['','1st','2nd'][n],finish:'Finish',kg:'kg',pts:'pts',
     fx:{early:'Scared it! 🐟💨',miss:'Got away!',perfect:'Perfect hook!',wipe:'Wipeout! 🌊',trick:'Trick!',fall:'Fell!',zone:'Perfect!',you:'Your point!',op:'His point!'}},
   es:{short:{kart:'Kart',fish:'Pesca',surf:'Surf',yoga:'Yoga',tennis:'Tenis',gh_rim:'Right In The Middle',gh_nash:'One More Night In Nashville',gh_real:'Real',gh_mars:'Break Out To Mars',gh_blue:'Blue Water'},vs:'contra',freeNow:'🎁 Tienes 1 juego gratis hoy, en cualquier desafío.',freeGone:c=>`Ya usaste el juego gratis de hoy. Vuelve mañana o juega otra vez por ${c} StarPicks.`,goPay:c=>`${c} ${PICK_SVG}`,freeOne:'🎁 Tu juego gratis de hoy.',costOne:c=>`Ya usaste el juego gratis de hoy. Jugar otra vez cuesta ${c} StarPicks.`,noPts:c=>`Ya usaste el juego gratis de hoy. Para jugar otra vez necesitas ${c} StarPicks. ¡Gana más jugando Ace of Stars!`,payStart:c=>`Jugar (−${c} ${PICK_SVG})`,boxT:'🏁 Desafíos de la banda',bonusT:'⚡ Desafíos bonus',found:(n,t)=>`${n} de ${t} descubiertos`,today:k=>k?'1 juego gratis hoy':'gratis otra vez mañana',secret:'Desafío secreto',secretSub:'Sigue jugando Ace of Stars para descubrirlo.',invT:'⚡ ¡Nuevo desafío bonus!',invP:(n,g)=>`¡${n} te desafió: ${g}!`,invSub:'Gana y llévate un poder a tu inventario.',accept:'¡Aceptar!',later:'Ahora no',saved:'Queda guardado en ⚡ Desafíos bonus, en tu Perfil. Tienes 1 juego gratis por día.',ok:'Listo',boxSub:'Gánales a los especiales en los minijuegos y lleva poderes a tu inventario.',go:'Jugar',done:'Mañana hay más ✓',
@@ -3374,7 +3457,7 @@ const MINI_T={
        gh_mars:{t:'Bia Acoustic Hero toca Break Out To Mars',s:'Acierta el 70% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>70%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'},
        gh_blue:{t:'Thomaz Drum Hero toca Blue Water',s:'Acierta el 68% de las notas.',p:'Toca los <b>4 carriles</b> cuando las notas lleguen a la línea, al ritmo de la música. Acierta al menos el <b>68%</b> de las notas para ganar. Si fallas demasiado, el público te abuchea y se acaba el show.'}},
     hero:{noSong:'La canción no cargó: toca al ritmo de las notas igual.',loading:'Afinando los instrumentos…',perfect:'¡Perfecto!',combo:n=>n+' seguidas',goal:n=>'meta '+n+'%',keys:'Teclado: D F J K',sayOops:'¡Uy, perdiste el ritmo! 😅',sayGood:['¡Bien ahí! 🤘','¡Rock and roll! 🎸','¡Qué show! ⭐']},prizes:'Si ganas, te llevas uno de estos:',once:'1 intento por día.',start:'¡Empezar!',back:'Volver',offline:'Sin conexión: solo por diversión, sin premio.',tried:'Ya usaste el juego gratis de hoy. ¡Vuelve mañana!',go3:'¡YA!',
-    win:n=>`¡Le ganaste a ${n}!`,lose:n=>`¡${n} ganó!`,loseSub:'Inténtalo de nuevo mañana.',prizeT:'Tu premio',full:'¡Tu inventario ya está lleno de todo! Usa unos poderes y vuelve mañana.',names:{beer:'Cerveza',jack:'Jack and Coke',cat:'Mystical Cat',dark:'Dark Side'},toStock:'Fue a tu inventario.',practice:'Partida de práctica: sin premio.',err:'No se pudo guardar el resultado. Inténtalo mañana.',
+    win:n=>`¡Le ganaste a ${n}!`,lose:n=>`¡${n} ganó!`,loseSub:'Inténtalo de nuevo mañana.',prizeT:'Tu premio',full:'¡Tu inventario ya está lleno de todo! Usa unos poderes y vuelve mañana.',names:{beer:'Cerveza',jack:'Jack and Coke',cat:'Mystical Cat',mid:'Right In The Middle',dark:'Dark Side'},toStock:'Fue a tu inventario.',practice:'Partida de práctica: sin premio.',err:'No se pudo guardar el resultado. Inténtalo mañana.',
     say:{start:'¡Vamos, Ace!',spin:'¡Giré! 😵',lead:'¡Chau! 🏎️',fish:'¡Qué pescado! 🎣',wave:'¡Qué ola! 🤙',calm:'Respira… 🧘',ace:'¡Ace! 🎾'},pos:n=>n+'º',finish:'Meta',kg:'kg',pts:'pts',
     fx:{early:'¡Lo asustaste! 🐟💨',miss:'¡Se escapó!',perfect:'¡Enganche perfecto!',wipe:'¡Revolcón! 🌊',trick:'¡Maniobra!',fall:'¡Te caíste!',zone:'¡Perfecto!',you:'¡Punto tuyo!',op:'¡Punto de él!'}},
 };
@@ -3416,7 +3499,7 @@ function miniInviteHTML(){
     <h2>${m.invP(nm,m.short[v.g])}</h2><p>${m.invSub}</p>
     <div class="row"><button class="ghost" id="mi-no">${m.later}</button><button class="cta" id="mi-yes">${m.accept}</button></div></div></div>`;
 }
-function prizeIcon(k){ return k==='beer'?beerSVG(false):k==='jack'?jackSVG(false):k==='cat'?crystalSVG():YY_SVG; }
+function prizeIcon(k){ return k==='beer'?beerSVG(false):k==='jack'?jackSVG(false):k==='cat'?crystalSVG():k==='mid'?MID_SVG:YY_SVG; }
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 // ---- cada jogo: reset(), step(dt), draw(c,now), hud(), e entradas down/up/move ----
@@ -3879,7 +3962,7 @@ const Mini={
   intro(){
     const m=MT(), ic=MINI_LIST.find(x=>x[0]===this.g)[2];
     this.cardHTML(`<div class="kav"><span class="frame">${avatarHTML(this.opp)}</span><i>${ic}</i></div><h2>${m.g[this.g].t}</h2><p>${m.g[this.g].p}</p>
-      <p class="kpz"><small>${m.prizes}</small><span>${['beer','jack','cat','dark'].map(k=>`<span class="kpi">${prizeIcon(k)}</span>`).join('')}</span></p>
+      <p class="kpz"><small>${m.prizes}</small><span>${['beer','jack','cat','mid','dark'].map(k=>`<span class="kpi">${prizeIcon(k)}</span>`).join('')}</span></p>
       <p class="konce">${miniFree()?m.freeOne:miniCanPay()?m.costOne(miniCost()):m.noPts(miniCost())}</p>
       <div class="row"><button class="ghost" id="k-back">${m.back}</button><button class="cta" id="k-start" ${miniFree()||miniCanPay()?'':'disabled'}>${miniFree()?m.start:m.payStart(miniCost())}</button></div>`);
   },
@@ -3934,7 +4017,7 @@ const Mini={
       if(!this.practice) Rank.post({a:'minidone',game:this.g,win:false}).catch(()=>{}); return; }
     if(this.practice){ this.cardHTML(`<h2 class="kwin">${m.win(nm)}</h2><p>${m.practice}</p>${back}`); return; }
     this.cardHTML(`<h2 class="kwin">${m.win(nm)}</h2><p><small>${m.prizeT}</small></p><div class="kroll"><span class="kpi big" id="k-roll">${prizeIcon('beer')}</span></div><p class="kname">…</p>`);
-    const ks=['beer','jack','cat','dark']; let i=0; const spin=setInterval(()=>{ const e=document.getElementById('k-roll'); if(e){ e.innerHTML=prizeIcon(ks[i++%4]); this.tone(600+(i%4)*120,.05,'square',.04); } },110);
+    const ks=['beer','jack','cat','mid','dark']; let i=0; const spin=setInterval(()=>{ const e=document.getElementById('k-roll'); if(e){ e.innerHTML=prizeIcon(ks[i++%5]); this.tone(600+(i%4)*120,.05,'square',.04); } },110);
     let d=null; try{ d=await Rank.post({a:'minidone',game:this.g,win:true}); }catch(e){}
     await new Promise(r=>setTimeout(r,1500)); clearInterval(spin);
     if(!this.el) return;
@@ -3958,7 +4041,7 @@ function saveCardHTML(){
     <div class="${noMail?'':'ok'}"><b>${noMail?'2':'✓'}</b><span>${t.saveMail}</span>${noMail?`<button class="cta" id="mailopen">${t.saveMailBtn}</button>`:''}</div></div></section>`;
 }
 function makeAceHTML(){
-  if(!S.makeAce||S.mail||S.levelUp||S.catGot||S.darkGotFx) return ''; const t=T();
+  if(!S.makeAce||S.mail||S.levelUp||S.catGot||S.darkGotFx||S.midGotFx) return ''; const t=T();
   return `<div class="overlay rankov"><div class="sheet ksheet"><h2>${t.saveAceT}</h2><p>${t.saveAceP}</p><div class="row"><button class="ghost" id="makeacelater">${t.mailLater}</button><button class="cta" id="editace4">${t.saveAceBtn}</button></div></div></div>`;
 }
 function navHTML(){
@@ -4086,7 +4169,7 @@ function tableHTML(){
       ${S.catPick?`<div class="cathint" role="status"><b>🔮 ${CT().pick}</b><span>${CT().pickSub}</span><button id="catcancel">${CT().cancel}</button></div>`:''}
     </div>
   </section>
-  <div class="infobar${S.coach&&['h1b','h2a'].includes(S.coach.key)?' tutfocus':''}${S.dark?' darkhand':''}"><div class="virabox">${viraHTML}</div><button class="helpbtn" id="cheat" aria-label="${t.cheatT}">?</button>${catBtnHTML()}${darkBtnHTML()}${S.online?Chat.btnHTML():''}${S.msg&&!S.betReq&&!S.playReq?`<p class="ticker" aria-live="polite">${S.msg()}</p>`:''}</div>
+  <div class="infobar${S.coach&&['h1b','h2a'].includes(S.coach.key)?' tutfocus':''}${S.dark?' darkhand':''}"><div class="virabox">${viraHTML}</div><button class="helpbtn" id="cheat" aria-label="${t.cheatT}">?</button>${catBtnHTML()}${midBtnHTML()}${darkBtnHTML()}${S.online?Chat.btnHTML():''}${S.msg&&!S.betReq&&!S.playReq?`<p class="ticker" aria-live="polite">${S.msg()}</p>`:''}</div>
   ${coachHTML()}
   <section class="dock ${S.turn==='you'?'turn':''}">
     ${S.online&&S.turnDL&&(S.betReq||S.playReq)?(()=>{ const l=Math.max(0,(S.turnDL-Date.now())/1000); return `<div class="ttimer${l<=10?' hot':''}"><i style="width:${Math.min(100,l/30*100).toFixed(1)}%"></i><b>${OT().turnS(Math.ceil(l))}</b></div>`; })():''}
@@ -4220,7 +4303,7 @@ function modalHTML(){
     </div></div>`;
   if(m.type==='out') return `<div class="overlay"><div class="sheet" role="dialog" aria-label="${t.noLives}">
       <h2>${t.noLives}</h2><p>${S.beerUsed?t.beerGone+' ':''}${t.bandGoes}</p>
-      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}
+      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}${S.midWon?`<p class="rankpts catwon midwon">${MID_SVG} ${MDT().won}</p>`:''}
       <div class="row"><button class="ghost" data-modal="setup">${t.home}</button>${S.online?'':`<button class="ghost" data-modal="again">${t.again}</button>`}</div>
       <div class="row"><button class="cta" data-modal="watch">${t.watch}</button></div>
     </div></div>`;
@@ -4239,14 +4322,14 @@ function modalHTML(){
       <div class="big"><span class="l1">${t.party[0]}</span><span>${t.party[1]}</span></div>
       <div class="sub">${title}</div>
       <p>${bossP?t.youBeatBossSub:S.online?OT().winSub:t.youWonSub}</p>
-      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}
+      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}${S.midWon?`<p class="rankpts catwon midwon">${MID_SVG} ${MDT().won}</p>`:''}
       <div class="row"><button class="ghost" data-modal="setup">${t.home}</button><button class="ghost" id="rankbtn">🏆 ${t.rankBtn}</button>${S.online&&!S.online.host?'':`<button class="cta" data-modal="again">${S.online?OT().again:t.again}</button>`}</div>
     </div></div>`;
     return `<div class="overlay"><div class="sheet" role="dialog" aria-label="${title}">
       ${w.length===1?`<div class="winner frame">${avatarHTML(w[0])}</div>`:''}
       <h2>${title}</h2>
       <p>${youWon?(bossP?t.youBeatBossSub:t.youWonSub):t.hands(S.handNo)}</p>
-      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}
+      ${S.lastPts!=null?`<p class="rankpts">🏆 ${t.rankPts(S.lastPts)}${S.beerTaken?`<small>${t.beerTag}</small>`:''}</p>`:''}${nextStopHTML()}${S.picksGot?`<p class="pickgot">${PICK_SVG} ${KT().got(S.picksGot)}</p>`:''}${S.catWon?`<p class="rankpts catwon">${crystalSVG()} ${CT().won}</p>`:''}${S.darkWon?`<p class="rankpts catwon darkwon">${YY_SVG} ${DT().won}</p>`:''}${S.midWon?`<p class="rankpts catwon midwon">${MID_SVG} ${MDT().won}</p>`:''}
       <div class="row"><button class="ghost" data-modal="setup">${t.home}</button><button class="ghost" id="rankbtn">🏆 ${t.rankBtn}</button>${S.online&&!S.online.host?'':`<button class="cta" data-modal="again">${S.online?OT().again:t.again}</button>`}</div>
     </div></div>`;
   }
@@ -4255,7 +4338,7 @@ function modalHTML(){
 
 function render(){
   svgSeq=0;
-  { const fx=(S.phase==='table'?introHTML()+catVeilHTML()+darkVeilHTML():'')+(S.room&&S.room.token?Chat.toastHTML():'')+dmToastHTML()+invPauseHTML()+lateAskHTML()+(S.phase==='table'&&S.online&&Hall.invites[0]&&Date.now()-(Hall.invites[0].seen||0)<9000?`<div class="invbanner">${esc(OT().invBanner(Hall.invites[0].name))}</div>`:''); let L=document.getElementById('fxlayer'); if(!L){ L=document.createElement('div'); L.id='fxlayer'; document.body.appendChild(L); } if(L._h!==fx){ L._h=fx; L.innerHTML=fx; } svgSeq=500; }
+  { const fx=(S.phase==='table'?introHTML()+catVeilHTML()+darkVeilHTML()+midVeilHTML():'')+(S.room&&S.room.token?Chat.toastHTML():'')+dmToastHTML()+invPauseHTML()+lateAskHTML()+(S.phase==='table'&&S.online&&Hall.invites[0]&&Date.now()-(Hall.invites[0].seen||0)<9000?`<div class="invbanner">${esc(OT().invBanner(Hall.invites[0].name))}</div>`:''); let L=document.getElementById('fxlayer'); if(!L){ L=document.createElement('div'); L.id='fxlayer'; document.body.appendChild(L); } if(L._h!==fx){ L._h=fx; L.innerHTML=fx; } svgSeq=500; }
   document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[LANG];
   const app=document.getElementById('app'), game=S.phase==='table';
   if(!game) Music.clearSolo();
@@ -4263,7 +4346,7 @@ function render(){
   const SCR='.sheet,.scroll,.tbl'; const keepSc=[...app.querySelectorAll(SCR)].map(e=>[e.getAttribute('aria-label')||e.className,e.scrollTop]);
   app.className=game?'game':'';
   document.body.classList.toggle('ingame',game);
-  app.innerHTML = (game ? tableHTML()+(S.online&&!S.online.host&&S.hostLost?`<div class="hostlost">${OT().hostLost}</div>`:'')+(S.dark&&!S.darkFx?'<div class="darkvig"></div>':'')+modalHTML()+rankingHTML() : rankingHTML()+(S.phase==='lobby'?lobbyHTML():setupHTML()))+namePromptHTML()+inviteHTML()+levelsHTML()+powersHTML()+bonusSheetHTML()+miniInviteHTML()+giftHTML()+dmSheetHTML()+makeAceHTML()+cheatHTML()+mailHTML()+levelUpHTML()+catGotHTML()+darkGotHTML()+(game?'':editorHTML()+(S.rulesOpen?fullRulesHTML():'')+(S.tutOffer?`<div class="overlay"><div class="sheet" role="dialog" aria-label="${T().tutOfferT}"><h2>${T().tutOfferT}</h2><p>${T().tutOfferSub}</p><div class="row"><button class="ghost" id="tutskip">${T().tutSkip}</button><button class="cta" id="tutyes">${T().tutYes}</button></div></div></div>`:''));
+  app.innerHTML = (game ? tableHTML()+(S.online&&!S.online.host&&S.hostLost?`<div class="hostlost">${OT().hostLost}</div>`:'')+(S.dark&&!S.darkFx?'<div class="darkvig"></div>':'')+modalHTML()+rankingHTML() : rankingHTML()+(S.phase==='lobby'?lobbyHTML():setupHTML()))+namePromptHTML()+inviteHTML()+levelsHTML()+powersHTML()+bonusSheetHTML()+miniInviteHTML()+giftHTML()+dmSheetHTML()+makeAceHTML()+cheatHTML()+mailHTML()+levelUpHTML()+catGotHTML()+darkGotHTML()+midGotHTML()+(game?'':editorHTML()+(S.rulesOpen?fullRulesHTML():'')+(S.tutOffer?`<div class="overlay"><div class="sheet" role="dialog" aria-label="${T().tutOfferT}"><h2>${T().tutOfferT}</h2><p>${T().tutOfferSub}</p><div class="row"><button class="ghost" id="tutskip">${T().tutSkip}</button><button class="cta" id="tutyes">${T().tutYes}</button></div></div></div>`:''));
   { const els=[...app.querySelectorAll(SCR)]; keepSc.forEach(([k,top],i)=>{ const e=els[i]; if(e&&(e.getAttribute('aria-label')||e.className)===k&&top) e.scrollTop=top; }); }
   // animações só na primeira vez que algo aparece
   S.trick.forEach(x=>x.fresh=false);
@@ -4317,6 +4400,7 @@ document.addEventListener('click',e=>{
   if(t.id==='tutskip'){ S.tutOffer=false; markTutSeen(); startGame(); return; }
   if(t.id==='catbtn'){ meowLoad(); if(catUsable()){ S.catPick=true; render(); } return; }
   if(t.id==='introskip'){ if(S.introFx) S.introFx.skip=true; return; }
+  if(t.id==='midbtn'){ if(midUsable()){ if(S.online&&!S.online.host){ S.inv.mid--; Rank.use('mid'); const y=byId('you'); if(y) y.midUsed=true; sendAct({type:'mid'}); render(); } else midInvoke(); } return; }
   if(t.id==='darkbtn'){ if(darkUsable()){ if(S.online&&!S.online.host){ S.inv.dark--; Rank.use('dark'); sendAct({type:'dark'}); } else darkInvoke(); } return; }
   if(t.id==='catcancel'){ S.catPick=false; render(); return; }
   if(t.dataset.cat&&S.online&&!S.online.host){ S.catPick=false; S.inv.cat--; Rank.use('cat'); S.catShow={pid:t.dataset.cat,cards:null}; sendAct({type:'cat',target:t.dataset.cat}); catMystic(); render(); return; }
@@ -4332,6 +4416,7 @@ document.addEventListener('click',e=>{
   if(t.id==='lvupok'){ S.levelUp=null; render(); return; }
   if(t.id==='catgotok'){ S.catGot=false; render(); return; }
   if(t.id==='darkgotok'){ S.darkGotFx=false; render(); return; }
+  if(t.id==='midgotok'){ S.midGotFx=false; render(); return; }
   if(t.id==='mailopen'){ S.mail={step:'email',email:'',code:'',optin:false,err:'',busy:false,ctx:'gen'}; render(); const mi=document.getElementById('mailin'); if(mi) mi.focus(); return; }
   if((t.id==='keeplocal'||t.id==='keepacc')&&S.mail){
     const M=S.mail, take=t.id==='keeplocal';

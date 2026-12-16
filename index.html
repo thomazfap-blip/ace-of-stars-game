@@ -2156,10 +2156,11 @@ function midVeilHTML(){
 }
 // Right In The Middle: a frase da introdução (MIDI do Thomaz, do jeito que ele tocou) em guitarra bem distorcida + synth agudo,
 // com uma cama de Lá em synth bass segurando o tempo todo
+const MID_K=.84;   // um pouco mais rápido que o MIDI original
 const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
   [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
-  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]];
-const MID_E8=60/88/2, MID_PICK=0, MID_LEN=10.3;
+  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]].map(([s,d,n])=>[s*MID_K,d*MID_K,n]);
+const MID_E8=60/88/2*MID_K, MID_PICK=0, MID_LEN=8.9;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
   const bus=c.createGain(); bus.gain.value=.85; bus.connect(dest);
@@ -2179,11 +2180,11 @@ function midSynth(c,dest,t0){
     const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=5.8; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(long?16:0,a+.35); lfo.connect(lg);
     [[0,.6],[11,.45],[-9,.45],[-1200,.3]].forEach(([det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.setValueAtTime(det-(long?50:0),a); if(long) o.detune.linearRampToValueAtTime(det,a+.06); lg.connect(o.detune); og.gain.value=v; o.connect(og).connect(g); o.start(a); o.stop(e+rel*5+.1); });
     lfo.start(a); lfo.stop(e+rel*5+.1); });
-  // ---- synth agudo junto (uma oitava acima, brilhante) ----
-  MID_MEL.forEach(([s,d,n],i)=>{ const nx=MID_MEL[i+1], a=tm+s, dd=Math.max(.1,d), e=a+dd;
-    const f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=4; f.frequency.setValueAtTime(7000,a); f.frequency.exponentialRampToValueAtTime(2500,a+.25);
-    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.07,a+.008); g.gain.setTargetAtTime(.05,a+.03,.15); g.gain.setTargetAtTime(0,e,nx?.05:.6); f.connect(g).connect(bus); g.connect(dl);
-    [['square',0],['sawtooth',7]].forEach(([ty,det])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=hz(n+12); o.detune.value=det; o.connect(f); o.start(a); o.stop(e+(nx?.4:2.5)); }); });
+  // ---- synth agudo junto (uma oitava acima, curtinho, tipo pluck) ----
+  MID_MEL.forEach(([s,d,n],i)=>{ const a=tm+s, e=a+Math.min(.16,Math.max(.08,d*.5));
+    const f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=5; f.frequency.setValueAtTime(8000,a); f.frequency.exponentialRampToValueAtTime(1800,a+.12);
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.08,a+.004); g.gain.exponentialRampToValueAtTime(.002,e); f.connect(g).connect(bus); g.connect(dl);
+    [['square',0],['sawtooth',7]].forEach(([ty,det])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=hz(n+12); o.detune.value=det; o.connect(f); o.start(a); o.stop(e+.05); }); });
   // ---- cama: Lá em synth bass, segurando do começo ao fim ----
   { const a=t0, e=tm+endM+.2, f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=3; f.frequency.setValueAtTime(380,a); f.frequency.linearRampToValueAtTime(650,a+2); f.frequency.linearRampToValueAtTime(420,e);
     g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.2,a+.06); g.gain.setValueAtTime(.2,e-.2); g.gain.linearRampToValueAtTime(0,e+1.2); f.connect(g).connect(bus);

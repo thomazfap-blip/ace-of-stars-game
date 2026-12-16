@@ -2148,41 +2148,50 @@ function midTarget(){ return Math.max(1,Math.ceil((S.startLives||1)/2)); }
 function midChanges(){ const t=midTarget(); return alive().some(p=>p.lives!==t); }
 function midUnlocked(){ return myLevel()>=2||!!(Rank.me&&Rank.me.mid>0)||(S.inv&&S.inv.mid>0); }
 function midUsable(){ const y=byId('you'); return midUnlocked() && (S.inv.mid|0)>0 && !S.tut && !S.noPow && S.bidding && y&&y.alive&&y.bet==null&&!y.midUsed && !S.catShow && !S.catPick && !S.darkFx && !S.midFx && midChanges(); }
-function midBtnHTML(){ if(!midUnlocked()||S.tut||S.noPow) return ''; if(Snd.ctx&&!MidSong.clip) MidSong.load(Snd.ctx); return `<button class="midbtn" id="midbtn" ${midUsable()?'':'disabled'} aria-label="${MDT().btn}" title="${MDT().btn}">${MID_SVG}${S.inv.mid>0?`<span class="cnt">${S.inv.mid}</span>`:''}</button>`; }
+function midBtnHTML(){ if(!midUnlocked()||S.tut||S.noPow) return ''; return `<button class="midbtn" id="midbtn" ${midUsable()?'':'disabled'} aria-label="${MDT().btn}" title="${MDT().btn}">${MID_SVG}${S.inv.mid>0?`<span class="cnt">${S.inv.mid}</span>`:''}</button>`; }
 function midVeilHTML(){
   const f=S.midFx; if(!f) return '';
   const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
   return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
 }
-// Right In The Middle: a balança balança (tic-tac cada vez mais devagar), trava no meio e entra a abertura da música
-const MID_TICKS=[0,.26,.55,.87,1.23,1.63,2.08], MID_LOCK=2.62, MID_LEN=6.0;
+// Right In The Middle: a introdução da música em versão game (8-bit), a partir do MIDI do Thomaz
+const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
+  [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
+  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]];
+const MID_Q=60/88, MID_LEN=10.2;
+// acordes por compasso (meio compasso no 2º): Lá | Mi Ré | Lá | Lá
+const MID_CH=[[0,[57,61,64]],[2*MID_Q*2,[52,56,59]],[6*MID_Q,[50,54,57]],[8*MID_Q,[57,61,64]],[12*MID_Q,[57,61,64]]];
 function midSynth(c,dest,t0){
-  const bus=c.createGain(); bus.gain.value=.9; bus.connect(dest);
-  const pan=v=>{ const p=c.createStereoPanner?c.createStereoPanner():null; if(p){ p.pan.value=v; p.connect(bus); return p; } return bus; };
-  const noise=(len,shape)=>{ const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*len)),c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*shape(i/d.length); return b; };
-  // tic-tac: estalo de madeira com um "tim" metálico, alternando esquerda e direita e ficando mais fraco
-  MID_TICKS.forEach((s,i)=>{ const a=t0+s, side=i%2?.55:-.55, vol=.75-.07*i, out=pan(side);
-    const n=c.createBufferSource(); n.buffer=noise(.04,k=>Math.pow(1-k,6)); const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=i%2?2600:2100; bp.Q.value=4; const ng=c.createGain(); ng.gain.value=vol*1.6; n.connect(bp).connect(ng).connect(out); n.start(a);
-    [1,2.76,5.4].forEach((m,j)=>{ const o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=(i%2?1180:990)*m; g.gain.setValueAtTime(vol*(.18/(j+1)),a); g.gain.exponentialRampToValueAtTime(.0005,a+.12+.05*(2-j)); o.connect(g).connect(out); o.start(a); o.stop(a+.4); }); });
-  // rangido do pêndulo entre os tiques
-  { const a=t0, o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.setValueAtTime(70,a); f.type='bandpass'; f.frequency.value=900; f.Q.value=8;
-    MID_TICKS.forEach((s,i)=>{ o.frequency.setValueAtTime(60+i*3,a+s); o.frequency.linearRampToValueAtTime(85-i*2,a+s+.12); });
-    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.025,a+.1); g.gain.setValueAtTime(.025,a+MID_LOCK-.3); g.gain.linearRampToValueAtTime(0,a+MID_LOCK); o.connect(f).connect(g).connect(bus); o.start(a); o.stop(a+MID_LOCK+.1); }
-  // trava no meio: "clunk" metálico grave
-  { const a=t0+MID_LOCK;
-    const th=c.createOscillator(), tg=c.createGain(); th.type='sine'; th.frequency.setValueAtTime(140,a); th.frequency.exponentialRampToValueAtTime(55,a+.18); tg.gain.setValueAtTime(.9,a); tg.gain.exponentialRampToValueAtTime(.001,a+.35); th.connect(tg).connect(bus); th.start(a); th.stop(a+.4);
-    const n=c.createBufferSource(); n.buffer=noise(.08,k=>Math.pow(1-k,4)); const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3000; const ng=c.createGain(); ng.gain.value=.7; n.connect(lp).connect(ng).connect(bus); n.start(a);
-    [[523,.12],[1187,.08],[1830,.05],[2733,.03]].forEach(([f,v])=>{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.setValueAtTime(v,a); g.gain.exponentialRampToValueAtTime(.0005,a+1.2); o.connect(g).connect(bus); o.start(a); o.stop(a+1.3); }); }
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  const bus=c.createGain(); bus.gain.value=.8; bus.connect(dest);
+  const pulse=duty=>{ const N=40, re=new Float32Array(N), im=new Float32Array(N); for(let n=1;n<N;n++) im[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*duty); return c.createPeriodicWave(re,im); };
+  const P25=pulse(.25), P12=pulse(.125), P50=pulse(.5);
+  const tone=(wave,n,a,d,v,tri)=>{ const o=c.createOscillator(), g=c.createGain(); if(tri) o.type='triangle'; else o.setPeriodicWave(wave); o.frequency.value=hz(n);
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(v,a+.004); g.gain.setValueAtTime(v,a+d-.012); g.gain.linearRampToValueAtTime(0,a+d); o.connect(g).connect(bus); o.start(a); o.stop(a+d+.02); return o; };
+  const end=MID_MEL[MID_MEL.length-1][0]+MID_MEL[MID_MEL.length-1][1];
+  const chordAt=t=>{ let ch=MID_CH[0][1]; MID_CH.forEach(([s,x])=>{ if(t>=s-.001) ch=x; }); return ch; };
+  // melodia: pulso 25% com vibrato nas notas longas + eco 8-bit
+  MID_MEL.forEach(([s,d,n])=>{ const a=t0+s, dd=Math.max(.09,d), o=tone(P25,n,a,dd,.16);
+    if(d>.5){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=6; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(22,a+.3); l.connect(lg).connect(o.detune); l.start(a); l.stop(a+dd); }
+    tone(P12,n,a+MID_Q/2,Math.min(dd,.25),.045); });
+  // arpejo rápido em semicolcheias (bem videogame)
+  for(let t=0;t<end;t+=MID_Q/4){ const ch=chordAt(t), k=Math.round(t/(MID_Q/4)); tone(P12,ch[k%3]+12,t0+t,MID_Q/4*.8,.035); }
+  // baixo em colcheias (triângulo)
+  for(let t=0;t<end+.2;t+=MID_Q/2){ const ch=chordAt(t), k=Math.round(t/(MID_Q/2)); tone(null,ch[0]-12+(k%2?12:0),t0+t,MID_Q/2*.85,.22,true); }
+  // bateria de ruído: bumbo 1 e 3, caixa 2 e 4, chimbal em colcheias
+  const nb=c.createBuffer(1,Math.floor(c.sampleRate*.25),c.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()<.5?-1:1;
+  const hit=(a,len,f,v,kind)=>{ const s=c.createBufferSource(), fl=c.createBiquadFilter(), g=c.createGain(); s.buffer=nb; fl.type=kind; fl.frequency.value=f; g.gain.setValueAtTime(v,a); g.gain.exponentialRampToValueAtTime(.001,a+len); s.connect(fl).connect(g).connect(bus); s.start(a); s.stop(a+len+.02); };
+  for(let b=0;b*MID_Q<end+.1;b++){ const a=t0+b*MID_Q;
+    if(b%2===0){ const o=c.createOscillator(), g=c.createGain(); o.setPeriodicWave(P50); o.frequency.setValueAtTime(160,a); o.frequency.exponentialRampToValueAtTime(40,a+.12); g.gain.setValueAtTime(.32,a); g.gain.exponentialRampToValueAtTime(.001,a+.14); o.connect(g).connect(bus); o.start(a); o.stop(a+.16); }
+    else hit(a,.14,1800,.22,'bandpass');
+    hit(a,.04,7000,.07,'highpass'); hit(a+MID_Q/2,.04,7000,.05,'highpass'); }
+  // acorde final + "moedinha" de game
+  { const a=t0+end-.05; [57,61,64,69].forEach(n=>tone(P25,n,a,.9,.06)); tone(P50,88,a+.95,.08,.08); tone(P50,93,a+1.03,.35,.08); }
 }
-const MidSong={ clip:null, busy:false,
-  // a abertura de Right In The Middle (gravação do álbum)
-  load(c,cb){ if(this.clip) return cb&&cb(this.clip); if(this.busy||!c) return; this.busy=true;
-    fetch('music/hero/rim_intro.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{ this.clip=b; cb&&cb(b); }).catch(()=>{}).finally(()=>{ this.busy=false; }); },
+const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
-    try{ if(c.state==='suspended') c.resume(); const t0=c.currentTime+.05, out=Snd.out||c.destination; midSynth(c,out,t0);
-      const at=t0+MID_LOCK+.08, go=b=>{ const late=c.currentTime-at; if(late>.8) return; const s=c.createBufferSource(), g=c.createGain(); g.gain.value=.95; s.buffer=b; s.connect(g).connect(out); s.start(Math.max(at,c.currentTime+.01),Math.max(0,late)); };
-      this.load(c,go);
-      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.12); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },MID_LEN*1000); } }catch(e){} }
+    try{ if(c.state==='suspended') c.resume(); midSynth(c,Snd.out||c.destination,c.currentTime+.05);
+      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.1); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },MID_LEN*1000); } }catch(e){} }
 };
 function midInvoke(by){
   const p=by||byId('you'); if(!p||p.midUsed) return;
@@ -2192,7 +2201,7 @@ function midInvoke(by){
   S.midFx={by:p.id,n,list,k:Date.now()}; MidSong.play(); setMsg(()=>MDT().used(n));
   if(S.online&&S.online.host) hostDirty&&hostDirty();
   render();
-  setTimeout(()=>{ if(!S.midFx) return; S.midFx.gone=true; render(); setTimeout(()=>{ S.midFx=null; render(); if(S.online&&S.online.host) hostDirty&&hostDirty(); },500); },(MID_LEN-.6)*1000);
+  setTimeout(()=>{ if(!S.midFx) return; S.midFx.gone=true; render(); setTimeout(()=>{ S.midFx=null; render(); if(S.online&&S.online.host) hostDirty&&hostDirty(); },500); },6000);
 }
 function wait(ms,tok){ return new Promise((res,rej)=>{ const go=()=> tok!==S.token ? rej(new Abort()) : (S.catShow||S.catPick||S.darkFx||S.midFx||(S.invPause&&Hall.invites[0])) ? setTimeout(go,150) : res(); setTimeout(go, S.fast? ms*.3 : ms); }); }
 const alive=()=>S.players.filter(p=>p.alive);

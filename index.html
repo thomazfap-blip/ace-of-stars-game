@@ -880,9 +880,10 @@ details.rulesbox .rules{margin-top:8px}
 /* ---------- Dark Side ---------- */
 .midbtn{flex:none;position:relative;width:40px;height:40px;border-radius:50%;padding:0;border:2px solid var(--gold,#f5c94f);background:radial-gradient(circle,#3a2a08,#120a02 70%);display:grid;place-items:center;box-shadow:0 0 10px rgba(245,201,79,.45)}
 .midbtn svg{width:26px;height:26px}.midbtn:disabled{opacity:.4;box-shadow:none}.midbtn .cnt{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;border-radius:9px;background:#f5c94f;color:#2b0b12;font:800 11px/17px Montserrat,sans-serif;text-align:center}
-.midveil{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(60,40,5,.85),rgba(8,4,2,.92));animation:midfade .35s ease;transition:opacity .45s}
+.midveil{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(120,126,134,.88),rgba(38,41,46,.94) 55%,rgba(10,11,13,.96));animation:midfade .35s ease;transition:opacity .45s}
 @keyframes midfade{from{opacity:0}to{opacity:1}}
 .midveil.gone{opacity:0}
+.midveil .dkby{color:#e6eaee!important;margin:0 0 18px!important}
 .midcrack{position:fixed;inset:0;z-index:75;pointer-events:none;animation:midcrk 1.5s ease-out forwards}
 .midcrack svg{position:absolute;left:50%;top:9%;width:min(30vw,160px);height:50%;transform:translateX(-50%);overflow:visible}
 .midcrack path{fill:none;stroke:#140805;stroke-width:3.2;stroke-linejoin:miter;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(255,240,210,.9)) drop-shadow(0 0 10px rgba(245,201,79,.6));stroke-dasharray:400;stroke-dashoffset:400;animation:midcrkdraw .22s ease-out forwards}
@@ -891,13 +892,14 @@ details.rulesbox .rules{margin-top:8px}
 #app.midshake{animation:midshake .6s cubic-bezier(.36,.07,.19,.97)}
 @keyframes midshake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
 .midbox{text-align:center;max-width:min(90vw,420px);padding:20px}
-.midbox h4{font-family:var(--f-display);font-size:clamp(34px,10vw,54px);color:var(--gold,#f5c94f);margin:8px 0 6px;letter-spacing:.03em;text-shadow:0 4px 0 #4d0912}
-.midbox p{color:#fff3dc;font-size:15px;line-height:1.45;margin:0 0 12px}
+.midbox h4{font-family:var(--f-display);font-size:clamp(34px,10vw,54px);margin:8px 0 6px;letter-spacing:.03em;background:linear-gradient(180deg,#ffffff 0%,#d9dde2 38%,#8e959e 52%,#e8ebee 70%,#a7adb5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a2d31) drop-shadow(0 0 14px rgba(220,228,236,.35))}
+.midbox p{color:#eef1f4;font-size:15px;line-height:1.45;margin:0 0 12px}
 .midscale{width:min(38vw,150px);margin:0 auto;animation:midtilt 2.6s cubic-bezier(.3,.1,.4,1) both}
-.midscale svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(245,201,79,.7))}
+.midscale svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(225,232,240,.65))}
+.midveil svg g{stroke:#dfe3e8}.midveil svg path[fill]{fill:rgba(220,226,232,.22)}.midveil svg circle{fill:#9aa1aa;stroke:#f2f4f6}
 @keyframes midtilt{0%{transform:rotate(-24deg)}20%{transform:rotate(18deg)}40%{transform:rotate(-11deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 .midrows{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.midrow{background:rgba(255,255,255,.08);border:1px solid rgba(245,201,79,.35);border-radius:999px;padding:4px 10px;color:#fff3dc;font-size:13px}
+.midrow{background:rgba(255,255,255,.1);border:1px solid rgba(220,226,232,.45);border-radius:999px;padding:4px 10px;color:#f2f4f6;font-size:13px}
 .midrow i{font-style:normal;font-weight:800}.midrow.up i{color:#59d68a}.midrow.dn i{color:#ff6b6b}
 .midgotart{box-shadow:0 0 30px 6px rgba(245,201,79,.6)!important;background:#1a0e03;padding:18px;box-sizing:border-box}.midgotart svg{width:100%;height:auto;display:block}
 .darkbtn{flex:none;position:relative;width:40px;height:40px;border-radius:50%;padding:0;border:2px solid #d6262b;background:radial-gradient(circle,#2a0507,#0b0203 70%);display:grid;place-items:center;animation:darkglow 1.8s ease-in-out infinite}

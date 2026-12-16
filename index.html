@@ -2159,8 +2159,8 @@ function midVeilHTML(){
 const MID_K=.84;   // um pouco mais rápido que o MIDI original
 const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
   [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
-  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]].map(([s,d,n])=>[s*MID_K,d*MID_K,n]);
-const MID_E8=60/88/2*MID_K, MID_PICK=0, MID_LEN=8.9;
+  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,.45,69]].map(([s,d,n])=>[s*MID_K,d*MID_K,n]);
+const MID_E8=60/88/2*MID_K, MID_PICK=0, MID_BOOM=7.205*.84+.38, MID_LEN=MID_BOOM+3;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
   const bus=c.createGain(); bus.gain.value=.85; bus.connect(dest);
@@ -2172,9 +2172,9 @@ function midSynth(c,dest,t0){
   const d1=shp(14), mid1=c.createGain(); mid1.gain.value=1.8; const d2=shp(6);
   const cab=c.createBiquadFilter(); cab.type='lowpass'; cab.frequency.value=4200; cab.Q.value=1.1; const cab2=c.createBiquadFilter(); cab2.type='lowpass'; cab2.frequency.value=6500;
   const body=c.createBiquadFilter(); body.type='peaking'; body.frequency.value=140; body.gain.value=3; body.Q.value=1;
-  const gout=c.createGain(); gout.gain.value=.22;
+  const gout=c.createGain(); gout.gain.value=.22; gout.gain.setValueAtTime(.22,t0+MID_BOOM-.02); gout.gain.linearRampToValueAtTime(0,t0+MID_BOOM+.04);
   gin.connect(hp).connect(tight).connect(d1).connect(mid1).connect(d2).connect(body).connect(cab).connect(cab2).connect(gout).connect(bus);
-  const dl=c.createDelay(1); dl.delayTime.value=MID_E8*2; const fb=c.createGain(); fb.gain.value=.22; const wet=c.createGain(); wet.gain.value=.18; gout.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
+  const dl=c.createDelay(1); dl.delayTime.value=MID_E8*2; const fb=c.createGain(); fb.gain.value=.22; const wet=c.createGain(); wet.gain.value=.18; wet.gain.setValueAtTime(.18,t0+MID_BOOM-.02); wet.gain.linearRampToValueAtTime(0,t0+MID_BOOM+.04); gout.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
   MID_MEL.forEach(([s,d,n],i)=>{ const nx=MID_MEL[i+1], a=tm+s, long=d>.5, dd=Math.max(.11,d), rel=nx?.06:.8, e=a+dd;
     const g=c.createGain(); g.connect(gin); g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.55,a+.005); g.gain.setTargetAtTime(.4,a+.02,.25); g.gain.setTargetAtTime(0,e,rel);
     const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=5.8; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(long?16:0,a+.35); lfo.connect(lg);
@@ -2186,9 +2186,20 @@ function midSynth(c,dest,t0){
     g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.08,a+.004); g.gain.exponentialRampToValueAtTime(.002,e); f.connect(g).connect(bus); g.connect(dl);
     [['square',0],['sawtooth',7]].forEach(([ty,det])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=hz(n+12); o.detune.value=det; o.connect(f); o.start(a); o.stop(e+.05); }); });
   // ---- cama: Lá em synth bass, segurando do começo ao fim ----
-  { const a=t0, e=tm+endM+.2, f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=3; f.frequency.setValueAtTime(380,a); f.frequency.linearRampToValueAtTime(650,a+2); f.frequency.linearRampToValueAtTime(420,e);
-    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.2,a+.06); g.gain.setValueAtTime(.2,e-.2); g.gain.linearRampToValueAtTime(0,e+1.2); f.connect(g).connect(bus);
-    [[33,'sawtooth',0,.8],[33,'sawtooth',9,.6],[45,'sawtooth',-6,.35],[21,'sine',0,.9]].forEach(([nn,ty,det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=ty; o.frequency.value=hz(nn); o.detune.value=det; og.gain.value=v; o.connect(og).connect(f); o.start(a); o.stop(e+1.3); }); }
+  { const a=t0, e=t0+MID_BOOM, f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=3; f.frequency.setValueAtTime(380,a); f.frequency.linearRampToValueAtTime(650,a+2); f.frequency.linearRampToValueAtTime(420,e);
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.2,a+.06); g.gain.setValueAtTime(.2,e-.02); g.gain.linearRampToValueAtTime(0,e+.05); f.connect(g).connect(bus);
+    [[33,'sawtooth',0,.8],[33,'sawtooth',9,.6],[45,'sawtooth',-6,.35],[21,'sine',0,.9]].forEach(([nn,ty,det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=ty; o.frequency.value=hz(nn); o.detune.value=det; og.gain.value=v; o.connect(og).connect(f); o.start(a); o.stop(e+.1); }); }
+  // ---- explosão no final ----
+  { const a=t0+MID_BOOM, len=3, sr=c.sampleRate, nb=c.createBuffer(2,Math.floor(sr*len),sr);
+    for(let ch=0;ch<2;ch++){ const d=nb.getChannelData(ch); let br=0; for(let i=0;i<d.length;i++){ const w=Math.random()*2-1; br=(br+.04*w)/1.04; const k=i/d.length; d[i]=(br*3+w*.35*Math.pow(1-k,8))*Math.pow(1-k,2.2); } }
+    const src=c.createBufferSource(); src.buffer=nb; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(5000,a); lp.frequency.exponentialRampToValueAtTime(160,a+1.6);
+    const g=c.createGain(); g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(1.3,a+.01); g.gain.setTargetAtTime(.5,a+.08,.25); g.gain.setTargetAtTime(0,a+.8,.7);
+    const sh=c.createWaveShaper(), K=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/511.5-1; K[i]=Math.tanh(x*3); } sh.curve=K;
+    src.connect(lp).connect(sh).connect(g).connect(bus); src.start(a);
+    const sub=c.createOscillator(), sg=c.createGain(); sub.type='sine'; sub.frequency.setValueAtTime(90,a); sub.frequency.exponentialRampToValueAtTime(28,a+1.2); sg.gain.setValueAtTime(0,a); sg.gain.linearRampToValueAtTime(.8,a+.01); sg.gain.setTargetAtTime(0,a+.15,.45); sub.connect(sg).connect(bus); sub.start(a); sub.stop(a+2.5);
+    // estilhaços
+    for(let k=0;k<14;k++){ const t=a+.05+Math.random()*1.1, cb=c.createBuffer(1,Math.floor(sr*.03),sr), cd=cb.getChannelData(0); for(let i=0;i<cd.length;i++) cd[i]=(Math.random()*2-1)*Math.pow(1-i/cd.length,3);
+      const cs=c.createBufferSource(), hp=c.createBiquadFilter(), cg=c.createGain(); cs.buffer=cb; hp.type='highpass'; hp.frequency.value=1500+Math.random()*3000; cg.gain.value=.12*(1-(t-a)/1.3); cs.connect(hp).connect(cg).connect(bus); cs.start(t); } }
 }
 const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;

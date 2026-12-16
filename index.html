@@ -1980,183 +1980,10 @@ function darkVeilHTML(){
   if(!S.darkFx) return '';
   return `<div class="darkveil${S.darkFx.gone?' gone':''}" role="dialog" aria-label="Dark Side"><span class="smk" style="width:60vw;height:60vw;left:-10vw;top:10vh"></span><span class="smk" style="width:70vw;height:70vw;right:-20vw;bottom:5vh;animation-delay:-2s"></span><div class="darkbox">${S.darkFx.by?`<p class="dkby">${T().bossDark(byId(S.darkFx.by).short)}</p>`:''}<div class="eyes"><i></i><i></i></div><div class="yyw">${YY_SVG}</div><h4>DARK SIDE</h4><p>${S.viraShown?DT().sub:DT().sub6}</p></div></div>`;
 }
-// melodia do Thomaz (MIDI) num synth tenso
-const DARK_MEL=[[0,.31,69],[.27,.51,77],[.76,.31,69],[1.06,.68,76],[1.72,.3,69],[2.01,.7,74],[2.73,.2,69],[3,.51,67],[3.51,.43,69],[4.03,.34,69],[4.32,.53,77],[4.82,.32,69],[5.1,.69,76],[5.78,.3,69],[6.04,.7,74],[6.67,.21,69],[6.97,.43,67],[7.49,.68,69]];
-const DARK_END=4.1;
-DARK_MEL.splice(9); // só a primeira frase; depois fica o drone
-let DK=null;
-function distCurve(k){ const n=1024, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i*2/n-1; c[i]=(1+k)*x/(1+k*Math.abs(x)); } return c; }
-// riff: theremin deslizando na frente + quadrada abafada bem atrás marcando as notas
-function darkRiff(t0){
-  if(!DK) return; const c=Snd.ctx, hz=n=>440*Math.pow(2,(n-69)/12), out=DK.out;
-  const last=DARK_MEL[DARK_MEL.length-1], end=t0+last[0]+last[1]+.6;
-  // theremin
-  const tg=c.createGain(); tg.gain.setValueAtTime(0,t0); tg.gain.linearRampToValueAtTime(.2,t0+.12); tg.gain.setValueAtTime(.2,end-.6); tg.gain.linearRampToValueAtTime(0,end); tg.connect(out);
-  const o=c.createOscillator(), o2=c.createOscillator(), o2g=c.createGain(); o.type='sine'; o2.type='triangle'; o2g.gain.value=.12;
-  o.frequency.value=o2.frequency.value=hz(DARK_MEL[0][2]); o.connect(tg); o2.connect(o2g).connect(tg);
-  DARK_MEL.forEach(([s,,n])=>{ o.frequency.setTargetAtTime(hz(n),t0+s,.06); o2.frequency.setTargetAtTime(hz(n),t0+s,.06); });
-  const v=c.createOscillator(), vg=c.createGain(); v.frequency.value=4.2; vg.gain.value=22; v.connect(vg); vg.connect(o.detune); vg.connect(o2.detune);
-  [o,o2,v].forEach(x=>{ x.start(t0); x.stop(end+.1); DK.nodes.push(x); });
-  // quadrada abafada
-  const sq=c.createGain(); sq.gain.value=.35; sq.connect(out);
-  DARK_MEL.forEach(([s,d,n])=>{
-    const t=t0+s, f=hz(n), fl=c.createBiquadFilter(), g=c.createGain();
-    fl.type='lowpass'; fl.Q.value=2; fl.frequency.value=780;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.2,t+.025); g.gain.setValueAtTime(.2,t+.025+d*.9); g.gain.exponentialRampToValueAtTime(.0008,t+.025+d*.9+.35);
-    fl.connect(g).connect(sq);
-    [-4,4].forEach(dt=>{ const q=c.createOscillator(); q.type='square'; q.frequency.value=f; q.detune.value=dt; q.connect(fl); q.start(t); q.stop(t+d+.5); DK.nodes.push(q); });
-  });
-}
-// trovão: estalo agudo + ronco grave que rola e some
-function darkThunder(t){
-  if(!DK) return; const c=Snd.ctx, out=DK.out;
-  if(!darkThunder.nb){ const len=c.sampleRate*5, b=c.createBuffer(2,len,c.sampleRate); for(let ch=0;ch<2;ch++){ const d=b.getChannelData(ch); let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=ch?last*3.5:w; } } darkThunder.nb=b; }
-  const mk=()=>{ const n=c.createBufferSource(); n.buffer=darkThunder.nb; DK.nodes.push(n); return n; };
-  // estalo
-  { const n=mk(), hp=c.createBiquadFilter(), g=c.createGain(); hp.type='highpass'; hp.frequency.value=900;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.5,t+.01); g.gain.exponentialRampToValueAtTime(.08,t+.12); g.gain.linearRampToValueAtTime(.3,t+.18); g.gain.exponentialRampToValueAtTime(.001,t+.7);
-    n.connect(hp).connect(g).connect(out); n.start(t,Math.random()*2); n.stop(t+.8); }
-  // ronco
-  { const n=mk(), lp=c.createBiquadFilter(), g=c.createGain(); lp.type='lowpass'; lp.Q.value=.7; lp.frequency.setValueAtTime(900,t+.05); lp.frequency.exponentialRampToValueAtTime(90,t+4);
-    g.gain.setValueAtTime(0,t+.05); g.gain.linearRampToValueAtTime(1,t+.3);
-    [[.7,.55],[1.1,.9],[1.6,.5],[2.2,.7],[3.2,.25]].forEach(([d,v])=>g.gain.linearRampToValueAtTime(v,t+d));
-    g.gain.exponentialRampToValueAtTime(.001,t+5);
-    n.connect(lp).connect(g).connect(out); n.start(t+.05,Math.random()*.5); n.stop(t+5.1); }
-  // impacto grave
-  { const o=c.createOscillator(), g=c.createGain(); o.frequency.setValueAtTime(70,t+.05); o.frequency.exponentialRampToValueAtTime(30,t+1.5); g.gain.setValueAtTime(.6,t+.05); g.gain.exponentialRampToValueAtTime(.001,t+1.6); o.connect(g).connect(out); o.start(t+.05); o.stop(t+1.7); DK.nodes.push(o); }
-}
-function darkBeat(t,strong){
-  const c=Snd.ctx; [0,.17].forEach((dd,k)=>{ const o=c.createOscillator(), g=c.createGain(); o.frequency.setValueAtTime(60,t+dd); o.frequency.exponentialRampToValueAtTime(36,t+dd+.25); g.gain.setValueAtTime((k?.3:.5)*(strong?1:.7),t+dd); g.gain.exponentialRampToValueAtTime(.001,t+dd+.28); o.connect(g).connect(DK.out); o.start(t+dd); o.stop(t+dd+.3); DK.nodes.push(o); });
-}
-function darkStart(){
-  darkStop(true);
-  if(!Snd.ok()) return;
-  const c=Snd.ctx, t0=c.currentTime+.05, hz=n=>440*Math.pow(2,(n-69)/12);
-  const out=c.createGain(); out.gain.value=.9; out.connect(Snd.out); const wet=c.createGain(); wet.gain.value=.45; out.connect(wet); wet.connect(Snd.verb);
-  DK={out,nodes:[],t0}; Music.hold=true; Music.sync();
-  // impacto + sino grave desafinado
-  { const o=c.createOscillator(), g=c.createGain(); o.frequency.setValueAtTime(95,t0); o.frequency.exponentialRampToValueAtTime(28,t0+1.4); g.gain.setValueAtTime(1,t0); g.gain.exponentialRampToValueAtTime(.001,t0+1.5); o.connect(g).connect(out); o.start(t0); o.stop(t0+1.6); }
-  [[110,.12],[155.6,.07],[311,.04]].forEach(([f,a])=>{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.setValueAtTime(a,t0); g.gain.exponentialRampToValueAtTime(.001,t0+4); o.connect(g).connect(out); o.start(t0); o.stop(t0+4.1); });
-  // drone que fica até o fim da rodada: Lá grave + trítono + batimento, filtro respirando
-  const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=7; lp.frequency.value=260;
-  const lfo=c.createOscillator(), lfg=c.createGain(); lfo.frequency.value=.09; lfg.gain.value=180; lfo.connect(lfg).connect(lp.frequency); lfo.start(t0);
-  const dg=c.createGain(); dg.gain.setValueAtTime(0,t0); dg.gain.linearRampToValueAtTime(.26,t0+1.5); lp.connect(dg).connect(out);
-  const drone=[lfo];
-  [[33,0,.6],[33,7,.6],[39,-5,.32],[21,0,.5]].forEach(([n,dt,a])=>{ const o=c.createOscillator(); o.type=n===21?'sine':'sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; const g=c.createGain(); g.gain.value=a; o.connect(g).connect(lp); o.start(t0); drone.push(o); });
-  // vento constante
-  { if(!darkStart.nb){ const len=c.sampleRate*3, b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; darkStart.nb=b; } const buf=darkStart.nb;
-    const n=c.createBufferSource(); n.buffer=buf; n.loop=true; const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=3; bp.frequency.value=700; const l2=c.createOscillator(), l2g=c.createGain(); l2.frequency.value=.13; l2g.gain.value=500; l2.connect(l2g).connect(bp.frequency); l2.start(t0);
-    const g=c.createGain(); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.06,t0+3); n.connect(bp).connect(g).connect(out); n.start(t0); drone.push(n,l2); }
-  DK.drone=drone; DK.dg=dg;
-  darkRiff(t0+.7);
-  const RIFF=DARK_END, GAP=10, BEAT=.682;
-  DK.nextRiff=t0+.7+RIFF+GAP; DK.nextBeat=t0+.3; DK.beat=0;
-  DK.iv=setInterval(()=>{
-    if(!DK) return; const now=c.currentTime;
-    while(DK.nextBeat<now+.4){ darkBeat(DK.nextBeat,DK.beat%2===0); DK.nextBeat+=BEAT*2; DK.beat++; }
-    if(DK.nextRiff<now+.3){ darkRiff(DK.nextRiff); DK.nextRiff+=RIFF+GAP; }
-    if(DK.nodes.length>400) DK.nodes=DK.nodes.slice(-200);
-  },200);
-}
-function darkStop(now){
-  if(!DK) return; const d=DK; DK=null; clearInterval(d.iv); Music.hold=!!S.catShow; setTimeout(()=>{ if(!DK) Music.sync(); },now?0:1200);
-  try{ const t=Snd.ctx.currentTime, f=now?.05:1.6; d.out.gain.cancelScheduledValues(t); d.out.gain.setValueAtTime(d.out.gain.value,t); d.out.gain.linearRampToValueAtTime(0,t+f);
-    [...d.drone,...d.nodes].forEach(n=>{ try{ n.stop(t+f+.05); }catch(e){} }); setTimeout(()=>{ try{ d.out.disconnect(); }catch(e){} },(f+.3)*1000); }catch(e){}
-}
-function darkApply(){
-  // recolhe tudo e dá de novo, virado pra baixo pra todo mundo (a manilha continua a mesma)
-  const deck=shuffle(FULL_DECK.filter(c=>c.id!==S.vira.id).map(c=>({...c})));
-  alive().forEach(p=>{ p.hand=[]; p.bet=null; });
-  for(let k=0;k<S.n;k++) alive().forEach(p=>p.hand.push({card:deck.pop(),vis:'dark'}));
-  S.betSum=0; S.bubbles={}; S.darkReset=true;
-}
-// entrada do chefão: rosto grande + a fala do REAL-X, depois entra a música dele
-const RX_VO={};
-function rxClip(n){ if(!RX_VO[n]){ const a=new Audio('music/realx_'+n+'.mp3'); a.preload='auto'; RX_VO[n]=a; } return RX_VO[n]; }
-// fala do robô: toca o trecho, abaixa a música e mostra o balão de fala
-let rxLast=0, rxPrev=null;
-function rxTalk(b,force){
-  if(!b||!b.boss||S.tut||Snd.on===false) return;
-  const now=Date.now(); if(!force&&now-rxLast<6000) return;
-  const pool=[1,2,3,7].filter(n=>n!==rxPrev), n=pool[Math.floor(Math.random()*pool.length)];
-  rxLast=now; rxPrev=n;
-  try{ const a=rxClip(n); a.currentTime=0; a.volume=1; a.play().catch(()=>{}); Music.duck(3000); }catch(e){}
-  say(b,()=>'🤖🔊',2200);
-}
-const INTRO_LINES=['ARE YOU READY FOR REAL ROCK N\' ROLL?'];
-async function bossIntro(b,tok){
-  Music.hold=true; Music.sync();
-  [1,2,3,7].forEach(rxClip);
-  S.introFx={pid:b.id,line:0}; render();
-  const a=rxClip(4); let t0=Date.now();
-  setTimeout(()=>{ if(!S.introFx) return; try{ a.currentTime=0; a.volume=1; if(Snd.on!==false) a.play().catch(()=>{}); }catch(e){} },900);
-  await new Promise(res=>{ const iv=setInterval(()=>{ if(tok!==S.token||!S.introFx||S.introFx.skip||Date.now()-t0>4600){ clearInterval(iv); res(); } },100); });
-  try{ a.pause(); }catch(e){}
-  S.introFx=null; Music.hold=false; Music.sync(); render();
-  if(tok!==S.token) throw new Abort();
-}
-function introHTML(){
-  if(!S.introFx) return ''; const b=byId(S.introFx.pid);
-  return `<div class="bossintro" role="dialog" aria-label="${b.name}"><div class="bibox">
-    <div class="biav">${avatarHTML(b)}</div>
-    <h3>${b.name}</h3><small>${T().roles[b.role]}</small>
-    <div class="bilines">${INTRO_LINES.map(l=>`<p class="late">${l}</p>`).join('')}</div>
-    <button class="ghost" id="introskip">${T().introSkip}</button></div></div>`;
-}
-function scanSnd(){
-  if(!Snd.ok()) return; const c=Snd.ctx, t=c.currentTime+.02, out=c.createGain(); out.gain.value=.5; out.connect(Snd.out);
-  for(let k=0;k<2;k++){ const t0=t+k*1.1, o=c.createOscillator(), f=c.createBiquadFilter(), g=c.createGain(); o.type='sawtooth'; o.frequency.setValueAtTime(180,t0); o.frequency.exponentialRampToValueAtTime(1400,t0+1); f.type='bandpass'; f.Q.value=8; f.frequency.setValueAtTime(400,t0); f.frequency.exponentialRampToValueAtTime(3000,t0+1);
-    g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.35,t0+.05); g.gain.setValueAtTime(.35,t0+.9); g.gain.linearRampToValueAtTime(0,t0+1.05); o.connect(f).connect(g).connect(out); o.start(t0); o.stop(t0+1.1); }
-  [0,.12,.24].forEach(d=>{ const o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.value=1760; const tt=t+2.25+d; g.gain.setValueAtTime(.12,tt); g.gain.exponentialRampToValueAtTime(.001,tt+.08); o.connect(g).connect(out); o.start(tt); o.stop(tt+.1); });
-}
-function spiedFx(byPid,byName){
-  const k=Date.now(); S.scanFx={pid:byPid,text:OT().spied(byName),k}; scanSnd(); render();
-  setTimeout(()=>{ if(S.scanFx&&S.scanFx.k===k){ S.scanFx=null; render(); } },2800);
-}
-async function bossScan(b,tok){
-  S.scanFx={pid:b.id}; setMsg(()=>T().scanMsg(b.short)); scanSnd(); render(); setTimeout(()=>rxTalk(b,true),1500);
-  await wait(2600,tok); S.scanFx=null; render();
-}
-function darkInvoke(by){
-  if(S.remoteReq&&S.remoteReq.type==='bet') remoteResolve('DARK');
-  if(!by){ S.inv.dark--; Rank.use('dark'); } S.dark=true; S.darkFx={by:by?by.id:null}; darkApply(); darkStart();
-  if(S.betReq){ const r=S.betReq.res; S.betReq=null; r('DARK'); }
-  render();
-  setTimeout(()=>{ S.darkFx.gone=true; S.dealAnim=true; if(DK) darkThunder(Snd.ctx.currentTime+.02); Snd.shuffle&&Snd.shuffle(); setMsg(()=>DT().redealt); render(); setTimeout(()=>{ S.darkFx=null; render(); },500); },5000);
-}
-// ---- Right In The Middle: todo mundo fica com metade das vidas do início ----
-const MID_SVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f5c94f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v33M15 41h18M9 13h30"/><path d="M9 13 3.5 26h11Z" fill="rgba(245,201,79,.25)"/><path d="M39 13l-5.5 13h11Z" fill="rgba(245,201,79,.25)"/></g><circle cx="24" cy="7" r="3.2" fill="#d6262b" stroke="#f5c94f" stroke-width="1.6"/></svg>`;
-const MID_T={
-  pt:{btn:'Right In The Middle',sub:n=>`Equilíbrio! Todo mundo vivo na mesa fica com ${n} ${n>1?'vidas':'vida'}.`,by:n=>`${n} tocou Right In The Middle!`,used:n=>`⚖️ Right In The Middle! Todo mundo com ${n} ${n>1?'vidas':'vida'}.`,
-    next:n=>`⚖️ mais ${n} ${n>1?'vitórias':'vitória'} pro próximo Right In The Middle`,full:'⚖️ estoque cheio (máx. 3)',won:'+1 Right In The Middle',got:'Você ganhou o Right In The Middle!',
-    gotSub:'Antes de pedir, toque na ⚖️ na mesa: todo mundo vivo fica com metade das vidas do começo. Quem tinha menos ganha, quem tinha mais perde. Vale 1 vez por partida.',gotOk:'Bora!',
-    desc:'Antes de você pedir, toque na ⚖️ na mesa: todo mundo vivo fica com metade das vidas do começo (mesa de 5 vidas: todos com 3). Quem tinha menos ganha, quem tinha mais perde. Bom pra quem está atrás. 1 vez por partida.',
-    how:'Como ganhar: 1 de presente ao chegar no Backstage e +1 a cada 2 vitórias (guarda até 3). Também na loja e nos desafios bônus.',lv:'⚖️ Right In The Middle (+1 a cada 2 vitórias)',once:'Você já usou nesta partida.'},
-  en:{btn:'Right In The Middle',sub:n=>`Balance! Everyone still in the game goes to ${n} ${n>1?'lives':'life'}.`,by:n=>`${n} played Right In The Middle!`,used:n=>`⚖️ Right In The Middle! Everyone at ${n} ${n>1?'lives':'life'}.`,
-    next:n=>`⚖️ ${n} more ${n>1?'wins':'win'} to the next Right In The Middle`,full:'⚖️ stock full (max 3)',won:'+1 Right In The Middle',got:'You got Right In The Middle!',
-    gotSub:'Before you bid, tap the ⚖️ at the table: everyone still in the game goes to half the starting lives. Whoever had less gains, whoever had more loses. Once per game.',gotOk:'Let’s go!',
-    desc:'Before you bid, tap the ⚖️ at the table: everyone still in the game goes to half the starting lives (5-life table: everyone at 3). Whoever had less gains, whoever had more loses. Great when you are behind. Once per game.',
-    how:'How to get it: 1 as a gift when you reach Backstage and +1 every 2 wins (holds up to 3). Also in the shop and the bonus challenges.',lv:'⚖️ Right In The Middle (+1 every 2 wins)',once:'You already used it this game.'},
-  es:{btn:'Right In The Middle',sub:n=>`¡Equilibrio! Todos los que siguen en la mesa quedan con ${n} ${n>1?'vidas':'vida'}.`,by:n=>`¡${n} tocó Right In The Middle!`,used:n=>`⚖️ ¡Right In The Middle! Todos con ${n} ${n>1?'vidas':'vida'}.`,
-    next:n=>`⚖️ ${n} ${n>1?'victorias':'victoria'} más para el próximo Right In The Middle`,full:'⚖️ reserva llena (máx. 3)',won:'+1 Right In The Middle',got:'¡Ganaste el Right In The Middle!',
-    gotSub:'Antes de pedir, toca la ⚖️ en la mesa: todos los que siguen quedan con la mitad de las vidas del comienzo. Quien tenía menos gana, quien tenía más pierde. 1 vez por partida.',gotOk:'¡Vamos!',
-    desc:'Antes de pedir, toca la ⚖️ en la mesa: todos los que siguen quedan con la mitad de las vidas del comienzo (mesa de 5 vidas: todos con 3). Quien tenía menos gana, quien tenía más pierde. Ideal cuando vas atrás. 1 vez por partida.',
-    how:'Cómo ganarlo: 1 de regalo al llegar a Backstage y +1 cada 2 victorias (guarda hasta 3). También en la tienda y en los desafíos extra.',lv:'⚖️ Right In The Middle (+1 cada 2 victorias)',once:'Ya lo usaste en esta partida.'},
-};
-function MDT(){ return MID_T[LANG]||MID_T.pt; }
-function midTarget(){ return Math.max(1,Math.ceil((S.startLives||1)/2)); }
-function midChanges(){ const t=midTarget(); return alive().some(p=>p.lives!==t); }
-function midUnlocked(){ return myLevel()>=2||!!(Rank.me&&Rank.me.mid>0)||(S.inv&&S.inv.mid>0); }
-function midUsable(){ const y=byId('you'); return midUnlocked() && (S.inv.mid|0)>0 && !S.tut && !S.noPow && S.bidding && y&&y.alive&&y.bet==null&&!y.midUsed && !S.catShow && !S.catPick && !S.darkFx && !S.midFx && midChanges(); }
-function midBtnHTML(){ if(!midUnlocked()||S.tut||S.noPow) return ''; return `<button class="midbtn" id="midbtn" ${midUsable()?'':'disabled'} aria-label="${MDT().btn}" title="${MDT().btn}">${MID_SVG}${S.inv.mid>0?`<span class="cnt">${S.inv.mid}</span>`:''}</button>`; }
-function midVeilHTML(){
-  const f=S.midFx; if(!f) return '';
-  const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
-  return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
-}
-// melodia do Thomaz (MIDI) num synth, com cama em Sol – Ré – Sol
+// melodia do Thomaz (MIDI) num synth, com cama Sol-Ré-Lá em semínimas (4/4, 88 bpm)
 const MID_MEL=[[0,81],[.318,85],[.602,86],[.909,88],[1.216,86],[1.772,85],[2.113,81],[2.699,85],[2.988,86],[3.278,88],[3.585,86],[4.153,85],[4.494,88],[5.238,93]];
-const MID_PAD=[[0,1.95,[43,55,59,62]],[1.95,3.15,[38,50,54,57]],[5.1,6.6,[43,55,59,62,67]]];
+const MID_Q=60/88, MID_CH=[43,55,62,69];   // Sol, Sol, Ré, Lá
+const MID_PAD=[...Array.from({length:8},(_,k)=>[k*MID_Q,MID_Q*.92,MID_CH]),[5.238,1.4,MID_CH]];
 const MID_LEN=6.8;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
@@ -2164,11 +1991,11 @@ function midSynth(c,dest,t0){
   // eco curto pro synth
   const dl=c.createDelay(1); dl.delayTime.value=.341; const fb=c.createGain(); fb.gain.value=.28; const wet=c.createGain(); wet.gain.value=.3;
   dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
-  // cama: serras desafinadas num filtro fechado, ataque lento
-  MID_PAD.forEach(([s,d,ns])=>{ const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900; f.Q.value=.7; g.connect(bus); f.connect(g);
-    const a=t0+s, e=t0+s+d; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.11,a+.45); g.gain.setValueAtTime(.11,e-.35); g.gain.linearRampToValueAtTime(0,e+.5);
-    f.frequency.setValueAtTime(500,a); f.frequency.linearRampToValueAtTime(1400,a+d*.6);
-    ns.forEach(n=>[-7,7].forEach(dt=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; o.connect(f); o.start(a); o.stop(e+.6); })); });
+  // cama: Sol-Ré-Lá batendo em semínimas, serras desafinadas num filtro fechado
+  MID_PAD.forEach(([s,d,ns],k)=>{ const last=k===MID_PAD.length-1, g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=1.2; g.connect(bus); f.connect(g);
+    const a=t0+s, e=a+d, pk=k%4===0?.13:.1; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(pk,a+.02); g.gain.setTargetAtTime(pk*.55,a+.05,.12); g.gain.setTargetAtTime(0,e,last?.45:.05);
+    f.frequency.setValueAtTime(2200,a); f.frequency.exponentialRampToValueAtTime(700,a+Math.min(d,.5));
+    ns.forEach(n=>[-6,6].forEach(dt=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; o.connect(f); o.start(a); o.stop(e+(last?2:.3)); })); });
   // lead: serra + quadrada uma oitava abaixo, filtro com envelope
   MID_MEL.forEach(([s,n],i)=>{ const nx=MID_MEL[i+1], d=nx?Math.min(.42,nx[0]-s):1.4, a=t0+s;
     const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=6; g.connect(bus); g.connect(dl); f.connect(g);

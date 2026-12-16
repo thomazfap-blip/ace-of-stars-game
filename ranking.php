@@ -29,13 +29,13 @@ const MINI_GAMES = ['kart' => 25, 'fish' => 25, 'surf' => 25, 'yoga' => 25, 'ten
 // StarPicks: a moeda do jogo. Ganha jogando, gasta em desafio extra e na loja
 const MINI_COST = 20;                             // StarPicks pra jogar de novo um desafio no mesmo dia
 const PICK_GAME = 2; const PICK_WIN = 5; const PICK_NAIL_MAX = 0; const PICK_DAY = 5; const PICK_LEVEL = 25; const PICK_MINI = 5;
-const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'dark' => 400];
+const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'mid' => 250, 'dark' => 400];
 // presente de lançamento dos StarPicks: quem já tinha esses pontos quando a moeda chegou
 const GIFT_TIERS = [600 => 300, 300 => 150, 100 => 60]; const GIFT_TESTER = 1000;
 const MINI_PRIZES = ['beer' => 60, 'jack' => 25, 'cat' => 12, 'mid' => 8, 'dark' => 3];
 const DRINK_MAX = 3;                              // prêmio de drinque só entra se tiver menos que isso
 const DARK_LV = 4; const DARK_WINS = 3; const DARK_MAX = 3;
-const MID_MAX = 3;   // Right In The Middle: só como prêmio dos desafios bônus
+const MID_MAX = 3;   // Right In The Middle: só nos desafios bônus ou na loja
 
 $dir = dirname(__DIR__, 2) . '/ace-of-stars-ranking';
 if (!is_dir($dir) && !@mkdir($dir, 0750, true)) {

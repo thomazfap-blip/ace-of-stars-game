@@ -29,13 +29,13 @@ const MINI_GAMES = ['kart' => 25, 'fish' => 25, 'surf' => 25, 'yoga' => 25, 'ten
 // StarPicks: a moeda do jogo. Ganha jogando, gasta em desafio extra e na loja
 const MINI_COST = 20;                             // StarPicks pra jogar de novo um desafio no mesmo dia
 const PICK_GAME = 2; const PICK_WIN = 5; const PICK_NAIL_MAX = 0; const PICK_DAY = 5; const PICK_LEVEL = 25; const PICK_MINI = 5;
-const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'mid' => 250, 'dark' => 400];
+const SHOP = ['beer' => 60, 'jack' => 120, 'cat' => 200, 'dark' => 400];
 // presente de lançamento dos StarPicks: quem já tinha esses pontos quando a moeda chegou
 const GIFT_TIERS = [600 => 300, 300 => 150, 100 => 60]; const GIFT_TESTER = 1000;
 const MINI_PRIZES = ['beer' => 60, 'jack' => 25, 'cat' => 12, 'mid' => 8, 'dark' => 3];
 const DRINK_MAX = 3;                              // prêmio de drinque só entra se tiver menos que isso
 const DARK_LV = 4; const DARK_WINS = 3; const DARK_MAX = 3;
-const MID_LV = 2; const MID_WINS = 2; const MID_MAX = 3;   // Right In The Middle
+const MID_MAX = 3;   // Right In The Middle: só como prêmio dos desafios bônus
 
 $dir = dirname(__DIR__, 2) . '/ace-of-stars-ranking';
 if (!is_dir($dir) && !@mkdir($dir, 0750, true)) {
@@ -341,7 +341,7 @@ if ($a === 'game') {
     $lvNow = level_of($R['all'][$key]['pts']);
     [$catGot, $catFirst] = pow_after_game($P, 'cat', $key, $lvNow, CAT_LV, CAT_WINS, CAT_MAX, $g['win']);
     [$darkGot, $darkFirst] = pow_after_game($P, 'dark', $key, $lvNow, DARK_LV, DARK_WINS, DARK_MAX, $g['win']);
-    [$midGot, $midFirst] = pow_after_game($P, 'mid', $key, $lvNow, MID_LV, MID_WINS, MID_MAX, $g['win']);
+    $midGot = false; $midFirst = false;   // Right In The Middle só sai nos desafios bônus
     // StarPicks da partida
     $picksGot = PICK_GAME + ($g['win'] ? PICK_WIN : 0) + min(PICK_NAIL_MAX, $g['nailed']) + ($lvNow > $prevLevel ? PICK_LEVEL * ($lvNow - $prevLevel) : 0);
     if (($P['pday'][$key] ?? '') !== day_key()) { $P['pday'][$key] = day_key(); $picksGot += PICK_DAY; }

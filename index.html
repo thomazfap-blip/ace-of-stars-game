@@ -2154,14 +2154,32 @@ function midVeilHTML(){
   const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
   return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
 }
-// toca o refrão de Right In The Middle por uns segundos
-const MidSong={buf:null,busy:false,
+// melodia do Thomaz (MIDI) num synth, com cama em Sol – Ré – Sol
+const MID_MEL=[[0,81],[.318,85],[.602,86],[.909,88],[1.216,86],[1.772,85],[2.113,81],[2.699,85],[2.988,86],[3.278,88],[3.585,86],[4.153,85],[4.494,88],[5.238,93]];
+const MID_PAD=[[0,1.95,[43,55,59,62]],[1.95,3.15,[38,50,54,57]],[5.1,6.6,[43,55,59,62,67]]];
+const MID_LEN=6.8;
+function midSynth(c,dest,t0){
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  const bus=c.createGain(); bus.gain.value=.9; bus.connect(dest);
+  // eco curto pro synth
+  const dl=c.createDelay(1); dl.delayTime.value=.341; const fb=c.createGain(); fb.gain.value=.28; const wet=c.createGain(); wet.gain.value=.3;
+  dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
+  // cama: serras desafinadas num filtro fechado, ataque lento
+  MID_PAD.forEach(([s,d,ns])=>{ const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900; f.Q.value=.7; g.connect(bus); f.connect(g);
+    const a=t0+s, e=t0+s+d; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.11,a+.45); g.gain.setValueAtTime(.11,e-.35); g.gain.linearRampToValueAtTime(0,e+.5);
+    f.frequency.setValueAtTime(500,a); f.frequency.linearRampToValueAtTime(1400,a+d*.6);
+    ns.forEach(n=>[-7,7].forEach(dt=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; o.connect(f); o.start(a); o.stop(e+.6); })); });
+  // lead: serra + quadrada uma oitava abaixo, filtro com envelope
+  MID_MEL.forEach(([s,n],i)=>{ const nx=MID_MEL[i+1], d=nx?Math.min(.42,nx[0]-s):1.4, a=t0+s;
+    const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=6; g.connect(bus); g.connect(dl); f.connect(g);
+    f.frequency.setValueAtTime(5200,a); f.frequency.exponentialRampToValueAtTime(1300,a+d);
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.2,a+.012); g.gain.setTargetAtTime(.12,a+.03,.08); g.gain.setTargetAtTime(0,a+d,nx?.06:.35);
+    [['sawtooth',0,1],['sawtooth',9,.7],['square',-12,.35]].forEach(([ty,det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=ty; o.frequency.value=hz(n+(det===-12?-12:0)); if(det!==-12) o.detune.value=det; og.gain.value=v; o.connect(og).connect(f); o.start(a); o.stop(a+d+(nx?.4:1.8)); }); });
+}
+const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
-    const go=()=>{ try{ if(c.state==='suspended') c.resume(); const s=c.createBufferSource(), g=c.createGain(), t=c.currentTime+.05; s.buffer=this.buf; s.connect(g); g.connect(Snd.out||c.destination);
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.9,t+.3); g.gain.setValueAtTime(.9,t+5); g.gain.linearRampToValueAtTime(0,t+6.5); s.start(t,0,7);
-      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.12); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },6800); } }catch(e){} };
-    if(this.buf) return go(); if(this.busy) return; this.busy=true;
-    fetch('music/hero/rim.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{ this.buf=b; go(); }).catch(()=>{ Snd.fanfare&&Snd.fanfare(); }).finally(()=>{ this.busy=false; }); }
+    try{ if(c.state==='suspended') c.resume(); midSynth(c,Snd.out||c.destination,c.currentTime+.05);
+      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.12); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },MID_LEN*1000); } }catch(e){} }
 };
 function midInvoke(by){
   const p=by||byId('you'); if(!p||p.midUsed) return;
@@ -2171,7 +2189,7 @@ function midInvoke(by){
   S.midFx={by:p.id,n,list,k:Date.now()}; MidSong.play(); setMsg(()=>MDT().used(n));
   if(S.online&&S.online.host) hostDirty&&hostDirty();
   render();
-  setTimeout(()=>{ if(!S.midFx) return; S.midFx.gone=true; render(); setTimeout(()=>{ S.midFx=null; render(); if(S.online&&S.online.host) hostDirty&&hostDirty(); },500); },4500);
+  setTimeout(()=>{ if(!S.midFx) return; S.midFx.gone=true; render(); setTimeout(()=>{ S.midFx=null; render(); if(S.online&&S.online.host) hostDirty&&hostDirty(); },500); },5800);
 }
 function wait(ms,tok){ return new Promise((res,rej)=>{ const go=()=> tok!==S.token ? rej(new Abort()) : (S.catShow||S.catPick||S.darkFx||S.midFx||(S.invPause&&Hall.invites[0])) ? setTimeout(go,150) : res(); setTimeout(go, S.fast? ms*.3 : ms); }); }
 const alive=()=>S.players.filter(p=>p.alive);

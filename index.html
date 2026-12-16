@@ -2154,11 +2154,11 @@ function midVeilHTML(){
   const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
   return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
 }
-// Right In The Middle: a melodia da introdução (MIDI do Thomaz) em som de clarinete, sem base
+// Right In The Middle: a melodia da introdução (MIDI do Thomaz) em clarinete, com base de synth em Lá, em colcheias, começando em anacruse
 const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
   [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
   [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]];
-const MID_LEN=9.6;
+const MID_E8=60/88/2, MID_PICK=MID_E8, MID_LEN=10;   // a base entra uma colcheia antes da melodia
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
   const bus=c.createGain(); bus.gain.value=.9; bus.connect(dest);
@@ -2170,8 +2170,9 @@ function midSynth(c,dest,t0){
   const H=[0,1,.04,.75,.03,.5,.02,.35,.02,.2,.01,.12,.01,.07];
   const re=new Float32Array(H.length), im=new Float32Array(H); const wave=c.createPeriodicWave(re,im);
   const nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  const tm=t0+MID_PICK;
   MID_MEL.forEach(([s,d,n],i)=>{
-    const nx=MID_MEL[i+1], legato=nx&&nx[0]-(s+d)<.16, a=t0+s, dd=legato?nx[0]-s+.02:Math.max(.16,d+.05), e=a+dd, last=!nx;
+    const nx=MID_MEL[i+1], legato=nx&&nx[0]-(s+d)<.16, a=tm+s, dd=legato?nx[0]-s+.02:Math.max(.16,d+.05), e=a+dd, last=!nx;
     const o=c.createOscillator(); o.setPeriodicWave(wave); o.frequency.value=hz(n);
     const f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=.6; f.frequency.setValueAtTime(1400,a); f.frequency.linearRampToValueAtTime(2600,a+.08);
     const g=c.createGain(); const pk=.2;
@@ -2186,6 +2187,13 @@ function midSynth(c,dest,t0){
     ng.gain.setValueAtTime(0,a); ng.gain.linearRampToValueAtTime(.025,a+.03); ng.gain.setTargetAtTime(.008,a+.05,.1); ng.gain.linearRampToValueAtTime(0,e+.05);
     ns.connect(bp).connect(ng).connect(bus); ns.start(a,Math.random()*.5); ns.stop(e+.1);
   });
+  // base: synth em Lá grave, colcheias, da anacruse até o fim da melodia
+  { const endM=MID_MEL[MID_MEL.length-1][0]+MID_MEL[MID_MEL.length-1][1], n=Math.round((endM+MID_PICK)/MID_E8);
+    for(let k=0;k<=n;k++){ const a=t0+k*MID_E8, last=k===n, dd=last?1.2:MID_E8*.7;
+      const f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=7; f.frequency.setValueAtTime(1800,a); f.frequency.exponentialRampToValueAtTime(260,a+.18);
+      g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(k%2?.13:.17,a+.005); g.gain.setTargetAtTime(.07,a+.02,.08); g.gain.setTargetAtTime(0,a+dd,last?.35:.03);
+      f.connect(g).connect(bus);
+      [[45,'sawtooth',0,.9],[45,'sawtooth',8,.6],[33,'square',0,.7]].forEach(([nn,ty,det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=ty; o.frequency.value=hz(nn); o.detune.value=det; og.gain.value=v; o.connect(og).connect(f); o.start(a); o.stop(a+dd+(last?1.6:.15)); }); } }
 }
 const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;

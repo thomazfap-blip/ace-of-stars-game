@@ -1980,7 +1980,7 @@ function darkVeilHTML(){
   if(!S.darkFx) return '';
   return `<div class="darkveil${S.darkFx.gone?' gone':''}" role="dialog" aria-label="Dark Side"><span class="smk" style="width:60vw;height:60vw;left:-10vw;top:10vh"></span><span class="smk" style="width:70vw;height:70vw;right:-20vw;bottom:5vh;animation-delay:-2s"></span><div class="darkbox">${S.darkFx.by?`<p class="dkby">${T().bossDark(byId(S.darkFx.by).short)}</p>`:''}<div class="eyes"><i></i><i></i></div><div class="yyw">${YY_SVG}</div><h4>DARK SIDE</h4><p>${S.viraShown?DT().sub:DT().sub6}</p></div></div>`;
 }
-// tema da introdução de Right In The Middle (MIDI do Thomaz), em timbre de guitarra
+// tema da introdução de Right In The Middle (MIDI do Thomaz), em timbre de guitarra, com cama em Lá
 const MID_MEL=[[0,.79,69],[.852,.216,64],[1.12,.136,66],[1.387,.375,69],[1.915,.369,66],[2.472,1.95,64]];
 const MID_LEN=5.2;
 function midSynth(c,dest,t0){
@@ -1995,6 +1995,11 @@ function midSynth(c,dest,t0){
   pre.connect(hp).connect(drive).connect(mid).connect(cab).connect(post).connect(bus);
   // eco e um pouco de sala
   const dl=c.createDelay(1); dl.delayTime.value=.341; const fb=c.createGain(); fb.gain.value=.25; const wet=c.createGain(); wet.gain.value=.22; post.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
+  // cama em Lá maior: serras desafinadas, filtro fechado, entrada suave
+  { const g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=700; f.Q.value=.7; f.connect(g).connect(bus);
+    const a=t0, e=t0+MID_LEN-.6; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.085,a+.35); g.gain.setValueAtTime(.085,e-1.2); g.gain.linearRampToValueAtTime(0,e);
+    f.frequency.setValueAtTime(500,a); f.frequency.linearRampToValueAtTime(1100,a+2.5);
+    [45,57,61,64].forEach(n=>[-8,0,8].forEach(dt=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=hz(n); o.detune.value=dt; o.connect(f); o.start(a); o.stop(e+.1); })); }
   MID_MEL.forEach(([s,d,n],i)=>{ const a=t0+s, long=d>.5, rel=i===MID_MEL.length-1?1.2:.08, e=a+Math.max(d,.12);
     const g=c.createGain(); g.connect(pre); g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.55,a+.006); g.gain.setTargetAtTime(.38,a+.02,.25); g.gain.setTargetAtTime(0,e,rel);
     // vibrato nas notas longas

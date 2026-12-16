@@ -1799,7 +1799,7 @@ const Music={
     this.order=shuffle([...TRACKS.keys()]); this.i=0; this.el.src=TRACKS[this.order[0]].file;
   },
   sync(){
-    if(this.on&&!this.hold){ this.ensure(); if(this.el.paused) this.el.play().catch(()=>{}); }
+    if(this.on&&!this.hold&&!this.powHold){ this.ensure(); if(this.el.paused) this.el.play().catch(()=>{}); }
     else if(this.el) this.el.pause();
   },
   next(){
@@ -2194,9 +2194,15 @@ function midSynth(c,dest,t0){
     const f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=5; f.frequency.setValueAtTime(8000,a); f.frequency.exponentialRampToValueAtTime(1800,a+.12);
     g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.08,a+.004); g.gain.exponentialRampToValueAtTime(.002,e); f.connect(g).connect(bus); g.connect(dl);
     [['square',0],['sawtooth',7]].forEach(([ty,det])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=hz(n+12); o.detune.value=det; o.connect(f); o.start(a); o.stop(e+.05); }); });
+  // ---- synth em repetição em Lá (estilo "Won't Get Fooled Again"): pam-pam-pam em semicolcheias, filtro abrindo e fechando ----
+  { const st=60/(88/MID_K)/4, flt=c.createBiquadFilter(), vg=c.createGain(); flt.type='lowpass'; flt.Q.value=9; vg.gain.value=1; flt.connect(vg).connect(bus);
+    const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=.35; lg.gain.value=1400; flt.frequency.value=1700; lfo.connect(lg).connect(flt.frequency); lfo.start(t0); lfo.stop(t0+MID_BOOM+.1);
+    const n=Math.floor(MID_BOOM/st);
+    for(let k=0;k<n;k++){ const a=t0+k*st, g=c.createGain(), acc=k%4===0?1:.75; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.075*acc,a+.004); g.gain.setTargetAtTime(.035*acc,a+.01,.035); g.gain.linearRampToValueAtTime(0,a+st*.82); g.connect(flt);
+      [[57,'square',0],[64,'sawtooth',4],[69,'square',-4],[45,'sawtooth',0]].forEach(([nn,ty,det])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=hz(nn); o.detune.value=det; o.connect(g); o.start(a); o.stop(a+st); }); } }
   // ---- cama: Lá em synth bass, segurando do começo ao fim ----
   { const a=t0, e=t0+MID_BOOM, f=c.createBiquadFilter(), g=c.createGain(); f.type='lowpass'; f.Q.value=3; f.frequency.setValueAtTime(380,a); f.frequency.linearRampToValueAtTime(650,a+2); f.frequency.linearRampToValueAtTime(420,e);
-    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.2,a+.06); g.gain.setValueAtTime(.2,e-.02); g.gain.linearRampToValueAtTime(0,e+.05); f.connect(g).connect(bus);
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(.14,a+.06); g.gain.setValueAtTime(.14,e-.02); g.gain.linearRampToValueAtTime(0,e+.05); f.connect(g).connect(bus);
     [[33,'sawtooth',0,.8],[33,'sawtooth',9,.6],[45,'sawtooth',-6,.35],[21,'sine',0,.9]].forEach(([nn,ty,det,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=ty; o.frequency.value=hz(nn); o.detune.value=det; og.gain.value=v; o.connect(og).connect(f); o.start(a); o.stop(e+.1); }); }
   // ---- a mesa racha no meio: estalo forte de madeira, lascas e as duas metades caindo ----
   { const a=t0+MID_BOOM, sr=c.sampleRate;
@@ -2225,7 +2231,7 @@ function midCrackHTML(){ if(!S.midCrack) return ''; return `<div class="midcrack
 const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
     try{ if(c.state==='suspended') c.resume(); midSynth(c,Snd.out||c.destination,c.currentTime+.05); setTimeout(midCrack,(MID_BOOM+.05)*1000);
-      if(typeof Music!=='undefined'&&Music.el){ const v=Music.el.volume; Music.el.volume=Math.min(v,.1); setTimeout(()=>{ try{ Music.el.volume=Music.vol!=null?Music.vol:v; }catch(e){} },MID_LEN*1000); } }catch(e){} }
+      if(typeof Music!=='undefined'){ Music.powHold=true; Music.sync(); clearTimeout(this.mt); this.mt=setTimeout(()=>{ Music.powHold=false; Music.sync(); },MID_LEN*1000); } }catch(e){} }
 };
 function midInvoke(by){
   const p=by||byId('you'); if(!p||p.midUsed) return;

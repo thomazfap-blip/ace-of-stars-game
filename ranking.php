@@ -35,7 +35,7 @@ const GIFT_TIERS = [600 => 300, 300 => 150, 100 => 60]; const GIFT_TESTER = 1000
 const MINI_PRIZES = ['beer' => 60, 'jack' => 25, 'cat' => 12, 'mid' => 8, 'dark' => 3];
 const DRINK_MAX = 3;                              // prêmio de drinque só entra se tiver menos que isso
 const DARK_LV = 4; const DARK_WINS = 3; const DARK_MAX = 3;
-const MID_MAX = 3;   // Right In The Middle: só nos desafios bônus ou na loja
+const MID_MAX = 3; const MID_SPECIAL_PTS = 1000;   // Right In The Middle: presente ao liberar a Banda Especial, desafios bônus e loja
 
 $dir = dirname(__DIR__, 2) . '/ace-of-stars-ranking';
 if (!is_dir($dir) && !@mkdir($dir, 0750, true)) {
@@ -341,7 +341,10 @@ if ($a === 'game') {
     $lvNow = level_of($R['all'][$key]['pts']);
     [$catGot, $catFirst] = pow_after_game($P, 'cat', $key, $lvNow, CAT_LV, CAT_WINS, CAT_MAX, $g['win']);
     [$darkGot, $darkFirst] = pow_after_game($P, 'dark', $key, $lvNow, DARK_LV, DARK_WINS, DARK_MAX, $g['win']);
-    $midGot = false; $midFirst = false;   // Right In The Middle só sai nos desafios bônus
+    // Right In The Middle: 1 de presente quando libera a Banda Especial (fora isso, só nos desafios bônus e na loja)
+    $midGot = false; $midFirst = false;
+    if (($R['all'][$key]['pts'] ?? 0) >= MID_SPECIAL_PTS) { $c = pow_of($P, 'mid', $key);
+        if (empty($c['g'])) { $c['g'] = 1; if ($c['n'] < MID_MAX) { $c['n']++; $midGot = true; $midFirst = true; } $P['mid'][$key] = $c; } }
     // StarPicks da partida
     $picksGot = PICK_GAME + ($g['win'] ? PICK_WIN : 0) + min(PICK_NAIL_MAX, $g['nailed']) + ($lvNow > $prevLevel ? PICK_LEVEL * ($lvNow - $prevLevel) : 0);
     if (($P['pday'][$key] ?? '') !== day_key()) { $P['pday'][$key] = day_key(); $picksGot += PICK_DAY; }

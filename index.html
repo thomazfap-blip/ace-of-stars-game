@@ -2156,10 +2156,12 @@ function midVeilHTML(){
 }
 // Right In The Middle: a melodia da introdução (MIDI do Thomaz) em guitarra bem distorcida + synth agudo,
 // com base de synth em Lá em colcheias; a frase entra no 3º toque da base
-const MID_BPM=110, MID_K=88/MID_BPM, MID_E8=60/MID_BPM/2, MID_PICK=2*MID_E8;
-const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
-  [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
-  [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]].map(([s,d,n])=>[s*MID_K,d*MID_K,n]);
+const MID_BPM=110, MID_E8=60/MID_BPM/2, MID_PICK=2*MID_E8;
+// melodia no grid de semicolcheias (mesmo andamento da base): [início, duração, nota] em semicolcheias
+const MID_S16=60/MID_BPM/4;
+const MID_MEL=[[0,5,81],[6,2,76],[8,1,78],[10,2,81],[12,3,78],[16,9,76],
+  [26,2,74],[28,2,76],[30,1,74],[31,2,73],[33,3,69],
+  [37,1,73],[38,1,71],[39,1,69],[40,2,66],[42,14,69]].map(([s,d,n])=>[s*MID_S16,d*MID_S16*.92,n]);
 const MID_LEN=MID_PICK+MID_MEL[MID_MEL.length-1][0]+MID_MEL[MID_MEL.length-1][1]+1.4;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);

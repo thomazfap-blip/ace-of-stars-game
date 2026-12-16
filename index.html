@@ -3461,6 +3461,7 @@ function turnStops(){
     if(i===0) it.push('🃏 '+t.turnBand);
     const cs=lvChars(i); if(cs.length) it.push(cs.map(tav).join(''));
     if(BEER[i]) it.push(t.turnBeer(BEER[i])); if(JACK[i]) it.push(t.turnJack(JACK[i]));
+    if(i===2) it.push('⚖️ Right In The Middle');
     if(i===3) it.push('🔮 Mystical Cat'); if(i===4){ it.push('☯ Dark Side'); it.push(t.turnFrame); }
     return {p:LV_PTS[i],n,sub:i===0?t.turnStart:i===1?t.turnCrew:'',it}; });
   const sp=BAND.filter(b=>b.group==='special'), bs=BAND.filter(b=>b.group==='boss');

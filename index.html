@@ -1980,10 +1980,14 @@ function darkVeilHTML(){
   if(!S.darkFx) return '';
   return `<div class="darkveil${S.darkFx.gone?' gone':''}" role="dialog" aria-label="Dark Side"><span class="smk" style="width:60vw;height:60vw;left:-10vw;top:10vh"></span><span class="smk" style="width:70vw;height:70vw;right:-20vw;bottom:5vh;animation-delay:-2s"></span><div class="darkbox">${S.darkFx.by?`<p class="dkby">${T().bossDark(byId(S.darkFx.by).short)}</p>`:''}<div class="eyes"><i></i><i></i></div><div class="yyw">${YY_SVG}</div><h4>DARK SIDE</h4><p>${S.viraShown?DT().sub:DT().sub6}</p></div></div>`;
 }
-// melodia do Thomaz (MIDI) num synth, com cama Sol-Ré-Lá em semínimas (4/4, 88 bpm)
+// melodia do Thomaz (MIDI) num synth, com cama em semínimas (4/4, 88 bpm)
 const MID_MEL=[[0,81],[.318,85],[.602,86],[.909,88],[1.216,86],[1.772,85],[2.113,81],[2.699,85],[2.988,86],[3.278,88],[3.585,86],[4.153,85],[4.494,88],[5.238,93]];
-const MID_Q=60/88, MID_CH=[43,55,62,69];   // Sol, Sol, Ré, Lá
-const MID_PAD=[...Array.from({length:8},(_,k)=>[k*MID_Q,MID_Q*.92,MID_CH]),[5.238,1.4,MID_CH]];
+// cama em semínimas: Sol maior; na 2ª nota da 2ª frase vai pra Ré maior; na 2ª nota da 3ª frase, Mi maior
+const MID_Q=60/88, MID_G=[43,55,59,62], MID_D=[38,50,54,57], MID_E=[40,52,56,59];
+const MID_CHG=[[0,MID_G],[2.113,MID_D],[2.988,MID_E]];
+const MID_PAD=(()=>{ const hits=[]; const ch=t=>{ let c=MID_G; MID_CHG.forEach(([s,x])=>{ if(t>=s-.01) c=x; }); return c; };
+  const ts=Array.from({length:8},(_,k)=>k*MID_Q).filter(t=>!MID_CHG.some(([s])=>s>0&&Math.abs(t-s)<MID_Q*.55)).concat(MID_CHG.slice(1).map(x=>x[0])).sort((a,b)=>a-b);
+  ts.forEach((t,i)=>hits.push([t,Math.min(MID_Q,(ts[i+1]||5.238)-t)*.92,ch(t)])); hits.push([5.238,1.4,MID_E]); return hits; })();
 const MID_LEN=6.8;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
@@ -1991,7 +1995,7 @@ function midSynth(c,dest,t0){
   // eco curto pro synth
   const dl=c.createDelay(1); dl.delayTime.value=.341; const fb=c.createGain(); fb.gain.value=.28; const wet=c.createGain(); wet.gain.value=.3;
   dl.connect(fb).connect(dl); dl.connect(wet).connect(bus);
-  // cama: Sol-Ré-Lá batendo em semínimas, serras desafinadas num filtro fechado
+  // cama: acorde batendo em semínimas, serras desafinadas num filtro fechado
   MID_PAD.forEach(([s,d,ns],k)=>{ const last=k===MID_PAD.length-1, g=c.createGain(), f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=1.2; g.connect(bus); f.connect(g);
     const a=t0+s, e=a+d, pk=k%4===0?.13:.1; g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(pk,a+.02); g.gain.setTargetAtTime(pk*.55,a+.05,.12); g.gain.setTargetAtTime(0,e,last?.45:.05);
     f.frequency.setValueAtTime(2200,a); f.frequency.exponentialRampToValueAtTime(700,a+Math.min(d,.5));

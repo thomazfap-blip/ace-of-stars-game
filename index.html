@@ -2154,39 +2154,38 @@ function midVeilHTML(){
   const rows=(f.list||[]).map(r=>{ const p=byId(r.id); if(!p) return ''; const d=r.b-r.a; return `<span class="midrow ${d>0?'up':d<0?'dn':''}"><b>${esc(p.id==='you'?T().you:p.short)}</b> ${r.a} → ${r.b}${d?` <i>${d>0?'+':''}${d}</i>`:''}</span>`; }).join('');
   return `<div class="midveil${f.gone?' gone':''}" role="dialog" aria-label="Right In The Middle"><div class="midbox">${f.by&&f.by!=='you'&&byId(f.by)?`<p class="dkby">${MDT().by(byId(f.by).short)}</p>`:''}<div class="midscale">${MID_SVG}</div><h4>RIGHT IN THE MIDDLE</h4><p>${MDT().sub(f.n)}</p><div class="midrows">${rows}</div></div></div>`;
 }
-// Right In The Middle: a introdução da música em versão game (8-bit), a partir do MIDI do Thomaz
+// Right In The Middle: a melodia da introdução (MIDI do Thomaz) em som de clarinete, sem base
 const MID_MEL=[[0,.88,81],[.978,.205,76],[1.273,.108,78],[1.586,.33,81],[2.159,.347,78],[2.728,1.136,76],
   [4.483,.205,74],[4.79,.187,76],[5.057,.205,74],[5.336,.227,73],[5.637,.324,69],
   [6.279,.199,73],[6.546,.108,71],[6.711,.102,69],[6.904,.176,66],[7.205,1.687,69]];
-const MID_Q=60/88, MID_LEN=10.2;
-// acordes por compasso (meio compasso no 2º): Lá | Mi Ré | Lá | Lá
-const MID_CH=[[0,[57,61,64]],[2*MID_Q*2,[52,56,59]],[6*MID_Q,[50,54,57]],[8*MID_Q,[57,61,64]],[12*MID_Q,[57,61,64]]];
+const MID_LEN=9.6;
 function midSynth(c,dest,t0){
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  const bus=c.createGain(); bus.gain.value=.8; bus.connect(dest);
-  const pulse=duty=>{ const N=40, re=new Float32Array(N), im=new Float32Array(N); for(let n=1;n<N;n++) im[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*duty); return c.createPeriodicWave(re,im); };
-  const P25=pulse(.25), P12=pulse(.125), P50=pulse(.5);
-  const tone=(wave,n,a,d,v,tri)=>{ const o=c.createOscillator(), g=c.createGain(); if(tri) o.type='triangle'; else o.setPeriodicWave(wave); o.frequency.value=hz(n);
-    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(v,a+.004); g.gain.setValueAtTime(v,a+d-.012); g.gain.linearRampToValueAtTime(0,a+d); o.connect(g).connect(bus); o.start(a); o.stop(a+d+.02); return o; };
-  const end=MID_MEL[MID_MEL.length-1][0]+MID_MEL[MID_MEL.length-1][1];
-  const chordAt=t=>{ let ch=MID_CH[0][1]; MID_CH.forEach(([s,x])=>{ if(t>=s-.001) ch=x; }); return ch; };
-  // melodia: pulso 25% com vibrato nas notas longas + eco 8-bit
-  MID_MEL.forEach(([s,d,n])=>{ const a=t0+s, dd=Math.max(.09,d), o=tone(P25,n,a,dd,.16);
-    if(d>.5){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=6; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(22,a+.3); l.connect(lg).connect(o.detune); l.start(a); l.stop(a+dd); }
-    tone(P12,n,a+MID_Q/2,Math.min(dd,.25),.045); });
-  // arpejo rápido em semicolcheias (bem videogame)
-  for(let t=0;t<end;t+=MID_Q/4){ const ch=chordAt(t), k=Math.round(t/(MID_Q/4)); tone(P12,ch[k%3]+12,t0+t,MID_Q/4*.8,.035); }
-  // baixo em colcheias (triângulo)
-  for(let t=0;t<end+.2;t+=MID_Q/2){ const ch=chordAt(t), k=Math.round(t/(MID_Q/2)); tone(null,ch[0]-12+(k%2?12:0),t0+t,MID_Q/2*.85,.22,true); }
-  // bateria de ruído: bumbo 1 e 3, caixa 2 e 4, chimbal em colcheias
-  const nb=c.createBuffer(1,Math.floor(c.sampleRate*.25),c.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()<.5?-1:1;
-  const hit=(a,len,f,v,kind)=>{ const s=c.createBufferSource(), fl=c.createBiquadFilter(), g=c.createGain(); s.buffer=nb; fl.type=kind; fl.frequency.value=f; g.gain.setValueAtTime(v,a); g.gain.exponentialRampToValueAtTime(.001,a+len); s.connect(fl).connect(g).connect(bus); s.start(a); s.stop(a+len+.02); };
-  for(let b=0;b*MID_Q<end+.1;b++){ const a=t0+b*MID_Q;
-    if(b%2===0){ const o=c.createOscillator(), g=c.createGain(); o.setPeriodicWave(P50); o.frequency.setValueAtTime(160,a); o.frequency.exponentialRampToValueAtTime(40,a+.12); g.gain.setValueAtTime(.32,a); g.gain.exponentialRampToValueAtTime(.001,a+.14); o.connect(g).connect(bus); o.start(a); o.stop(a+.16); }
-    else hit(a,.14,1800,.22,'bandpass');
-    hit(a,.04,7000,.07,'highpass'); hit(a+MID_Q/2,.04,7000,.05,'highpass'); }
-  // acorde final + "moedinha" de game
-  { const a=t0+end-.05; [57,61,64,69].forEach(n=>tone(P25,n,a,.9,.06)); tone(P50,88,a+.95,.08,.08); tone(P50,93,a+1.03,.35,.08); }
+  const bus=c.createGain(); bus.gain.value=.9; bus.connect(dest);
+  // sala: reverb curto
+  const len=Math.floor(c.sampleRate*1.4), ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
+  const cv=c.createConvolver(); cv.buffer=ir; const wet=c.createGain(); wet.gain.value=.22; cv.connect(wet).connect(bus);
+  // timbre de clarinete: harmônicos ímpares fortes, pares bem fracos
+  const H=[0,1,.04,.75,.03,.5,.02,.35,.02,.2,.01,.12,.01,.07];
+  const re=new Float32Array(H.length), im=new Float32Array(H); const wave=c.createPeriodicWave(re,im);
+  const nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  MID_MEL.forEach(([s,d,n],i)=>{
+    const nx=MID_MEL[i+1], legato=nx&&nx[0]-(s+d)<.16, a=t0+s, dd=legato?nx[0]-s+.02:Math.max(.16,d+.05), e=a+dd, last=!nx;
+    const o=c.createOscillator(); o.setPeriodicWave(wave); o.frequency.value=hz(n);
+    const f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=.6; f.frequency.setValueAtTime(1400,a); f.frequency.linearRampToValueAtTime(2600,a+.08);
+    const g=c.createGain(); const pk=.2;
+    g.gain.setValueAtTime(0,a); g.gain.linearRampToValueAtTime(pk,a+(legato&&i>0?.02:.05)); g.gain.setTargetAtTime(pk*.85,a+.06,.2);
+    g.gain.setValueAtTime(pk*.85,Math.max(a+.07,e-.05)); g.gain.linearRampToValueAtTime(0,e+(last?.35:.05));
+    if(last) f.frequency.setTargetAtTime(1100,e-.6,.4);
+    // vibrato discreto nas notas longas
+    if(d>.6){ const l=c.createOscillator(), lg=c.createGain(); l.frequency.value=5.2; lg.gain.setValueAtTime(0,a); lg.gain.linearRampToValueAtTime(9,a+.5); l.connect(lg).connect(o.detune); l.start(a); l.stop(e+.4); }
+    o.connect(f).connect(g); g.connect(bus); g.connect(cv); o.start(a); o.stop(e+.5);
+    // sopro
+    const ns=c.createBufferSource(), bp=c.createBiquadFilter(), ng=c.createGain(); ns.buffer=nb; bp.type='bandpass'; bp.frequency.value=hz(n)*3; bp.Q.value=2;
+    ng.gain.setValueAtTime(0,a); ng.gain.linearRampToValueAtTime(.025,a+.03); ng.gain.setTargetAtTime(.008,a+.05,.1); ng.gain.linearRampToValueAtTime(0,e+.05);
+    ns.connect(bp).connect(ng).connect(bus); ns.start(a,Math.random()*.5); ns.stop(e+.1);
+  });
 }
 const MidSong={
   play(){ try{ Snd.init(); }catch(e){} const c=Snd.ctx; if(!c) return;
